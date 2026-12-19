@@ -1,225 +1,409 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>my2026 - あなたの1年を構成する365コマ</title>
+  <title>my2026 — Your Year in 365 Frames</title>
   <style>
     :root {
-      --bg: #0d0e12;
-      --card: #161821;
-      --border: #2a2e3d;
+      --bg: #07080b;
+      --surface: #11131a;
+      --surface-elevated: #171a24;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.2);
       --accent: #ff2e63;
-      --accent-hover: #ff4777;
+      --accent-glow: rgba(255, 46, 99, 0.35);
       --cyan: #08d9d6;
-      --text: #f1f3f5;
-      --muted: #8b92a5;
+      --text: #f5f7fa;
+      --muted: #8e96a8;
+      --radius: 16px;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      margin: 0; padding: 14px; background: var(--bg); color: var(--text);
-      display: flex; flex-direction: column; align-items: center; min-height: 100vh;
-    }
-    .container { width: 100%; max-width: 760px; }
-    header { text-align: center; margin-bottom: 18px; }
-    header h1 { margin: 0; font-size: 32px; letter-spacing: 3px; font-weight: 800; }
-    header h1 span { color: var(--accent); }
-    header p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
 
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255, 46, 99, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(8, 217, 214, 0.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(8, 217, 214, 0.1);
+      border: 1px solid rgba(8, 217, 214, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+      letter-spacing: 2px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    header h1 span {
+      background: linear-gradient(135deg, #ff2e63, #ff6b81);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #b7becd;
+    }
+    .trust-row span::before {
+      content: "✓ ";
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Cards */
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+      background: rgba(17, 19, 26, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
     .card-title {
-      font-size: 13px; font-weight: 700; color: var(--cyan);
-      margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;
-      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
+    /* Upload */
     .upload-box {
-      border: 2px dashed var(--border); border-radius: 12px; padding: 20px 14px;
-      text-align: center; transition: 0.2s; background: #11131a; cursor: pointer;
+      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 28px 16px;
+      text-align: center;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
     }
-    .upload-box:hover, .upload-box.dragover { border-color: var(--accent); background: #1a1622; }
-    .upload-box label { display: block; font-weight: 700; margin-bottom: 6px; cursor: pointer; font-size: 15px; }
+    .upload-box:hover, .upload-box.dragover {
+      border-color: var(--accent);
+      background: rgba(255, 46, 99, 0.06);
+      transform: translateY(-1px);
+    }
+    .upload-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text);
+    }
     .upload-box input[type="file"] { display: none; }
-    .upload-sub { font-size: 12px; color: var(--muted); }
+    .upload-sub { font-size: 13px; color: var(--muted); }
 
     .count-badge {
-      background: var(--accent); color: #fff; font-size: 11px;
-      padding: 2px 8px; border-radius: 999px; font-weight: 700;
+      background: rgba(255, 46, 99, 0.16);
+      color: #ff6b81;
+      border: 1px solid rgba(255, 46, 99, 0.35);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
-    .action-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .btn-sub {
-      background: #232736; color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
     }
-    .btn-sub:hover { border-color: var(--cyan); }
+    .btn-sub:hover { border-color: var(--cyan); color: var(--cyan); }
     .btn-danger { color: #ff6b81; }
+    .btn-danger:hover { border-color: #ff6b81; color: #ff6b81; }
 
+    /* Thumbnails */
     .thumb-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-      gap: 6px; margin-top: 12px; max-height: 220px; overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 6px;
+      margin-top: 14px;
+      max-height: 220px;
+      overflow-y: auto;
       padding-right: 4px;
     }
     .thumb-item {
-      position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden;
-      background: #000; border: 1px solid var(--border);
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
     }
     .thumb-item img, .thumb-item video {
       width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .thumb-idx {
-      position: absolute; bottom: 2px; left: 2px; background: rgba(0,0,0,0.7);
-      color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 3px;
+      position: absolute; bottom: 3px; left: 3px;
+      background: rgba(0, 0, 0, 0.75); color: #fff;
+      font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
     }
     .thumb-del {
-      position: absolute; top: 2px; right: 2px; background: rgba(255,46,99,0.85);
-      color: #fff; border: none; border-radius: 50%; width: 16px; height: 16px;
-      font-size: 10px; line-height: 16px; padding: 0; cursor: pointer; text-align: center;
+      position: absolute; top: 3px; right: 3px;
+      background: rgba(255, 46, 99, 0.9); color: #fff;
+      border: none; border-radius: 50%; width: 17px; height: 17px;
+      font-size: 11px; line-height: 17px; padding: 0;
+      cursor: pointer; text-align: center;
     }
 
-    .control-row { margin-bottom: 12px; }
-    .control-row label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; color: #d0d5e2; }
+    /* Controls */
+    .control-row { margin-bottom: 14px; }
+    .control-row label {
+      display: flex; justify-content: space-between;
+      font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #cfd5e3;
+    }
     select {
-      width: 100%; padding: 10px; border-radius: 8px; background: #11131a;
-      color: var(--text); border: 1px solid var(--border); font-size: 13px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: #0c0e14;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      outline: none;
+      transition: 0.15s;
     }
+    select:focus { border-color: var(--cyan); }
 
+    /* Buttons */
     .btn-primary {
-      width: 100%; padding: 15px; border: none; border-radius: 12px;
-      background: var(--accent); color: white; font-size: 15px; font-weight: 700;
-      cursor: pointer; transition: 0.2s; letter-spacing: 0.5px;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff2e63, #ff4d7d);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.4px;
+      box-shadow: 0 8px 24px var(--accent-glow);
     }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(255, 46, 99, 0.5);
+    }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
 
-    .preview-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .preview-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     canvas {
-      max-width: 100%; max-height: 360px; background: #000;
-      border-radius: 10px; border: 1px solid var(--border);
+      max-width: 100%; max-height: 380px; background: #000;
+      border-radius: 12px; border: 1px solid var(--border);
     }
     video#resultVideo {
-      width: 100%; max-height: 360px; border-radius: 10px; background: #000; display: none;
+      width: 100%; max-height: 380px; border-radius: 12px; background: #000; display: none;
+      border: 1px solid var(--border);
     }
     .download-btn {
-      display: none; width: 100%; padding: 14px; text-align: center;
-      background: var(--cyan); color: #000; font-weight: 700; border-radius: 10px;
-      text-decoration: none; font-size: 14px;
+      display: none; width: 100%; padding: 15px; text-align: center;
+      background: linear-gradient(135deg, #08d9d6, #32f0ed);
+      color: #05070a; font-weight: 800; border-radius: 12px;
+      text-decoration: none; font-size: 14px; letter-spacing: 0.3px;
     }
-    .status { font-size: 12px; color: var(--cyan); text-align: center; min-height: 18px; }
-    .warn { font-size: 11px; color: #ffb86c; margin-top: 8px; text-align: center; }
+
+    .status { font-size: 12px; color: var(--cyan); text-align: center; min-height: 18px; font-weight: 500; }
+    .note { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
     .progress-bar-wrap {
-      width: 100%; height: 6px; background: #232736; border-radius: 999px;
-      overflow: hidden; margin-top: 8px; display: none;
+      width: 100%; height: 6px; background: #202433; border-radius: 999px;
+      overflow: hidden; margin-top: 10px; display: none;
     }
-    .progress-bar { height: 100%; width: 0%; background: var(--cyan); transition: width 0.08s linear; }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      transition: width 0.08s linear;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer strong {
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
+      <div class="pill">365 Frames · 24fps · 15.2 Seconds</div>
       <h1>my<span>2026</span></h1>
-      <p>あなたの1年を構成する365コマ — 24fps / 15.2秒 固定</p>
+      <p>Turn your entire year of photos &amp; videos into a cinematic 15-second reel.<br>One frame per day. Zero timeline editing.</p>
+      <div class="trust-row">
+        <span>100% Private (Runs locally)</span>
+        <span>No Cloud Uploads</span>
+        <span>Exact 15.2s Duration</span>
+      </div>
     </header>
 
-    <!-- Step 1: Media Inputs (up to 365) -->
+    <!-- Step 1: Media Inputs -->
     <div class="card">
       <div class="card-title">
-        <span>1. Load Photos &amp; Videos (Max 365)</span>
+        <span>1. Add Your Moments (Up to 365)</span>
         <span class="count-badge" id="countBadge">0 / 365</span>
       </div>
 
       <div class="upload-box" id="dropZone">
-        <label for="fileInput">クリックまたはドラッグ＆ドロップで追加</label>
-        <div class="upload-sub">画像・動画どちらも複数選択OK（最大365枚まで追加可能）</div>
+        <label for="fileInput">Click or drag &amp; drop photos &amp; videos</label>
+        <div class="upload-sub">Select multiple images or clips — up to 365 items supported</div>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple />
       </div>
 
       <div class="action-row">
-        <button class="btn-sub" id="sortNameBtn" type="button">名前順</button>
-        <button class="btn-sub" id="sortDateBtn" type="button">更新日時順</button>
-        <button class="btn-sub" id="shuffleBtn" type="button">シャッフル</button>
-        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">すべて削除</button>
+        <button class="btn-sub" id="sortNameBtn" type="button">Sort by Name</button>
+        <button class="btn-sub" id="sortDateBtn" type="button">Sort by Date</button>
+        <button class="btn-sub" id="shuffleBtn" type="button">Shuffle</button>
+        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear All</button>
       </div>
 
       <div class="thumb-grid" id="thumbGrid"></div>
-      <div class="warn">※出力は必ず「365コマ ÷ 24fps ＝ 約15.2秒」になります。素材を事前読み込みしてから録画するため、80秒に伸びる問題を解消しています。</div>
+      <div class="note">Output is strictly locked to <strong>365 frames ÷ 24fps = 15.2s</strong>. Every item is pre-rendered in memory before recording for smooth, drift-free playback.</div>
     </div>
 
     <!-- Step 2: Settings -->
     <div class="card">
-      <div class="card-title">2. Render Settings (Strict 365 Frames @ 24fps)</div>
+      <div class="card-title">2. Export Settings</div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span>解像度 (出力サイズ)</span></label>
+          <label><span>Resolution</span></label>
           <select id="resolutionMode">
-            <option value="720" selected>720p (標準・おすすめ)</option>
-            <option value="1080">1080p (高画質・PC向け)</option>
-            <option value="480">480p (軽量・スマホ推奨)</option>
+            <option value="720" selected>720p HD (Recommended)</option>
+            <option value="1080">1080p Full HD (Best for Desktop)</option>
+            <option value="480">480p Fast (Best for Mobile)</option>
           </select>
         </div>
         <div class="control-row">
-          <label><span>アスペクト比</span></label>
+          <label><span>Aspect Ratio</span></label>
           <select id="aspectMode">
-            <option value="9:16" selected>9:16 縦長 (Reels / TikTok)</option>
-            <option value="16:9">16:9 横長 (YouTube)</option>
-            <option value="1:1">1:1 正方形 (Instagram)</option>
+            <option value="9:16" selected>9:16 Vertical (Reels / TikTok / Shorts)</option>
+            <option value="16:9">16:9 Landscape (YouTube)</option>
+            <option value="1:1">1:1 Square (Instagram Feed)</option>
           </select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span>365枚未満のときの割り当て</span></label>
+          <label><span>If fewer than 365 items</span></label>
           <select id="fillMode">
-            <option value="loop" selected>365コマまで順番にループ</option>
-            <option value="spread">均等に引き伸ばして365コマ化</option>
-            <option value="random">ランダムで365コマ構成 (連続回避)</option>
+            <option value="loop" selected>Loop sequentially to 365</option>
+            <option value="spread">Stretch evenly across 365</option>
+            <option value="random">Random fill (no back-to-back repeats)</option>
           </select>
         </div>
         <div class="control-row">
-          <label><span>BGM / 音声 (任意)</span></label>
+          <label><span>Soundtrack (Optional)</span></label>
           <select id="audioMode">
-            <option value="mute" selected>無音 (軽量・推奨)</option>
-            <option value="bgm">別の音声ファイルを使う</option>
+            <option value="mute" selected>Silent (Best for adding trending audio)</option>
+            <option value="bgm">Upload custom audio track</option>
           </select>
         </div>
       </div>
 
       <div class="control-row" id="bgmUploadRow" style="display:none;">
-        <label><span>BGMファイル (MP3 / M4A / WAV等)</span><strong id="bgmInfo">未選択</strong></label>
+        <label><span>Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">No file selected</strong></label>
         <input type="file" id="bgmInput" accept="audio/*" style="width:100%; font-size:12px; color:var(--muted);" />
       </div>
 
       <div class="control-row" style="margin-bottom:0;">
-        <label><span>フレーム情報オーバーレイ</span></label>
+        <label><span>Overlay &amp; Watermark</span></label>
         <select id="overlayMode">
-          <option value="none" selected>なし (映像のみ)</option>
-          <option value="counter">右下にフレーム番号 (001/365)</option>
-          <option value="my2026">左上に my2026 + 右下に番号</option>
+          <option value="watermark" selected>Subtle Credit + Frame Counter (ginza_tonic)</option>
+          <option value="my2026">Minimal Header (my2026) + Frame Counter</option>
+          <option value="counter">Frame Counter Only (001/365)</option>
+          <option value="none">Clean (No overlay)</option>
         </select>
       </div>
     </div>
 
     <!-- Step 3: Render & Export -->
     <div class="card">
-      <div class="card-title">3. Render &amp; Export</div>
+      <div class="card-title">3. Render &amp; Download</div>
       <button class="btn-primary" id="renderBtn" disabled>Add Media to Start</button>
       <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="status" id="statusText" style="margin-top:10px;"></div>
 
-      <div class="preview-area" style="margin-top:12px;">
+      <div class="preview-area" style="margin-top:14px;">
         <canvas id="workCanvas" width="720" height="1280"></canvas>
         <video id="resultVideo" controls playsinline></video>
         <a id="downloadLink" class="download-btn" download="my2026_365frames.mp4">Download Video</a>
       </div>
     </div>
+
+    <footer>
+      Crafted by <strong>ginza_tonic</strong> · Built for memories that move fast.
+    </footer>
   </div>
 
   <script>
@@ -227,7 +411,6 @@
     const FPS = 24;
     const TARGET_DURATION_SEC = TARGET_FRAMES / FPS; // 15.2083...s
 
-    // items: [{ id, file, url, type: 'image'|'video', name, lastModified }]
     let items = [];
     let bgmBuffer = null;
     let audioCtx = null;
@@ -282,15 +465,15 @@
     bgmInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      bgmInfo.textContent = 'デコード中...';
+      bgmInfo.textContent = 'Decoding...';
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const arr = await file.arrayBuffer();
         bgmBuffer = await audioCtx.decodeAudioData(arr);
-        bgmInfo.textContent = `${file.name.slice(0, 18)} (${bgmBuffer.duration.toFixed(1)}s)`;
+        bgmInfo.textContent = `${file.name.slice(0, 20)} (${bgmBuffer.duration.toFixed(1)}s)`;
       } catch (err) {
         bgmBuffer = null;
-        bgmInfo.textContent = '読み込み失敗';
+        bgmInfo.textContent = 'Failed to load audio';
       }
     });
 
@@ -298,7 +481,7 @@
       const incoming = Array.from(fileList).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
       const remain = TARGET_FRAMES - items.length;
       if (remain <= 0) {
-        statusText.textContent = `上限の${TARGET_FRAMES}枚に達しています。`;
+        statusText.textContent = `Maximum of ${TARGET_FRAMES} items reached.`;
         return;
       }
       const slice = incoming.slice(0, remain);
@@ -314,9 +497,9 @@
         });
       });
       if (incoming.length > remain) {
-        statusText.textContent = `上限365枚のため、先頭${remain}枚のみ追加しました。`;
+        statusText.textContent = `Added the first ${remain} items (365 item cap).`;
       } else {
-        statusText.textContent = `${slice.length}枚を追加しました（合計 ${items.length}枚）`;
+        statusText.textContent = `Added ${slice.length} item${slice.length === 1 ? '' : 's'} (${items.length} total).`;
       }
       refreshUI();
     }
@@ -334,7 +517,7 @@
     });
 
     document.getElementById('sortNameBtn').addEventListener('click', () => {
-      items.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+      items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
       refreshUI();
     });
     document.getElementById('sortDateBtn').addEventListener('click', () => {
@@ -398,7 +581,7 @@
 
       if (items.length > 0) {
         renderBtn.disabled = false;
-        renderBtn.textContent = `Generate my2026 (365コマ / 24fps ＝ 15.2秒)`;
+        renderBtn.textContent = `Generate my2026 Reel (365 Frames · 15.2s)`;
       } else {
         renderBtn.disabled = true;
         renderBtn.textContent = 'Add Media to Start';
@@ -435,7 +618,6 @@
       targetCtx.drawImage(el, dx, dy, dw, dh);
     }
 
-    // 録画前に1枚の静止フレーム(Canvas)へキャッシュしておくことで、録画中のI/O遅延をゼロにする
     function prerenderToOffscreen(item, cw, ch) {
       return new Promise((resolve) => {
         const off = document.createElement('canvas');
@@ -481,22 +663,37 @@
     function drawOverlay(frameIdx) {
       const mode = overlayMode.value;
       if (mode === 'none') return;
-      const pad = Math.round(canvas.width * 0.04);
-      const fontSize = Math.max(14, Math.round(canvas.width * 0.04));
-      ctx.save();
-      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-      ctx.shadowColor = 'rgba(0,0,0,0.75)';
-      ctx.shadowBlur = 6;
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
 
-      if (mode === 'my2026') {
+      const pad = Math.round(canvas.width * 0.045);
+      const fontSize = Math.max(13, Math.round(canvas.width * 0.036));
+      const smallSize = Math.max(11, Math.round(canvas.width * 0.025));
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+      ctx.shadowBlur = 8;
+
+      if (mode === 'my2026' || mode === 'watermark') {
+        ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.fillText('my2026', pad, pad);
       }
+
+      if (mode === 'watermark') {
+        ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('ginza_tonic', pad, canvas.height - pad);
+      }
+
+      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'bottom';
       ctx.fillText(`${String(frameIdx + 1).padStart(3, '0')}/${TARGET_FRAMES}`, canvas.width - pad, canvas.height - pad);
+
       ctx.restore();
     }
 
@@ -513,7 +710,6 @@
       const cw = canvas.width;
       const ch = canvas.height;
 
-      // 1) 録画開始前に全ユニーク素材をオフスクリーンCanvasへプリレンダリング
       const cache = new Map();
       for (let i = 0; i < items.length; i++) {
         const it = items[i];
@@ -521,13 +717,11 @@
         cache.set(it.id, off);
         const pct = Math.round(((i + 1) / items.length) * 50);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = `素材を事前準備中: ${i + 1} / ${items.length} (${pct}%)`;
+        statusText.textContent = `Preparing frames: ${i + 1} / ${items.length} (${pct}%)`;
       }
 
-      // 2) 必ず365コマのシーケンスを作成
       const seq = buildSequence(items, fillMode.value);
 
-      // 3) 先頭フレームを描画して録画開始
       ctx.drawImage(cache.get(seq[0].id), 0, 0);
       drawOverlay(0);
 
@@ -565,7 +759,6 @@
       recorder.start(100);
       if (audioSource) audioSource.start();
 
-      // 4) 絶対時刻基準 (startTime + f * 1000/24) で365コマを正確に15.2秒で書き出す
       const frameMs = 1000 / FPS;
       const startTime = performance.now();
 
@@ -576,7 +769,7 @@
 
         const pct = 50 + Math.round(((f + 1) / TARGET_FRAMES) * 50);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = `書き出し中: ${f + 1} / ${TARGET_FRAMES}コマ`;
+        statusText.textContent = `Rendering: ${f + 1} / ${TARGET_FRAMES} frames`;
 
         const nextTargetTime = startTime + (f + 1) * frameMs;
         const wait = nextTargetTime - performance.now();
@@ -601,7 +794,7 @@
       downloadLink.download = `my2026_365frames.${ext}`;
       downloadLink.textContent = `Download my2026 (.${ext.toUpperCase()})`;
       downloadLink.style.display = 'block';
-      statusText.textContent = `完了！365コマ (約${TARGET_DURATION_SEC.toFixed(1)}秒 / 24fps)`;
+      statusText.textContent = `Done! 365 frames (${TARGET_DURATION_SEC.toFixed(1)}s @ 24fps)`;
       renderBtn.disabled = false;
     });
   </script>
