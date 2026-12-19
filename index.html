@@ -96,7 +96,7 @@
     .btn-danger:hover { border-color: #ff6b81; color: #ff6b81; }
 
     .thumb-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
       gap: 6px; margin-top: 14px; max-height: 240px; overflow-y: auto; padding-right: 4px;
     }
     .thumb-item {
@@ -111,7 +111,7 @@
     }
     .thumb-date {
       position: absolute; top: 3px; left: 3px;
-      background: rgba(0, 0, 0, 0.75); color: var(--cyan);
+      background: rgba(0, 0, 0, 0.78); color: var(--cyan);
       font-size: 8px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
     }
     .thumb-del {
@@ -274,10 +274,13 @@
       <div class="control-row" style="margin-bottom:0;">
         <label><span>Overlay</span></label>
         <select id="overlayMode">
-          <option value="year_month_wm" selected>【YYYY Mon】 · ginza_tonic (from file date)</option>
-          <option value="month_wm">【Mon】 · ginza_tonic (from file date)</option>
+          <option value="ymd_wm" selected>【YYYY Mon DD】 · ginza_tonic</option>
+          <option value="md_wm">【Mon DD】 · ginza_tonic</option>
+          <option value="ym_wm">【YYYY Mon】 · ginza_tonic</option>
+          <option value="month_wm">【Mon】 · ginza_tonic</option>
           <option value="counter_wm">Frame counter · ginza_tonic</option>
-          <option value="year_month">【YYYY Mon】 only</option>
+          <option value="ymd">【YYYY Mon DD】 only</option>
+          <option value="md">【Mon DD】 only</option>
           <option value="counter">Frame counter only</option>
           <option value="none">None</option>
         </select>
@@ -341,20 +344,28 @@
     const bgmInfo = document.getElementById('bgmInfo');
     const overlayMode = document.getElementById('overlayMode');
 
-    function formatYearMonth(ts) {
+    const pad2 = (n) => String(n).padStart(2, '0');
+
+    function formatYMD(ts) {
+      const d = new Date(ts || Date.now());
+      return `【${d.getFullYear()} ${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
+    }
+    function formatMD(ts) {
+      const d = new Date(ts || Date.now());
+      return `【${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
+    }
+    function formatYM(ts) {
       const d = new Date(ts || Date.now());
       return `【${d.getFullYear()} ${MONTHS[d.getMonth()]}】`;
     }
-
     function formatMonthOnly(ts) {
       const d = new Date(ts || Date.now());
       return `【${MONTHS[d.getMonth()]}】`;
     }
-
-    function formatShortYM(ts) {
+    function formatShortYMD(ts) {
       const d = new Date(ts || Date.now());
       const yy = String(d.getFullYear()).slice(-2);
-      return `${yy}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      return `${yy}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`;
     }
 
     function getTargetFrameCount() {
@@ -374,8 +385,7 @@
     }
 
     function updateSummary() {
-      const isNatural = durationMode.value === 'natural';
-      fillMode.disabled = isNatural;
+      fillMode.disabled = durationMode.value === 'natural';
       const planned = getPlannedFrames();
       const sec = (planned / FPS).toFixed(1);
       outputSummary.textContent = `Output: ${planned} frames (${sec}s @ 24fps)`;
@@ -500,7 +510,7 @@
 
         const dateTag = document.createElement('span');
         dateTag.className = 'thumb-date';
-        dateTag.textContent = formatShortYM(it.lastModified);
+        dateTag.textContent = formatShortYMD(it.lastModified);
         div.appendChild(dateTag);
 
         const badge = document.createElement('span');
@@ -617,7 +627,7 @@
       ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
       ctx.shadowBlur = 8;
 
-      if (mode === 'year_month_wm' || mode === 'month_wm' || mode === 'counter_wm') {
+      if (mode.endsWith('_wm')) {
         ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
         ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
@@ -629,13 +639,11 @@
       ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
 
       let rightText = '';
-      if (mode === 'year_month_wm' || mode === 'year_month') {
-        rightText = formatYearMonth(item.lastModified);
-      } else if (mode === 'month_wm') {
-        rightText = formatMonthOnly(item.lastModified);
-      } else {
-        rightText = `${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`;
-      }
+      if (mode.startsWith('ymd')) rightText = formatYMD(item.lastModified);
+      else if (mode.startsWith('md')) rightText = formatMD(item.lastModified);
+      else if (mode.startsWith('ym')) rightText = formatYM(item.lastModified);
+      else if (mode.startsWith('month')) rightText = formatMonthOnly(item.lastModified);
+      else rightText = `${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`;
 
       ctx.fillText(rightText, canvas.width - pad, canvas.height - pad);
       ctx.restore();
