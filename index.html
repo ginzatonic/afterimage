@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>my2026 — Your Year in 365 Frames</title>
+  <title>my2026 — 365 Frames</title>
   <style>
     :root {
       --bg: #07080b;
       --surface: #11131a;
       --surface-elevated: #171a24;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(255, 255, 255, 0.2);
+      --border: rgba(255, 255, 255, 0.08);
       --accent: #ff2e63;
-      --accent-glow: rgba(255, 46, 99, 0.35);
+      --accent-glow: rgba(255, 46, 99, 0.30);
       --cyan: #08d9d6;
       --text: #f5f7fa;
-      --muted: #8e96a8;
+      --muted: #8a92a4;
       --radius: 16px;
     }
 
@@ -26,10 +25,10 @@
 
     body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 36px 16px 56px;
       background:
-        radial-gradient(circle at 15% 0%, rgba(255, 46, 99, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 10%, rgba(8, 217, 214, 0.10), transparent 35%),
+        radial-gradient(circle at 18% 0%, rgba(255, 46, 99, 0.11), transparent 38%),
+        radial-gradient(circle at 82% 10%, rgba(8, 217, 214, 0.07), transparent 35%),
         var(--bg);
       color: var(--text);
       display: flex;
@@ -40,35 +39,28 @@
 
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 760px;
     }
 
     /* Header */
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .spec-line {
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.6px;
+      font-weight: 500;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(8, 217, 214, 0.1);
-      border: 1px solid rgba(8, 217, 214, 0.25);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
     header h1 {
       margin: 0;
-      font-size: 40px;
+      font-size: 42px;
       letter-spacing: 2px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.05;
     }
     header h1 span {
       background: linear-gradient(135deg, #ff2e63, #ff6b81);
@@ -76,29 +68,15 @@
       -webkit-text-fill-color: transparent;
     }
     header p {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.5;
     }
-    .trust-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 12px;
-      font-size: 12px;
-      color: #b7becd;
-    }
-    .trust-row span::before {
-      content: "✓ ";
-      color: var(--cyan);
-      font-weight: 700;
-    }
 
     /* Cards */
     .card {
-      background: rgba(17, 19, 26, 0.85);
+      background: rgba(17, 19, 26, 0.82);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -108,12 +86,12 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
     .card-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--cyan);
       margin-bottom: 14px;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 1px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -124,46 +102,45 @@
 
     /* Upload */
     .upload-box {
-      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
       border-radius: 14px;
       padding: 28px 16px;
       text-align: center;
       transition: all 0.2s ease;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.015);
       cursor: pointer;
     }
     .upload-box:hover, .upload-box.dragover {
       border-color: var(--accent);
-      background: rgba(255, 46, 99, 0.06);
-      transform: translateY(-1px);
+      background: rgba(255, 46, 99, 0.05);
     }
     .upload-box label {
       display: block;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 6px;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text);
     }
     .upload-box input[type="file"] { display: none; }
-    .upload-sub { font-size: 13px; color: var(--muted); }
+    .upload-sub { font-size: 12px; color: var(--muted); }
 
     .count-badge {
-      background: rgba(255, 46, 99, 0.16);
+      background: rgba(255, 46, 99, 0.14);
       color: #ff6b81;
-      border: 1px solid rgba(255, 46, 99, 0.35);
+      border: 1px solid rgba(255, 46, 99, 0.28);
       font-size: 11px;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .btn-sub {
       background: var(--surface-elevated);
-      color: var(--text);
+      color: #cfd5e3;
       border: 1px solid var(--border);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 500;
@@ -212,11 +189,11 @@
     .control-row { margin-bottom: 14px; }
     .control-row label {
       display: flex; justify-content: space-between;
-      font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #cfd5e3;
+      font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #c7cede;
     }
     select {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: #0c0e14;
       color: var(--text);
@@ -230,12 +207,12 @@
     /* Buttons */
     .btn-primary {
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, #ff2e63, #ff4d7d);
       color: white;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -244,7 +221,7 @@
     }
     .btn-primary:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(255, 46, 99, 0.5);
+      box-shadow: 0 12px 28px rgba(255, 46, 99, 0.45);
     }
     .btn-primary:disabled {
       opacity: 0.4;
@@ -262,16 +239,16 @@
       border: 1px solid var(--border);
     }
     .download-btn {
-      display: none; width: 100%; padding: 15px; text-align: center;
+      display: none; width: 100%; padding: 14px; text-align: center;
       background: linear-gradient(135deg, #08d9d6, #32f0ed);
-      color: #05070a; font-weight: 800; border-radius: 12px;
+      color: #05070a; font-weight: 700; border-radius: 12px;
       text-decoration: none; font-size: 14px; letter-spacing: 0.3px;
     }
 
     .status { font-size: 12px; color: var(--cyan); text-align: center; min-height: 18px; font-weight: 500; }
     .note { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
     .progress-bar-wrap {
-      width: 100%; height: 6px; background: #202433; border-radius: 999px;
+      width: 100%; height: 5px; background: #202433; border-radius: 999px;
       overflow: hidden; margin-top: 10px; display: none;
     }
     .progress-bar {
@@ -282,114 +259,110 @@
 
     footer {
       text-align: center;
-      margin-top: 20px;
+      margin-top: 24px;
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.6;
     }
     footer strong {
-      color: var(--text);
+      color: #cfd5e3;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="pill">365 Frames · 24fps · 15.2 Seconds</div>
+      <div class="spec-line">365 frames · 24 fps · 15.2 seconds</div>
       <h1>my<span>2026</span></h1>
-      <p>Turn your entire year of photos &amp; videos into a cinematic 15-second reel.<br>One frame per day. Zero timeline editing.</p>
-      <div class="trust-row">
-        <span>100% Private (Runs locally)</span>
-        <span>No Cloud Uploads</span>
-        <span>Exact 15.2s Duration</span>
-      </div>
+      <p>One frame per day, cut into a 15-second reel.</p>
     </header>
 
     <!-- Step 1: Media Inputs -->
     <div class="card">
       <div class="card-title">
-        <span>1. Add Your Moments (Up to 365)</span>
+        <span>1. Media</span>
         <span class="count-badge" id="countBadge">0 / 365</span>
       </div>
 
       <div class="upload-box" id="dropZone">
-        <label for="fileInput">Click or drag &amp; drop photos &amp; videos</label>
-        <div class="upload-sub">Select multiple images or clips — up to 365 items supported</div>
+        <label for="fileInput">Select or drop photos &amp; videos</label>
+        <div class="upload-sub">Up to 365 items</div>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple />
       </div>
 
       <div class="action-row">
-        <button class="btn-sub" id="sortNameBtn" type="button">Sort by Name</button>
-        <button class="btn-sub" id="sortDateBtn" type="button">Sort by Date</button>
+        <button class="btn-sub" id="sortNameBtn" type="button">Name</button>
+        <button class="btn-sub" id="sortDateBtn" type="button">Date</button>
         <button class="btn-sub" id="shuffleBtn" type="button">Shuffle</button>
-        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear All</button>
+        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear</button>
       </div>
 
       <div class="thumb-grid" id="thumbGrid"></div>
-      <div class="note">Output is strictly locked to <strong>365 frames ÷ 24fps = 15.2s</strong>. Every item is pre-rendered in memory before recording for smooth, drift-free playback.</div>
+      <div class="note">Media is pre-rendered in memory before recording to keep the output locked to 365 frames (15.2s at 24fps).</div>
     </div>
 
     <!-- Step 2: Settings -->
     <div class="card">
-      <div class="card-title">2. Export Settings</div>
+      <div class="card-title">2. Export</div>
 
       <div class="grid-2">
         <div class="control-row">
           <label><span>Resolution</span></label>
           <select id="resolutionMode">
-            <option value="720" selected>720p HD (Recommended)</option>
-            <option value="1080">1080p Full HD (Best for Desktop)</option>
-            <option value="480">480p Fast (Best for Mobile)</option>
+            <option value="720" selected>720p</option>
+            <option value="1080">1080p</option>
+            <option value="480">480p</option>
           </select>
         </div>
         <div class="control-row">
           <label><span>Aspect Ratio</span></label>
           <select id="aspectMode">
-            <option value="9:16" selected>9:16 Vertical (Reels / TikTok / Shorts)</option>
-            <option value="16:9">16:9 Landscape (YouTube)</option>
-            <option value="1:1">1:1 Square (Instagram Feed)</option>
+            <option value="9:16" selected>9:16 (Vertical)</option>
+            <option value="16:9">16:9 (Landscape)</option>
+            <option value="1:1">1:1 (Square)</option>
           </select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span>If fewer than 365 items</span></label>
+          <label><span>If under 365 items</span></label>
           <select id="fillMode">
-            <option value="loop" selected>Loop sequentially to 365</option>
-            <option value="spread">Stretch evenly across 365</option>
-            <option value="random">Random fill (no back-to-back repeats)</option>
+            <option value="loop" selected>Loop sequentially</option>
+            <option value="spread">Spread evenly</option>
+            <option value="random">Random (no repeats)</option>
           </select>
         </div>
         <div class="control-row">
-          <label><span>Soundtrack (Optional)</span></label>
+          <label><span>Audio</span></label>
           <select id="audioMode">
-            <option value="mute" selected>Silent (Best for adding trending audio)</option>
-            <option value="bgm">Upload custom audio track</option>
+            <option value="mute" selected>Silent</option>
+            <option value="bgm">Custom track</option>
           </select>
         </div>
       </div>
 
       <div class="control-row" id="bgmUploadRow" style="display:none;">
-        <label><span>Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">No file selected</strong></label>
+        <label><span>Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">None</strong></label>
         <input type="file" id="bgmInput" accept="audio/*" style="width:100%; font-size:12px; color:var(--muted);" />
       </div>
 
       <div class="control-row" style="margin-bottom:0;">
-        <label><span>Overlay &amp; Watermark</span></label>
+        <label><span>Overlay</span></label>
         <select id="overlayMode">
-          <option value="watermark" selected>Subtle Credit + Frame Counter (ginza_tonic)</option>
-          <option value="my2026">Minimal Header (my2026) + Frame Counter</option>
-          <option value="counter">Frame Counter Only (001/365)</option>
-          <option value="none">Clean (No overlay)</option>
+          <option value="watermark" selected>my2026 · Counter · ginza_tonic</option>
+          <option value="my2026">my2026 · Counter</option>
+          <option value="counter">Counter only (001/365)</option>
+          <option value="none">None</option>
         </select>
       </div>
     </div>
 
     <!-- Step 3: Render & Export -->
     <div class="card">
-      <div class="card-title">3. Render &amp; Download</div>
+      <div class="card-title">3. Render</div>
       <button class="btn-primary" id="renderBtn" disabled>Add Media to Start</button>
       <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="status" id="statusText" style="margin-top:10px;"></div>
@@ -402,14 +375,14 @@
     </div>
 
     <footer>
-      Crafted by <strong>ginza_tonic</strong> · Built for memories that move fast.
+      By <strong>ginza_tonic</strong> · Processing runs locally in your browser.
     </footer>
   </div>
 
   <script>
     const TARGET_FRAMES = 365;
     const FPS = 24;
-    const TARGET_DURATION_SEC = TARGET_FRAMES / FPS; // 15.2083...s
+    const TARGET_DURATION_SEC = TARGET_FRAMES / FPS;
 
     let items = [];
     let bgmBuffer = null;
@@ -473,7 +446,7 @@
         bgmInfo.textContent = `${file.name.slice(0, 20)} (${bgmBuffer.duration.toFixed(1)}s)`;
       } catch (err) {
         bgmBuffer = null;
-        bgmInfo.textContent = 'Failed to load audio';
+        bgmInfo.textContent = 'Failed to load';
       }
     });
 
@@ -581,7 +554,7 @@
 
       if (items.length > 0) {
         renderBtn.disabled = false;
-        renderBtn.textContent = `Generate my2026 Reel (365 Frames · 15.2s)`;
+        renderBtn.textContent = `Render my2026 (365 frames · 15.2s)`;
       } else {
         renderBtn.disabled = true;
         renderBtn.textContent = 'Add Media to Start';
@@ -682,7 +655,7 @@
 
       if (mode === 'watermark') {
         ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'bottom';
         ctx.fillText('ginza_tonic', pad, canvas.height - pad);
@@ -794,7 +767,7 @@
       downloadLink.download = `my2026_365frames.${ext}`;
       downloadLink.textContent = `Download my2026 (.${ext.toUpperCase()})`;
       downloadLink.style.display = 'block';
-      statusText.textContent = `Done! 365 frames (${TARGET_DURATION_SEC.toFixed(1)}s @ 24fps)`;
+      statusText.textContent = `Done — 365 frames (${TARGET_DURATION_SEC.toFixed(1)}s @ 24fps)`;
       renderBtn.disabled = false;
     });
   </script>
