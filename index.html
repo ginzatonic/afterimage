@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>my2026 — 365 Frames</title>
+  <title>my2026 — 24fps Frame Reel</title>
   <style>
     :root {
       --bg: #07080b;
@@ -109,6 +109,11 @@
       background: rgba(0, 0, 0, 0.75); color: #fff;
       font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
     }
+    .thumb-date {
+      position: absolute; top: 3px; left: 3px;
+      background: rgba(0, 0, 0, 0.75); color: var(--cyan);
+      font-size: 8px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
+    }
     .thumb-del {
       position: absolute; top: 3px; right: 3px;
       background: rgba(255, 46, 99, 0.9); color: #fff;
@@ -127,6 +132,7 @@
       font-size: 13px; outline: none; transition: 0.15s;
     }
     select:focus { border-color: var(--cyan); }
+    select:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-primary {
       width: 100%; padding: 15px; border: none; border-radius: 12px;
@@ -156,7 +162,7 @@
     }
 
     .status { font-size: 12px; color: var(--cyan); text-align: center; min-height: 18px; font-weight: 500; }
-    .note { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+    .meta-info { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
     .progress-bar-wrap {
       width: 100%; height: 5px; background: #202433; border-radius: 999px;
       overflow: hidden; margin-top: 10px; display: none;
@@ -174,26 +180,27 @@
 <body>
   <div class="container">
     <header>
-      <div class="spec-line">365 frames · 24 fps · 15.2 seconds</div>
+      <div class="spec-line">24 fps · chronological frame reel</div>
       <h1>my<span>2026</span></h1>
-      <p>One frame per day, cut into a 15-second reel.</p>
+      <p>Photos and clips, sequenced frame by frame.</p>
     </header>
 
     <div class="card">
       <div class="card-title">
         <span>1. Media</span>
-        <span class="count-badge" id="countBadge">0 / 365</span>
+        <span class="count-badge" id="countBadge">0 items</span>
       </div>
 
       <div class="upload-box" id="dropZone">
         <label for="fileInput">Select or drop photos &amp; videos</label>
-        <div class="upload-sub">Up to 365 items</div>
+        <div class="upload-sub">Supports multi-year archives · any count</div>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple />
       </div>
 
       <div class="action-row">
+        <button class="btn-sub" id="sortDateAscBtn" type="button">Date (Oldest → Newest)</button>
+        <button class="btn-sub" id="sortDateDescBtn" type="button">Date (Newest → Oldest)</button>
         <button class="btn-sub" id="sortNameBtn" type="button">Name</button>
-        <button class="btn-sub" id="sortDateBtn" type="button">Date</button>
         <button class="btn-sub" id="shuffleBtn" type="button">Shuffle</button>
         <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear All</button>
       </div>
@@ -203,6 +210,29 @@
 
     <div class="card">
       <div class="card-title">2. Export</div>
+
+      <div class="grid-2">
+        <div class="control-row">
+          <label><span>Duration</span></label>
+          <select id="durationMode">
+            <option value="natural" selected>Natural (1 frame per item, no loop)</option>
+            <option value="365">365 frames (15.2s)</option>
+            <option value="5">5 seconds (120 frames)</option>
+            <option value="10">10 seconds (240 frames)</option>
+            <option value="15">15 seconds (360 frames)</option>
+            <option value="30">30 seconds (720 frames)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label><span>When under target duration</span></label>
+          <select id="fillMode" disabled>
+            <option value="none" selected>Do not stretch (stop at last item)</option>
+            <option value="loop">Loop sequentially</option>
+            <option value="spread">Stretch evenly</option>
+            <option value="random">Random (no repeats)</option>
+          </select>
+        </div>
+      </div>
 
       <div class="grid-2">
         <div class="control-row">
@@ -233,39 +263,32 @@
           </select>
         </div>
         <div class="control-row">
-          <label><span>If under 365 items</span></label>
-          <select id="fillMode">
-            <option value="loop" selected>Loop sequentially</option>
-            <option value="spread">Spread evenly</option>
-            <option value="random">Random (no repeats)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="control-row">
           <label><span>Audio</span></label>
           <select id="audioMode">
             <option value="mute" selected>Silent</option>
             <option value="bgm">Custom track</option>
           </select>
         </div>
-        <div class="control-row" style="margin-bottom:0;">
-          <label><span>Overlay</span></label>
-          <select id="overlayMode">
-            <option value="month_wm" selected>my2026 · 【Jan】–【Dec】 · ginza_tonic</option>
-            <option value="month">my2026 · 【Jan】–【Dec】</option>
-            <option value="watermark">my2026 · Counter · ginza_tonic</option>
-            <option value="counter">Counter only (001/365)</option>
-            <option value="none">None</option>
-          </select>
-        </div>
+      </div>
+
+      <div class="control-row" style="margin-bottom:0;">
+        <label><span>Overlay</span></label>
+        <select id="overlayMode">
+          <option value="year_month_wm" selected>【YYYY Mon】 · ginza_tonic (from file date)</option>
+          <option value="month_wm">【Mon】 · ginza_tonic (from file date)</option>
+          <option value="counter_wm">Frame counter · ginza_tonic</option>
+          <option value="year_month">【YYYY Mon】 only</option>
+          <option value="counter">Frame counter only</option>
+          <option value="none">None</option>
+        </select>
       </div>
 
       <div class="control-row" id="bgmUploadRow" style="display:none; margin-top:12px;">
         <label><span>Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">None</strong></label>
         <input type="file" id="bgmInput" accept="audio/*" style="width:100%; font-size:12px; color:var(--muted);" />
       </div>
+
+      <div class="meta-info" id="outputSummary">Output: 0 frames (0.0s @ 24fps)</div>
     </div>
 
     <div class="card">
@@ -277,7 +300,7 @@
       <div class="preview-area" style="margin-top:14px;">
         <canvas id="workCanvas" width="720" height="1280"></canvas>
         <video id="resultVideo" controls playsinline></video>
-        <a id="downloadLink" class="download-btn" download="my2026_365frames.mp4">Download Video</a>
+        <a id="downloadLink" class="download-btn" download="my2026_reel.mp4">Download Video</a>
       </div>
     </div>
 
@@ -287,21 +310,8 @@
   </div>
 
   <script>
-    const TARGET_FRAMES = 365;
     const FPS = 24;
-    const TARGET_DURATION_SEC = TARGET_FRAMES / FPS;
-
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
-
-    function dayIndexToMonthLabel(frameIdx) {
-      let d = frameIdx;
-      for (let m = 0; m < 12; m++) {
-        if (d < MONTH_DAYS[m]) return `【${MONTHS[m]}】`;
-        d -= MONTH_DAYS[m];
-      }
-      return '【Dec】';
-    }
 
     let items = [];
     let bgmBuffer = null;
@@ -313,21 +323,67 @@
     const countBadge = document.getElementById('countBadge');
     const renderBtn = document.getElementById('renderBtn');
     const statusText = document.getElementById('statusText');
+    const outputSummary = document.getElementById('outputSummary');
     const progressWrap = document.getElementById('progressWrap');
     const progressBar = document.getElementById('progressBar');
     const canvas = document.getElementById('workCanvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const resultVideo = document.getElementById('resultVideo');
     const downloadLink = document.getElementById('downloadLink');
+    const durationMode = document.getElementById('durationMode');
+    const fillMode = document.getElementById('fillMode');
     const resolutionMode = document.getElementById('resolutionMode');
     const aspectMode = document.getElementById('aspectMode');
     const fitMode = document.getElementById('fitMode');
-    const fillMode = document.getElementById('fillMode');
     const audioMode = document.getElementById('audioMode');
     const bgmUploadRow = document.getElementById('bgmUploadRow');
     const bgmInput = document.getElementById('bgmInput');
     const bgmInfo = document.getElementById('bgmInfo');
     const overlayMode = document.getElementById('overlayMode');
+
+    function formatYearMonth(ts) {
+      const d = new Date(ts || Date.now());
+      return `【${d.getFullYear()} ${MONTHS[d.getMonth()]}】`;
+    }
+
+    function formatMonthOnly(ts) {
+      const d = new Date(ts || Date.now());
+      return `【${MONTHS[d.getMonth()]}】`;
+    }
+
+    function formatShortYM(ts) {
+      const d = new Date(ts || Date.now());
+      const yy = String(d.getFullYear()).slice(-2);
+      return `${yy}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getTargetFrameCount() {
+      const dm = durationMode.value;
+      if (dm === 'natural') return items.length;
+      if (dm === '365') return 365;
+      return Math.round(parseInt(dm, 10) * FPS);
+    }
+
+    function getPlannedFrames() {
+      if (items.length === 0) return 0;
+      const target = getTargetFrameCount();
+      if (durationMode.value === 'natural' || fillMode.value === 'none') {
+        return Math.min(items.length, target);
+      }
+      return target;
+    }
+
+    function updateSummary() {
+      const isNatural = durationMode.value === 'natural';
+      fillMode.disabled = isNatural;
+      const planned = getPlannedFrames();
+      const sec = (planned / FPS).toFixed(1);
+      outputSummary.textContent = `Output: ${planned} frames (${sec}s @ 24fps)`;
+      renderBtn.disabled = items.length === 0;
+      renderBtn.textContent = items.length > 0
+        ? `Render Reel (${planned} frames · ${sec}s)`
+        : 'Add Media to Start';
+    }
 
     function updateCanvasSize() {
       const base = parseInt(resolutionMode.value, 10);
@@ -344,6 +400,8 @@
       canvas.height = h;
     }
 
+    durationMode.addEventListener('change', updateSummary);
+    fillMode.addEventListener('change', updateSummary);
     resolutionMode.addEventListener('change', updateCanvasSize);
     aspectMode.addEventListener('change', updateCanvasSize);
     updateCanvasSize();
@@ -369,25 +427,17 @@
 
     function addFiles(fileList) {
       const incoming = Array.from(fileList).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
-      const remain = TARGET_FRAMES - items.length;
-      if (remain <= 0) {
-        statusText.textContent = `Maximum of ${TARGET_FRAMES} items reached.`;
-        return;
-      }
-      const slice = incoming.slice(0, remain);
-      slice.forEach(file => {
+      incoming.forEach(file => {
         items.push({
           id: Math.random().toString(36).slice(2),
           file,
           url: URL.createObjectURL(file),
           type: file.type.startsWith('video/') ? 'video' : 'image',
           name: file.name,
-          lastModified: file.lastModified || 0
+          lastModified: file.lastModified || Date.now()
         });
       });
-      statusText.textContent = incoming.length > remain
-        ? `Added the first ${remain} items (365 item cap).`
-        : `Added ${slice.length} item${slice.length === 1 ? '' : 's'} (${items.length} total).`;
+      statusText.textContent = `Added ${incoming.length} item${incoming.length === 1 ? '' : 's'} (${items.length} total).`;
       refreshUI();
     }
 
@@ -396,12 +446,16 @@
     dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); addFiles(e.dataTransfer.files); });
     fileInput.addEventListener('change', (e) => { addFiles(e.target.files); fileInput.value = ''; });
 
-    document.getElementById('sortNameBtn').addEventListener('click', () => {
-      items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    document.getElementById('sortDateAscBtn').addEventListener('click', () => {
+      items.sort((a, b) => a.lastModified - b.lastModified);
       refreshUI();
     });
-    document.getElementById('sortDateBtn').addEventListener('click', () => {
-      items.sort((a, b) => a.lastModified - b.lastModified);
+    document.getElementById('sortDateDescBtn').addEventListener('click', () => {
+      items.sort((a, b) => b.lastModified - a.lastModified);
+      refreshUI();
+    });
+    document.getElementById('sortNameBtn').addEventListener('click', () => {
+      items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
       refreshUI();
     });
     document.getElementById('shuffleBtn').addEventListener('click', () => {
@@ -427,7 +481,7 @@
     }
 
     function refreshUI() {
-      countBadge.textContent = `${items.length} / ${TARGET_FRAMES}`;
+      countBadge.textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
       thumbGrid.innerHTML = '';
 
       items.forEach((it, idx) => {
@@ -444,6 +498,11 @@
           div.appendChild(vid);
         }
 
+        const dateTag = document.createElement('span');
+        dateTag.className = 'thumb-date';
+        dateTag.textContent = formatShortYM(it.lastModified);
+        div.appendChild(dateTag);
+
         const badge = document.createElement('span');
         badge.className = 'thumb-idx';
         badge.textContent = String(idx + 1).padStart(3, '0');
@@ -458,22 +517,24 @@
         thumbGrid.appendChild(div);
       });
 
-      renderBtn.disabled = items.length === 0;
-      renderBtn.textContent = items.length > 0 ? `Render my2026 (365 frames · 15.2s)` : 'Add Media to Start';
+      updateSummary();
     }
 
-    function buildSequence(list, mode) {
+    function buildSequence(list, targetFrames, mode) {
+      if (durationMode.value === 'natural' || mode === 'none') {
+        return list.slice(0, targetFrames);
+      }
       const seq = [];
       if (mode === 'loop') {
-        for (let i = 0; i < TARGET_FRAMES; i++) seq.push(list[i % list.length]);
+        for (let i = 0; i < targetFrames; i++) seq.push(list[i % list.length]);
       } else if (mode === 'spread') {
-        for (let i = 0; i < TARGET_FRAMES; i++) {
-          const idx = Math.floor((i / TARGET_FRAMES) * list.length);
+        for (let i = 0; i < targetFrames; i++) {
+          const idx = Math.floor((i / targetFrames) * list.length);
           seq.push(list[Math.min(idx, list.length - 1)]);
         }
       } else {
         let lastId = null;
-        for (let i = 0; i < TARGET_FRAMES; i++) {
+        for (let i = 0; i < targetFrames; i++) {
           const candidates = list.length > 1 ? list.filter(x => x.id !== lastId) : list;
           const pick = candidates[Math.floor(Math.random() * candidates.length)];
           seq.push(pick);
@@ -544,7 +605,7 @@
       });
     }
 
-    function drawOverlay(frameIdx) {
+    function drawOverlay(frameIdx, totalFrames, item) {
       const mode = overlayMode.value;
       if (mode === 'none') return;
 
@@ -556,14 +617,7 @@
       ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
       ctx.shadowBlur = 8;
 
-      if (mode === 'month_wm' || mode === 'month' || mode === 'watermark') {
-        ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        ctx.fillText('my2026', pad, pad);
-      }
-
-      if (mode === 'month_wm' || mode === 'watermark') {
+      if (mode === 'year_month_wm' || mode === 'month_wm' || mode === 'counter_wm') {
         ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
         ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
@@ -574,9 +628,14 @@
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
 
-      const rightText = (mode === 'month_wm' || mode === 'month')
-        ? dayIndexToMonthLabel(frameIdx)
-        : `${String(frameIdx + 1).padStart(3, '0')}/${TARGET_FRAMES}`;
+      let rightText = '';
+      if (mode === 'year_month_wm' || mode === 'year_month') {
+        rightText = formatYearMonth(item.lastModified);
+      } else if (mode === 'month_wm') {
+        rightText = formatMonthOnly(item.lastModified);
+      } else {
+        rightText = `${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`;
+      }
 
       ctx.fillText(rightText, canvas.width - pad, canvas.height - pad);
       ctx.restore();
@@ -594,19 +653,22 @@
       updateCanvasSize();
       const cw = canvas.width, ch = canvas.height;
       const currentFit = fitMode.value;
+      const seq = buildSequence(items, getTargetFrameCount(), fillMode.value);
+      const totalFrames = seq.length;
+      const targetDurationSec = totalFrames / FPS;
 
+      const uniqueIds = Array.from(new Set(seq.map(x => x.id)));
       const cache = new Map();
-      for (let i = 0; i < items.length; i++) {
-        const it = items[i];
+      for (let i = 0; i < uniqueIds.length; i++) {
+        const it = items.find(x => x.id === uniqueIds[i]);
         cache.set(it.id, await prerenderToOffscreen(it, cw, ch, currentFit));
-        const pct = Math.round(((i + 1) / items.length) * 50);
+        const pct = Math.round(((i + 1) / uniqueIds.length) * 50);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = `Preparing frames: ${i + 1} / ${items.length} (${pct}%)`;
+        statusText.textContent = `Preparing frames: ${i + 1} / ${uniqueIds.length} (${pct}%)`;
       }
 
-      const seq = buildSequence(items, fillMode.value);
       ctx.drawImage(cache.get(seq[0].id), 0, 0);
-      drawOverlay(0);
+      drawOverlay(0, totalFrames, seq[0]);
 
       const canvasStream = canvas.captureStream(FPS);
       const combinedStream = new MediaStream([canvasStream.getVideoTracks()[0]]);
@@ -617,7 +679,7 @@
         const dest = audioCtx.createMediaStreamDestination();
         audioSource = audioCtx.createBufferSource();
         audioSource.buffer = bgmBuffer;
-        audioSource.loop = bgmBuffer.duration < TARGET_DURATION_SEC;
+        audioSource.loop = bgmBuffer.duration < targetDurationSec;
         audioSource.connect(dest);
         dest.stream.getAudioTracks().forEach(t => combinedStream.addTrack(t));
       }
@@ -644,13 +706,13 @@
       const frameMs = 1000 / FPS;
       const startTime = performance.now();
 
-      for (let f = 0; f < TARGET_FRAMES; f++) {
+      for (let f = 0; f < totalFrames; f++) {
         ctx.drawImage(cache.get(seq[f].id), 0, 0);
-        drawOverlay(f);
+        drawOverlay(f, totalFrames, seq[f]);
 
-        const pct = 50 + Math.round(((f + 1) / TARGET_FRAMES) * 50);
+        const pct = 50 + Math.round(((f + 1) / totalFrames) * 50);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = `Rendering: ${f + 1} / ${TARGET_FRAMES} frames`;
+        statusText.textContent = `Rendering: ${f + 1} / ${totalFrames} frames`;
 
         const wait = (startTime + (f + 1) * frameMs) - performance.now();
         if (wait > 0) await new Promise(r => setTimeout(r, wait));
@@ -666,10 +728,10 @@
       canvas.style.display = 'none';
       resultVideo.src = outUrl; resultVideo.style.display = 'block';
       downloadLink.href = outUrl;
-      downloadLink.download = `my2026_365frames.${ext}`;
-      downloadLink.textContent = `Download my2026 (.${ext.toUpperCase()})`;
+      downloadLink.download = `my2026_${totalFrames}frames.${ext}`;
+      downloadLink.textContent = `Download Video (.${ext.toUpperCase()})`;
       downloadLink.style.display = 'block';
-      statusText.textContent = `Done — 365 frames (${TARGET_DURATION_SEC.toFixed(1)}s @ 24fps)`;
+      statusText.textContent = `Done — ${totalFrames} frames (${targetDurationSec.toFixed(1)}s @ 24fps)`;
       renderBtn.disabled = false;
     });
   </script>
