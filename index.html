@@ -37,208 +37,107 @@
       min-height: 100vh;
     }
 
-    .container {
-      width: 100%;
-      max-width: 760px;
-    }
+    .container { width: 100%; max-width: 760px; }
 
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+    header { text-align: center; margin-bottom: 28px; }
     .spec-line {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+      font-size: 11px; font-weight: 500; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
     }
-    header h1 {
-      margin: 0;
-      font-size: 42px;
-      letter-spacing: 2px;
-      font-weight: 800;
-      line-height: 1.05;
-    }
+    header h1 { margin: 0; font-size: 42px; letter-spacing: 2px; font-weight: 800; line-height: 1.05; }
     header h1 span {
       background: linear-gradient(135deg, #ff2e63, #ff6b81);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    header p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
+    header p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
-    /* Cards */
     .card {
       background: rgba(17, 19, 26, 0.82);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
     .card-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cyan);
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 11px; font-weight: 700; color: var(--cyan);
+      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px;
+      display: flex; justify-content: space-between; align-items: center;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    /* Upload */
     .upload-box {
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 28px 16px;
-      text-align: center;
-      transition: all 0.2s ease;
-      background: rgba(255, 255, 255, 0.015);
-      cursor: pointer;
+      border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 14px;
+      padding: 28px 16px; text-align: center; transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.015); cursor: pointer;
     }
     .upload-box:hover, .upload-box.dragover {
-      border-color: var(--accent);
-      background: rgba(255, 46, 99, 0.05);
+      border-color: var(--accent); background: rgba(255, 46, 99, 0.05);
     }
-    .upload-box label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      cursor: pointer;
-      font-size: 15px;
-      color: var(--text);
-    }
+    .upload-box label { display: block; font-weight: 600; margin-bottom: 6px; cursor: pointer; font-size: 15px; }
     .upload-box input[type="file"] { display: none; }
     .upload-sub { font-size: 12px; color: var(--muted); }
 
     .count-badge {
-      background: rgba(255, 46, 99, 0.14);
-      color: #ff6b81;
+      background: rgba(255, 46, 99, 0.14); color: #ff6b81;
       border: 1px solid rgba(255, 46, 99, 0.28);
-      font-size: 11px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-weight: 600;
+      font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
     }
 
     .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
     .btn-sub {
-      background: var(--surface-elevated);
-      color: #cfd5e3;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.15s;
+      background: var(--surface-elevated); color: #cfd5e3;
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 500; cursor: pointer; transition: 0.15s;
     }
     .btn-sub:hover { border-color: var(--cyan); color: var(--cyan); }
     .btn-danger { color: #ff6b81; }
     .btn-danger:hover { border-color: #ff6b81; color: #ff6b81; }
 
-    /* Thumbnails */
     .thumb-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-      gap: 6px;
-      margin-top: 14px;
-      max-height: 240px;
-      overflow-y: auto;
-      padding-right: 4px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 6px; margin-top: 14px; max-height: 240px; overflow-y: auto; padding-right: 4px;
     }
     .thumb-item {
-      position: relative;
-      aspect-ratio: 1;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid var(--border);
-      cursor: pointer;
+      position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden;
+      background: #000; border: 1px solid var(--border);
     }
-    .thumb-item.has-month {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 1px rgba(8, 217, 214, 0.4);
-    }
-    .thumb-item img, .thumb-item video {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .thumb-item img, .thumb-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-idx {
       position: absolute; bottom: 3px; left: 3px;
       background: rgba(0, 0, 0, 0.75); color: #fff;
       font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
     }
-    .thumb-month {
-      position: absolute; top: 3px; left: 3px;
-      background: var(--cyan); color: #05070a;
-      font-size: 8px; font-weight: 800; padding: 1px 4px; border-radius: 4px;
-      letter-spacing: 0.3px;
-    }
     .thumb-del {
       position: absolute; top: 3px; right: 3px;
       background: rgba(255, 46, 99, 0.9); color: #fff;
       border: none; border-radius: 50%; width: 17px; height: 17px;
-      font-size: 11px; line-height: 17px; padding: 0;
-      cursor: pointer; text-align: center;
+      font-size: 11px; line-height: 17px; padding: 0; cursor: pointer; text-align: center;
     }
 
-    /* Controls */
     .control-row { margin-bottom: 14px; }
     .control-row label {
       display: flex; justify-content: space-between;
       font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #c7cede;
     }
     select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #0c0e14;
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      outline: none;
-      transition: 0.15s;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #0c0e14; color: var(--text); border: 1px solid var(--border);
+      font-size: 13px; outline: none; transition: 0.15s;
     }
     select:focus { border-color: var(--cyan); }
 
-    /* Buttons */
     .btn-primary {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ff2e63, #ff4d7d);
-      color: white;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      letter-spacing: 0.4px;
-      box-shadow: 0 8px 24px var(--accent-glow);
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #ff2e63, #ff4d7d); color: white;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+      letter-spacing: 0.4px; box-shadow: 0 8px 24px var(--accent-glow);
     }
     .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(255, 46, 99, 0.45);
+      transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255, 46, 99, 0.45);
     }
-    .btn-primary:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 
     .preview-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     canvas {
@@ -246,8 +145,8 @@
       border-radius: 12px; border: 1px solid var(--border);
     }
     video#resultVideo {
-      width: 100%; max-height: 380px; border-radius: 12px; background: #000; display: none;
-      border: 1px solid var(--border);
+      width: 100%; max-height: 380px; border-radius: 12px; background: #000;
+      display: none; border: 1px solid var(--border);
     }
     .download-btn {
       display: none; width: 100%; padding: 14px; text-align: center;
@@ -268,18 +167,8 @@
       transition: width 0.08s linear;
     }
 
-    footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    footer strong {
-      color: #cfd5e3;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-    }
+    footer { text-align: center; margin-top: 24px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    footer strong { color: #cfd5e3; font-weight: 600; letter-spacing: 0.3px; }
   </style>
 </head>
 <body>
@@ -290,7 +179,6 @@
       <p>One frame per day, cut into a 15-second reel.</p>
     </header>
 
-    <!-- Step 1: Media Inputs -->
     <div class="card">
       <div class="card-title">
         <span>1. Media</span>
@@ -307,15 +195,12 @@
         <button class="btn-sub" id="sortNameBtn" type="button">Name</button>
         <button class="btn-sub" id="sortDateBtn" type="button">Date</button>
         <button class="btn-sub" id="shuffleBtn" type="button">Shuffle</button>
-        <button class="btn-sub" id="clearMonthsBtn" type="button">Clear Months</button>
         <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear All</button>
       </div>
 
       <div class="thumb-grid" id="thumbGrid"></div>
-      <div class="note">Tap any thumbnail to toggle a month marker (JAN–DEC) when sorting manually.</div>
     </div>
 
-    <!-- Step 2: Settings -->
     <div class="card">
       <div class="card-title">2. Export</div>
 
@@ -368,9 +253,9 @@
         <div class="control-row" style="margin-bottom:0;">
           <label><span>Overlay</span></label>
           <select id="overlayMode">
-            <option value="date_wm" selected>my2026 · Date (JAN–DEC) · ginza_tonic</option>
+            <option value="month_wm" selected>my2026 · 【Jan】–【Dec】 · ginza_tonic</option>
+            <option value="month">my2026 · 【Jan】–【Dec】</option>
             <option value="watermark">my2026 · Counter · ginza_tonic</option>
-            <option value="date">my2026 · Date (JAN–DEC)</option>
             <option value="counter">Counter only (001/365)</option>
             <option value="none">None</option>
           </select>
@@ -383,7 +268,6 @@
       </div>
     </div>
 
-    <!-- Step 3: Render & Export -->
     <div class="card">
       <div class="card-title">3. Render</div>
       <button class="btn-primary" id="renderBtn" disabled>Add Media to Start</button>
@@ -407,18 +291,16 @@
     const FPS = 24;
     const TARGET_DURATION_SEC = TARGET_FRAMES / FPS;
 
-    const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
 
-    function dayIndexToLabel(frameIdx) {
+    function dayIndexToMonthLabel(frameIdx) {
       let d = frameIdx;
       for (let m = 0; m < 12; m++) {
-        if (d < MONTH_DAYS[m]) {
-          return `${MONTHS[m]} ${String(d + 1).padStart(2, '0')}`;
-        }
+        if (d < MONTH_DAYS[m]) return `【${MONTHS[m]}】`;
         d -= MONTH_DAYS[m];
       }
-      return 'DEC 31';
+      return '【Dec】';
     }
 
     let items = [];
@@ -457,9 +339,6 @@
       } else if (ratio === '16:9') {
         w = base;
         h = Math.round((base * 9 / 16) / 2) * 2;
-      } else {
-        w = base;
-        h = base;
       }
       canvas.width = w;
       canvas.height = h;
@@ -497,36 +376,25 @@
       }
       const slice = incoming.slice(0, remain);
       slice.forEach(file => {
-        const url = URL.createObjectURL(file);
         items.push({
           id: Math.random().toString(36).slice(2),
           file,
-          url,
+          url: URL.createObjectURL(file),
           type: file.type.startsWith('video/') ? 'video' : 'image',
           name: file.name,
-          lastModified: file.lastModified || 0,
-          monthMarker: null // 0..11 or null
+          lastModified: file.lastModified || 0
         });
       });
-      if (incoming.length > remain) {
-        statusText.textContent = `Added the first ${remain} items (365 item cap).`;
-      } else {
-        statusText.textContent = `Added ${slice.length} item${slice.length === 1 ? '' : 's'} (${items.length} total).`;
-      }
+      statusText.textContent = incoming.length > remain
+        ? `Added the first ${remain} items (365 item cap).`
+        : `Added ${slice.length} item${slice.length === 1 ? '' : 's'} (${items.length} total).`;
       refreshUI();
     }
 
     dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-    dropZone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropZone.classList.remove('dragover');
-      addFiles(e.dataTransfer.files);
-    });
-    fileInput.addEventListener('change', (e) => {
-      addFiles(e.target.files);
-      fileInput.value = '';
-    });
+    dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); addFiles(e.dataTransfer.files); });
+    fileInput.addEventListener('change', (e) => { addFiles(e.target.files); fileInput.value = ''; });
 
     document.getElementById('sortNameBtn').addEventListener('click', () => {
       items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
@@ -541,10 +409,6 @@
         const j = Math.floor(Math.random() * (i + 1));
         [items[i], items[j]] = [items[j], items[i]];
       }
-      refreshUI();
-    });
-    document.getElementById('clearMonthsBtn').addEventListener('click', () => {
-      items.forEach(it => it.monthMarker = null);
       refreshUI();
     });
     document.getElementById('clearAllBtn').addEventListener('click', () => {
@@ -562,46 +426,22 @@
       }
     }
 
-    function cycleMonthMarker(id) {
-      const it = items.find(x => x.id === id);
-      if (!it) return;
-      if (it.monthMarker === null) it.monthMarker = 0;
-      else if (it.monthMarker < 11) it.monthMarker += 1;
-      else it.monthMarker = null;
-      refreshUI();
-    }
-
     function refreshUI() {
       countBadge.textContent = `${items.length} / ${TARGET_FRAMES}`;
       thumbGrid.innerHTML = '';
 
       items.forEach((it, idx) => {
         const div = document.createElement('div');
-        div.className = 'thumb-item' + (it.monthMarker !== null ? ' has-month' : '');
-        div.title = 'Tap to toggle month marker';
-        div.onclick = (e) => {
-          if (e.target.classList.contains('thumb-del')) return;
-          cycleMonthMarker(it.id);
-        };
+        div.className = 'thumb-item';
 
         if (it.type === 'image') {
           const img = document.createElement('img');
-          img.src = it.url;
-          img.loading = 'lazy';
+          img.src = it.url; img.loading = 'lazy';
           div.appendChild(img);
         } else {
           const vid = document.createElement('video');
-          vid.src = it.url;
-          vid.muted = true;
-          vid.preload = 'metadata';
+          vid.src = it.url; vid.muted = true; vid.preload = 'metadata';
           div.appendChild(vid);
-        }
-
-        if (it.monthMarker !== null) {
-          const mBadge = document.createElement('span');
-          mBadge.className = 'thumb-month';
-          mBadge.textContent = MONTHS[it.monthMarker];
-          div.appendChild(mBadge);
         }
 
         const badge = document.createElement('span');
@@ -618,13 +458,8 @@
         thumbGrid.appendChild(div);
       });
 
-      if (items.length > 0) {
-        renderBtn.disabled = false;
-        renderBtn.textContent = `Render my2026 (365 frames · 15.2s)`;
-      } else {
-        renderBtn.disabled = true;
-        renderBtn.textContent = 'Add Media to Start';
-      }
+      renderBtn.disabled = items.length === 0;
+      renderBtn.textContent = items.length > 0 ? `Render my2026 (365 frames · 15.2s)` : 'Add Media to Start';
     }
 
     function buildSequence(list, mode) {
@@ -660,7 +495,6 @@
       }
 
       if (mode === 'blur') {
-        // Blurred background fill
         const bgScale = Math.max(cw / vw, ch / vh) * 1.08;
         const bw = vw * bgScale, bh = vh * bgScale;
         targetCtx.save();
@@ -669,7 +503,6 @@
         targetCtx.restore();
       }
 
-      // Contained foreground (no cropping)
       const scale = Math.min(cw / vw, ch / vh);
       const dw = vw * scale, dh = vh * scale;
       targetCtx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
@@ -678,11 +511,9 @@
     function prerenderToOffscreen(item, cw, ch, mode) {
       return new Promise((resolve) => {
         const off = document.createElement('canvas');
-        off.width = cw;
-        off.height = ch;
+        off.width = cw; off.height = ch;
         const octx = off.getContext('2d', { alpha: false });
-        octx.fillStyle = '#000';
-        octx.fillRect(0, 0, cw, ch);
+        octx.fillStyle = '#000'; octx.fillRect(0, 0, cw, ch);
 
         if (item.type === 'image') {
           const img = new Image();
@@ -694,9 +525,7 @@
           img.src = item.url;
         } else {
           const vid = document.createElement('video');
-          vid.muted = true;
-          vid.playsInline = true;
-          vid.preload = 'auto';
+          vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
           let finished = false;
           const finish = () => {
             if (finished) return;
@@ -704,20 +533,18 @@
             if (vid.videoWidth && vid.videoHeight) {
               drawFramedToCtx(octx, cw, ch, vid, vid.videoWidth, vid.videoHeight, mode);
             }
-            vid.src = '';
-            vid.load();
+            vid.src = ''; vid.load();
             resolve(off);
           };
           vid.addEventListener('loadeddata', finish, { once: true });
           vid.addEventListener('error', finish, { once: true });
-          vid.src = item.url;
-          vid.load();
+          vid.src = item.url; vid.load();
           setTimeout(finish, 1500);
         }
       });
     }
 
-    function drawOverlay(frameIdx, activeMonthLabel) {
+    function drawOverlay(frameIdx) {
       const mode = overlayMode.value;
       if (mode === 'none') return;
 
@@ -729,29 +556,26 @@
       ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
       ctx.shadowBlur = 8;
 
-      if (mode === 'date_wm' || mode === 'watermark' || mode === 'date') {
+      if (mode === 'month_wm' || mode === 'month' || mode === 'watermark') {
         ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         ctx.fillText('my2026', pad, pad);
       }
 
-      if (mode === 'date_wm' || mode === 'watermark') {
+      if (mode === 'month_wm' || mode === 'watermark') {
         ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'bottom';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
         ctx.fillText('ginza_tonic', pad, canvas.height - pad);
       }
 
       ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'bottom';
+      ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
 
-      const rightText = (mode === 'date_wm' || mode === 'date')
-        ? (activeMonthLabel || dayIndexToLabel(frameIdx))
+      const rightText = (mode === 'month_wm' || mode === 'month')
+        ? dayIndexToMonthLabel(frameIdx)
         : `${String(frameIdx + 1).padStart(3, '0')}/${TARGET_FRAMES}`;
 
       ctx.fillText(rightText, canvas.width - pad, canvas.height - pad);
@@ -768,29 +592,24 @@
       progressBar.style.width = '0%';
 
       updateCanvasSize();
-      const cw = canvas.width;
-      const ch = canvas.height;
+      const cw = canvas.width, ch = canvas.height;
       const currentFit = fitMode.value;
 
       const cache = new Map();
       for (let i = 0; i < items.length; i++) {
         const it = items[i];
-        const off = await prerenderToOffscreen(it, cw, ch, currentFit);
-        cache.set(it.id, off);
+        cache.set(it.id, await prerenderToOffscreen(it, cw, ch, currentFit));
         const pct = Math.round(((i + 1) / items.length) * 50);
         progressBar.style.width = `${pct}%`;
         statusText.textContent = `Preparing frames: ${i + 1} / ${items.length} (${pct}%)`;
       }
 
       const seq = buildSequence(items, fillMode.value);
-      const hasManualMonths = items.some(it => it.monthMarker !== null);
-
       ctx.drawImage(cache.get(seq[0].id), 0, 0);
-      drawOverlay(0, hasManualMonths ? (seq[0].monthMarker !== null ? MONTHS[seq[0].monthMarker] : '') : null);
+      drawOverlay(0);
 
       const canvasStream = canvas.captureStream(FPS);
-      const videoTrack = canvasStream.getVideoTracks()[0];
-      const combinedStream = new MediaStream([videoTrack]);
+      const combinedStream = new MediaStream([canvasStream.getVideoTracks()[0]]);
 
       let audioSource = null;
       if (audioMode.value === 'bgm' && bgmBuffer && audioCtx) {
@@ -824,41 +643,28 @@
 
       const frameMs = 1000 / FPS;
       const startTime = performance.now();
-      let currentMonthLabel = '';
 
       for (let f = 0; f < TARGET_FRAMES; f++) {
-        const item = seq[f];
-        if (hasManualMonths && item.monthMarker !== null) {
-          currentMonthLabel = MONTHS[item.monthMarker];
-        }
-
-        const frameCanvas = cache.get(item.id);
-        ctx.drawImage(frameCanvas, 0, 0);
-        drawOverlay(f, hasManualMonths ? currentMonthLabel : null);
+        ctx.drawImage(cache.get(seq[f].id), 0, 0);
+        drawOverlay(f);
 
         const pct = 50 + Math.round(((f + 1) / TARGET_FRAMES) * 50);
         progressBar.style.width = `${pct}%`;
         statusText.textContent = `Rendering: ${f + 1} / ${TARGET_FRAMES} frames`;
 
-        const nextTargetTime = startTime + (f + 1) * frameMs;
-        const wait = nextTargetTime - performance.now();
-        if (wait > 0) {
-          await new Promise(r => setTimeout(r, wait));
-        }
+        const wait = (startTime + (f + 1) * frameMs) - performance.now();
+        if (wait > 0) await new Promise(r => setTimeout(r, wait));
       }
 
       recorder.stop();
-      if (audioSource) {
-        try { audioSource.stop(); } catch (e) {}
-      }
+      if (audioSource) { try { audioSource.stop(); } catch (e) {} }
 
       const blob = await recordingDone;
       const outUrl = URL.createObjectURL(blob);
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
 
       canvas.style.display = 'none';
-      resultVideo.src = outUrl;
-      resultVideo.style.display = 'block';
+      resultVideo.src = outUrl; resultVideo.style.display = 'block';
       downloadLink.href = outUrl;
       downloadLink.download = `my2026_365frames.${ext}`;
       downloadLink.textContent = `Download my2026 (.${ext.toUpperCase()})`;
