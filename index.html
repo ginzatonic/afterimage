@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,12 +21,12 @@
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 36px 16px 56px;
+      padding: 28px 16px 56px;
       background:
         radial-gradient(circle at 18% 0%, rgba(255, 46, 99, 0.11), transparent 38%),
         radial-gradient(circle at 82% 10%, rgba(8, 217, 214, 0.07), transparent 35%),
@@ -37,7 +38,37 @@
       min-height: 100vh;
     }
 
-    .container { width: 100%; max-width: 760px; }
+    .container { width: 100%; max-width: 760px; position: relative; }
+
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(17, 19, 26, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-btn.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
 
     header { text-align: center; margin-bottom: 28px; }
     .spec-line {
@@ -60,7 +91,7 @@
     }
     .card-title {
       font-size: 11px; font-weight: 700; color: var(--cyan);
-      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.9px;
       display: flex; justify-content: space-between; align-items: center;
     }
 
@@ -179,21 +210,28 @@
 </head>
 <body>
   <div class="container">
+    <div class="lang-bar">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn">EN</button>
+        <button type="button" class="lang-btn" id="btnJa">日本語</button>
+      </div>
+    </div>
+
     <header>
       <div class="spec-line">24 fps · chronological frame reel</div>
       <h1>my<span>2026</span></h1>
-      <p>Photos and clips, sequenced frame by frame.</p>
+      <p id="subtitle">Photos and clips, sequenced frame by frame.</p>
     </header>
 
     <div class="card">
       <div class="card-title">
-        <span>1. Media</span>
+        <span id="titleStep1">1. Media</span>
         <span class="count-badge" id="countBadge">0 items</span>
       </div>
 
       <div class="upload-box" id="dropZone">
-        <label for="fileInput">Select or drop photos &amp; videos</label>
-        <div class="upload-sub">Supports multi-year archives · any count</div>
+        <label for="fileInput" id="uploadLabel">Select or drop photos &amp; videos</label>
+        <div class="upload-sub" id="uploadSub">Supports multi-year archives · any count</div>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple />
       </div>
 
@@ -209,34 +247,22 @@
     </div>
 
     <div class="card">
-      <div class="card-title">2. Export</div>
+      <div class="card-title"><span id="titleStep2">2. Export</span></div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span>Duration</span></label>
-          <select id="durationMode">
-            <option value="natural" selected>Natural (1 frame per item, no loop)</option>
-            <option value="365">365 frames (15.2s)</option>
-            <option value="5">5 seconds (120 frames)</option>
-            <option value="10">10 seconds (240 frames)</option>
-            <option value="15">15 seconds (360 frames)</option>
-            <option value="30">30 seconds (720 frames)</option>
-          </select>
+          <label><span id="lblDuration">Duration</span></label>
+          <select id="durationMode"></select>
         </div>
         <div class="control-row">
-          <label><span>When under target duration</span></label>
-          <select id="fillMode" disabled>
-            <option value="none" selected>Do not stretch (stop at last item)</option>
-            <option value="loop">Loop sequentially</option>
-            <option value="spread">Stretch evenly</option>
-            <option value="random">Random (no repeats)</option>
-          </select>
+          <label><span id="lblFill">When under target duration</span></label>
+          <select id="fillMode" disabled></select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span>Resolution</span></label>
+          <label><span id="lblResolution">Resolution</span></label>
           <select id="resolutionMode">
             <option value="720" selected>720p</option>
             <option value="1080">1080p</option>
@@ -244,58 +270,37 @@
           </select>
         </div>
         <div class="control-row">
-          <label><span>Aspect Ratio</span></label>
-          <select id="aspectMode">
-            <option value="9:16" selected>9:16 (Vertical)</option>
-            <option value="16:9">16:9 (Landscape)</option>
-            <option value="1:1">1:1 (Square)</option>
-          </select>
+          <label><span id="lblAspect">Aspect Ratio</span></label>
+          <select id="aspectMode"></select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span>Framing</span></label>
-          <select id="fitMode">
-            <option value="blur" selected>Fit (Blurred backdrop)</option>
-            <option value="cover">Fill (Crop edges)</option>
-            <option value="contain">Fit (Black bars)</option>
-          </select>
+          <label><span id="lblFit">Framing</span></label>
+          <select id="fitMode"></select>
         </div>
         <div class="control-row">
-          <label><span>Audio</span></label>
-          <select id="audioMode">
-            <option value="mute" selected>Silent</option>
-            <option value="bgm">Custom track</option>
-          </select>
+          <label><span id="lblAudio">Audio</span></label>
+          <select id="audioMode"></select>
         </div>
       </div>
 
       <div class="control-row" style="margin-bottom:0;">
-        <label><span>Overlay</span></label>
-        <select id="overlayMode">
-          <option value="ymd_wm" selected>【YYYY Mon DD】 · ginza_tonic</option>
-          <option value="md_wm">【Mon DD】 · ginza_tonic</option>
-          <option value="ym_wm">【YYYY Mon】 · ginza_tonic</option>
-          <option value="month_wm">【Mon】 · ginza_tonic</option>
-          <option value="counter_wm">Frame counter · ginza_tonic</option>
-          <option value="ymd">【YYYY Mon DD】 only</option>
-          <option value="md">【Mon DD】 only</option>
-          <option value="counter">Frame counter only</option>
-          <option value="none">None</option>
-        </select>
+        <label><span id="lblOverlay">Overlay</span></label>
+        <select id="overlayMode"></select>
       </div>
 
       <div class="control-row" id="bgmUploadRow" style="display:none; margin-top:12px;">
-        <label><span>Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">None</strong></label>
+        <label><span id="lblBgmFile">Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">None</strong></label>
         <input type="file" id="bgmInput" accept="audio/*" style="width:100%; font-size:12px; color:var(--muted);" />
       </div>
 
-      <div class="meta-info" id="outputSummary">Output: 0 frames (0.0s @ 24fps)</div>
+      <div class="meta-info" id="outputSummary"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">3. Render</div>
+      <div class="card-title"><span id="titleStep3">3. Render</span></div>
       <button class="btn-primary" id="renderBtn" disabled>Add Media to Start</button>
       <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="status" id="statusText" style="margin-top:10px;"></div>
@@ -307,7 +312,7 @@
       </div>
     </div>
 
-    <footer>
+    <footer id="footerText">
       By <strong>ginza_tonic</strong> · Processing runs locally in your browser.
     </footer>
   </div>
@@ -316,10 +321,168 @@
     const FPS = 24;
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
+    const I18N = {
+      en: {
+        title: 'my2026 — 24fps Frame Reel',
+        subtitle: 'Photos and clips, sequenced frame by frame.',
+        step1: '1. Media',
+        uploadLabel: 'Select or drop photos & videos',
+        uploadSub: 'Supports multi-year archives · any count',
+        sortDateAsc: 'Date (Oldest → Newest)',
+        sortDateDesc: 'Date (Newest → Oldest)',
+        sortName: 'Name',
+        shuffle: 'Shuffle',
+        clearAll: 'Clear All',
+        step2: '2. Export',
+        lblDuration: 'Duration',
+        lblFill: 'When under target duration',
+        lblResolution: 'Resolution',
+        lblAspect: 'Aspect Ratio',
+        lblFit: 'Framing',
+        lblAudio: 'Audio',
+        lblOverlay: 'Overlay',
+        lblBgmFile: 'Audio File (MP3 / M4A / WAV)',
+        bgmNone: 'None',
+        bgmDecoding: 'Decoding...',
+        bgmFailed: 'Failed to load',
+        step3: '3. Render',
+        addToStart: 'Add Media to Start',
+        footer: 'By <strong>ginza_tonic</strong> · Processing runs locally in your browser.',
+        count: (n) => `${n} item${n === 1 ? '' : 's'}`,
+        added: (a, t) => `Added ${a} item${a === 1 ? '' : 's'} (${t} total).`,
+        summary: (f, s) => `Output: ${f} frames (${s}s @ 24fps)`,
+        renderBtn: (f, s) => `Render Reel (${f} frames · ${s}s)`,
+        prep: (i, t, p) => `Preparing frames: ${i} / ${t} (${p}%)`,
+        rendering: (i, t) => `Rendering: ${i} / ${t} frames`,
+        done: (f, s) => `Done — ${f} frames (${s}s @ 24fps)`,
+        dl: (ext) => `Download Video (.${ext.toUpperCase()})`,
+        durationOpts: [
+          ['natural', 'Natural (1 frame per item, no loop)'],
+          ['365', '365 frames (15.2s)'],
+          ['5', '5 seconds (120 frames)'],
+          ['10', '10 seconds (240 frames)'],
+          ['15', '15 seconds (360 frames)'],
+          ['30', '30 seconds (720 frames)']
+        ],
+        fillOpts: [
+          ['none', 'Do not stretch (stop at last item)'],
+          ['loop', 'Loop sequentially'],
+          ['spread', 'Stretch evenly'],
+          ['random', 'Random (no repeats)']
+        ],
+        aspectOpts: [
+          ['9:16', '9:16 (Vertical)'],
+          ['16:9', '16:9 (Landscape)'],
+          ['1:1', '1:1 (Square)']
+        ],
+        fitOpts: [
+          ['blur', 'Fit (Blurred backdrop)'],
+          ['cover', 'Fill (Crop edges)'],
+          ['contain', 'Fit (Black bars)']
+        ],
+        audioOpts: [
+          ['mute', 'Silent'],
+          ['bgm', 'Custom track']
+        ],
+        overlayOpts: [
+          ['ymd_wm', '【YYYY Mon DD】 · ginza_tonic'],
+          ['md_wm', '【Mon DD】 · ginza_tonic'],
+          ['ym_wm', '【YYYY Mon】 · ginza_tonic'],
+          ['month_wm', '【Mon】 · ginza_tonic'],
+          ['counter_wm', 'Frame counter · ginza_tonic'],
+          ['ymd', '【YYYY Mon DD】 only'],
+          ['md', '【Mon DD】 only'],
+          ['counter', 'Frame counter only'],
+          ['none', 'None']
+        ]
+      },
+      ja: {
+        title: 'my2026 — 24fps フレームリール',
+        subtitle: '写真と動画を、1コマずつ時系列でつなぐ。',
+        step1: '1. 素材を追加',
+        uploadLabel: '写真・動画を選択、またはドロップ',
+        uploadSub: '複数年・枚数制限なし',
+        sortDateAsc: '日付順（古い→新しい）',
+        sortDateDesc: '日付順（新しい→古い）',
+        sortName: '名前順',
+        shuffle: 'シャッフル',
+        clearAll: 'すべて削除',
+        step2: '2. 書き出し設定',
+        lblDuration: '時間枠',
+        lblFill: '時間枠に足りない場合',
+        lblResolution: '解像度',
+        lblAspect: 'アスペクト比',
+        lblFit: '画像の収め方',
+        lblAudio: '音声',
+        lblOverlay: 'オーバーレイ表示',
+        lblBgmFile: '音声ファイル（MP3 / M4A / WAV）',
+        bgmNone: '未選択',
+        bgmDecoding: '読み込み中...',
+        bgmFailed: '読み込みに失敗しました',
+        step3: '3. 書き出し',
+        addToStart: '素材を追加してください',
+        footer: 'By <strong>ginza_tonic</strong> · 処理はお使いのブラウザ内で完結します。',
+        count: (n) => `${n} 件`,
+        added: (a, t) => `${a} 件追加しました（合計 ${t} 件）`,
+        summary: (f, s) => `出力予定：${f} コマ（${s}秒 / 24fps）`,
+        renderBtn: (f, s) => `動画を生成（${f} コマ · ${s}秒）`,
+        prep: (i, t, p) => `素材を準備中：${i} / ${t}（${p}%）`,
+        rendering: (i, t) => `書き出し中：${i} / ${t} コマ`,
+        done: (f, s) => `完了：${f} コマ（${s}秒 / 24fps）`,
+        dl: (ext) => `動画をダウンロード（.${ext.toUpperCase()}）`,
+        durationOpts: [
+          ['natural', 'そのままの長さ（1素材1コマ・ループなし）'],
+          ['365', '365コマ（約15.2秒）'],
+          ['5', '5秒（120コマ）'],
+          ['10', '10秒（240コマ）'],
+          ['15', '15秒（360コマ）'],
+          ['30', '30秒（720コマ）']
+        ],
+        fillOpts: [
+          ['none', '引き延ばさない（末尾で終了）'],
+          ['loop', '順番にループ'],
+          ['spread', '均等に引き延ばす'],
+          ['random', 'ランダム配置（連続回避）']
+        ],
+        aspectOpts: [
+          ['9:16', '9:16（縦長）'],
+          ['16:9', '16:9（横長）'],
+          ['1:1', '1:1（正方形）']
+        ],
+        fitOpts: [
+          ['blur', '全体表示（ぼかし背景）'],
+          ['cover', '画面いっぱい（トリミング）'],
+          ['contain', '全体表示（黒帯）']
+        ],
+        audioOpts: [
+          ['mute', '無音'],
+          ['bgm', 'BGMファイルを追加']
+        ],
+        overlayOpts: [
+          ['ymd_wm', '【YYYY/MM/DD】 · ginza_tonic'],
+          ['md_wm', '【MM/DD】 · ginza_tonic'],
+          ['ym_wm', '【YYYY/MM】 · ginza_tonic'],
+          ['month_wm', '【MM月】 · ginza_tonic'],
+          ['counter_wm', 'コマ番号 · ginza_tonic'],
+          ['ymd', '【YYYY/MM/DD】 のみ'],
+          ['md', '【MM/DD】 のみ'],
+          ['counter', 'コマ番号のみ'],
+          ['none', 'なし']
+        ]
+      }
+    };
+
+    const savedLang = localStorage.getItem('my2026_lang');
+    let lang = (savedLang === 'en' || savedLang === 'ja')
+      ? savedLang
+      : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+
     let items = [];
     let bgmBuffer = null;
     let audioCtx = null;
 
+    const btnEn = document.getElementById('btnEn');
+    const btnJa = document.getElementById('btnJa');
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     const thumbGrid = document.getElementById('thumbGrid');
@@ -344,28 +507,92 @@
     const bgmInfo = document.getElementById('bgmInfo');
     const overlayMode = document.getElementById('overlayMode');
 
+    function populateSelect(sel, opts, fallbackVal) {
+      const prev = sel.value || fallbackVal;
+      sel.innerHTML = '';
+      opts.forEach(([val, label]) => {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = label;
+        sel.appendChild(o);
+      });
+      if (opts.some(([v]) => v === prev)) sel.value = prev;
+      else if (fallbackVal) sel.value = fallbackVal;
+    }
+
+    function applyLanguage(newLang) {
+      lang = newLang;
+      localStorage.setItem('my2026_lang', lang);
+      document.documentElement.lang = lang;
+      const t = I18N[lang];
+      document.title = t.title;
+      btnEn.classList.toggle('active', lang === 'en');
+      btnJa.classList.toggle('active', lang === 'ja');
+
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('titleStep1').textContent = t.step1;
+      document.getElementById('uploadLabel').textContent = t.uploadLabel;
+      document.getElementById('uploadSub').textContent = t.uploadSub;
+      document.getElementById('sortDateAscBtn').textContent = t.sortDateAsc;
+      document.getElementById('sortDateDescBtn').textContent = t.sortDateDesc;
+      document.getElementById('sortNameBtn').textContent = t.sortName;
+      document.getElementById('shuffleBtn').textContent = t.shuffle;
+      document.getElementById('clearAllBtn').textContent = t.clearAll;
+      document.getElementById('titleStep2').textContent = t.step2;
+      document.getElementById('lblDuration').textContent = t.lblDuration;
+      document.getElementById('lblFill').textContent = t.lblFill;
+      document.getElementById('lblResolution').textContent = t.lblResolution;
+      document.getElementById('lblAspect').textContent = t.lblAspect;
+      document.getElementById('lblFit').textContent = t.lblFit;
+      document.getElementById('lblAudio').textContent = t.lblAudio;
+      document.getElementById('lblOverlay').textContent = t.lblOverlay;
+      document.getElementById('lblBgmFile').textContent = t.lblBgmFile;
+      document.getElementById('titleStep3').textContent = t.step3;
+      document.getElementById('footerText').innerHTML = t.footer;
+
+      if (!bgmBuffer) bgmInfo.textContent = t.bgmNone;
+
+      populateSelect(durationMode, t.durationOpts, 'natural');
+      populateSelect(fillMode, t.fillOpts, 'none');
+      populateSelect(aspectMode, t.aspectOpts, '9:16');
+      populateSelect(fitMode, t.fitOpts, 'blur');
+      populateSelect(audioMode, t.audioOpts, 'mute');
+      populateSelect(overlayMode, t.overlayOpts, 'ymd_wm');
+
+      countBadge.textContent = t.count(items.length);
+      updateSummary();
+    }
+
+    btnEn.addEventListener('click', () => applyLanguage('en'));
+    btnJa.addEventListener('click', () => applyLanguage('ja'));
+
     const pad2 = (n) => String(n).padStart(2, '0');
 
     function formatYMD(ts) {
       const d = new Date(ts || Date.now());
-      return `【${d.getFullYear()} ${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
+      return lang === 'ja'
+        ? `【${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}】`
+        : `【${d.getFullYear()} ${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
     }
     function formatMD(ts) {
       const d = new Date(ts || Date.now());
-      return `【${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
+      return lang === 'ja'
+        ? `【${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}】`
+        : `【${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
     }
     function formatYM(ts) {
       const d = new Date(ts || Date.now());
-      return `【${d.getFullYear()} ${MONTHS[d.getMonth()]}】`;
+      return lang === 'ja'
+        ? `【${d.getFullYear()}/${pad2(d.getMonth() + 1)}】`
+        : `【${d.getFullYear()} ${MONTHS[d.getMonth()]}】`;
     }
     function formatMonthOnly(ts) {
       const d = new Date(ts || Date.now());
-      return `【${MONTHS[d.getMonth()]}】`;
+      return lang === 'ja' ? `【${d.getMonth() + 1}月】` : `【${MONTHS[d.getMonth()]}】`;
     }
     function formatShortYMD(ts) {
       const d = new Date(ts || Date.now());
-      const yy = String(d.getFullYear()).slice(-2);
-      return `${yy}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`;
+      return `${String(d.getFullYear()).slice(-2)}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`;
     }
 
     function getTargetFrameCount() {
@@ -385,14 +612,13 @@
     }
 
     function updateSummary() {
+      const t = I18N[lang];
       fillMode.disabled = durationMode.value === 'natural';
       const planned = getPlannedFrames();
       const sec = (planned / FPS).toFixed(1);
-      outputSummary.textContent = `Output: ${planned} frames (${sec}s @ 24fps)`;
+      outputSummary.textContent = t.summary(planned, sec);
       renderBtn.disabled = items.length === 0;
-      renderBtn.textContent = items.length > 0
-        ? `Render Reel (${planned} frames · ${sec}s)`
-        : 'Add Media to Start';
+      renderBtn.textContent = items.length > 0 ? t.renderBtn(planned, sec) : t.addToStart;
     }
 
     function updateCanvasSize() {
@@ -414,7 +640,6 @@
     fillMode.addEventListener('change', updateSummary);
     resolutionMode.addEventListener('change', updateCanvasSize);
     aspectMode.addEventListener('change', updateCanvasSize);
-    updateCanvasSize();
 
     audioMode.addEventListener('change', () => {
       bgmUploadRow.style.display = audioMode.value === 'bgm' ? 'block' : 'none';
@@ -423,7 +648,8 @@
     bgmInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      bgmInfo.textContent = 'Decoding...';
+      const t = I18N[lang];
+      bgmInfo.textContent = t.bgmDecoding;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const arr = await file.arrayBuffer();
@@ -431,7 +657,7 @@
         bgmInfo.textContent = `${file.name.slice(0, 20)} (${bgmBuffer.duration.toFixed(1)}s)`;
       } catch (err) {
         bgmBuffer = null;
-        bgmInfo.textContent = 'Failed to load';
+        bgmInfo.textContent = t.bgmFailed;
       }
     });
 
@@ -447,7 +673,7 @@
           lastModified: file.lastModified || Date.now()
         });
       });
-      statusText.textContent = `Added ${incoming.length} item${incoming.length === 1 ? '' : 's'} (${items.length} total).`;
+      statusText.textContent = I18N[lang].added(incoming.length, items.length);
       refreshUI();
     }
 
@@ -465,7 +691,7 @@
       refreshUI();
     });
     document.getElementById('sortNameBtn').addEventListener('click', () => {
-      items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+      items.sort((a, b) => a.name.localeCompare(b.name, lang));
       refreshUI();
     });
     document.getElementById('shuffleBtn').addEventListener('click', () => {
@@ -491,7 +717,7 @@
     }
 
     function refreshUI() {
-      countBadge.textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
+      countBadge.textContent = I18N[lang].count(items.length);
       thumbGrid.innerHTML = '';
 
       items.forEach((it, idx) => {
@@ -651,6 +877,7 @@
 
     renderBtn.addEventListener('click', async () => {
       if (items.length === 0) return;
+      const t = I18N[lang];
       renderBtn.disabled = true;
       resultVideo.style.display = 'none';
       downloadLink.style.display = 'none';
@@ -672,7 +899,7 @@
         cache.set(it.id, await prerenderToOffscreen(it, cw, ch, currentFit));
         const pct = Math.round(((i + 1) / uniqueIds.length) * 50);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = `Preparing frames: ${i + 1} / ${uniqueIds.length} (${pct}%)`;
+        statusText.textContent = t.prep(i + 1, uniqueIds.length, pct);
       }
 
       ctx.drawImage(cache.get(seq[0].id), 0, 0);
@@ -689,7 +916,7 @@
         audioSource.buffer = bgmBuffer;
         audioSource.loop = bgmBuffer.duration < targetDurationSec;
         audioSource.connect(dest);
-        dest.stream.getAudioTracks().forEach(t => combinedStream.addTrack(t));
+        dest.stream.getAudioTracks().forEach(tr => combinedStream.addTrack(tr));
       }
 
       let mimeType = 'video/webm';
@@ -720,7 +947,7 @@
 
         const pct = 50 + Math.round(((f + 1) / totalFrames) * 50);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = `Rendering: ${f + 1} / ${totalFrames} frames`;
+        statusText.textContent = t.rendering(f + 1, totalFrames);
 
         const wait = (startTime + (f + 1) * frameMs) - performance.now();
         if (wait > 0) await new Promise(r => setTimeout(r, wait));
@@ -737,11 +964,14 @@
       resultVideo.src = outUrl; resultVideo.style.display = 'block';
       downloadLink.href = outUrl;
       downloadLink.download = `my2026_${totalFrames}frames.${ext}`;
-      downloadLink.textContent = `Download Video (.${ext.toUpperCase()})`;
+      downloadLink.textContent = t.dl(ext);
       downloadLink.style.display = 'block';
-      statusText.textContent = `Done — ${totalFrames} frames (${targetDurationSec.toFixed(1)}s @ 24fps)`;
+      statusText.textContent = t.done(totalFrames, targetDurationSec.toFixed(1));
       renderBtn.disabled = false;
     });
+
+    applyLanguage(lang);
+    updateCanvasSize();
   </script>
 </body>
 </html>
