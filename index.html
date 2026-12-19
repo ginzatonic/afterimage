@@ -135,7 +135,7 @@
       font-weight: 600;
     }
 
-    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
     .btn-sub {
       background: var(--surface-elevated);
       color: #cfd5e3;
@@ -157,7 +157,7 @@
       grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
       gap: 6px;
       margin-top: 14px;
-      max-height: 220px;
+      max-height: 240px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -168,6 +168,11 @@
       overflow: hidden;
       background: #000;
       border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .thumb-item.has-month {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(8, 217, 214, 0.4);
     }
     .thumb-item img, .thumb-item video {
       width: 100%; height: 100%; object-fit: cover; display: block;
@@ -176,6 +181,12 @@
       position: absolute; bottom: 3px; left: 3px;
       background: rgba(0, 0, 0, 0.75); color: #fff;
       font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
+    }
+    .thumb-month {
+      position: absolute; top: 3px; left: 3px;
+      background: var(--cyan); color: #05070a;
+      font-size: 8px; font-weight: 800; padding: 1px 4px; border-radius: 4px;
+      letter-spacing: 0.3px;
     }
     .thumb-del {
       position: absolute; top: 3px; right: 3px;
@@ -296,11 +307,12 @@
         <button class="btn-sub" id="sortNameBtn" type="button">Name</button>
         <button class="btn-sub" id="sortDateBtn" type="button">Date</button>
         <button class="btn-sub" id="shuffleBtn" type="button">Shuffle</button>
-        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear</button>
+        <button class="btn-sub" id="clearMonthsBtn" type="button">Clear Months</button>
+        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear All</button>
       </div>
 
       <div class="thumb-grid" id="thumbGrid"></div>
-      <div class="note">Media is pre-rendered in memory before recording to keep the output locked to 365 frames (15.2s at 24fps).</div>
+      <div class="note">Tap any thumbnail to toggle a month marker (JAN–DEC) when sorting manually.</div>
     </div>
 
     <!-- Step 2: Settings -->
@@ -328,6 +340,14 @@
 
       <div class="grid-2">
         <div class="control-row">
+          <label><span>Framing</span></label>
+          <select id="fitMode">
+            <option value="blur" selected>Fit (Blurred backdrop)</option>
+            <option value="cover">Fill (Crop edges)</option>
+            <option value="contain">Fit (Black bars)</option>
+          </select>
+        </div>
+        <div class="control-row">
           <label><span>If under 365 items</span></label>
           <select id="fillMode">
             <option value="loop" selected>Loop sequentially</option>
@@ -335,6 +355,9 @@
             <option value="random">Random (no repeats)</option>
           </select>
         </div>
+      </div>
+
+      <div class="grid-2">
         <div class="control-row">
           <label><span>Audio</span></label>
           <select id="audioMode">
@@ -342,21 +365,21 @@
             <option value="bgm">Custom track</option>
           </select>
         </div>
+        <div class="control-row" style="margin-bottom:0;">
+          <label><span>Overlay</span></label>
+          <select id="overlayMode">
+            <option value="date_wm" selected>my2026 · Date (JAN–DEC) · ginza_tonic</option>
+            <option value="watermark">my2026 · Counter · ginza_tonic</option>
+            <option value="date">my2026 · Date (JAN–DEC)</option>
+            <option value="counter">Counter only (001/365)</option>
+            <option value="none">None</option>
+          </select>
+        </div>
       </div>
 
-      <div class="control-row" id="bgmUploadRow" style="display:none;">
+      <div class="control-row" id="bgmUploadRow" style="display:none; margin-top:12px;">
         <label><span>Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">None</strong></label>
         <input type="file" id="bgmInput" accept="audio/*" style="width:100%; font-size:12px; color:var(--muted);" />
-      </div>
-
-      <div class="control-row" style="margin-bottom:0;">
-        <label><span>Overlay</span></label>
-        <select id="overlayMode">
-          <option value="watermark" selected>my2026 · Counter · ginza_tonic</option>
-          <option value="my2026">my2026 · Counter</option>
-          <option value="counter">Counter only (001/365)</option>
-          <option value="none">None</option>
-        </select>
       </div>
     </div>
 
@@ -384,6 +407,20 @@
     const FPS = 24;
     const TARGET_DURATION_SEC = TARGET_FRAMES / FPS;
 
+    const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+
+    function dayIndexToLabel(frameIdx) {
+      let d = frameIdx;
+      for (let m = 0; m < 12; m++) {
+        if (d < MONTH_DAYS[m]) {
+          return `${MONTHS[m]} ${String(d + 1).padStart(2, '0')}`;
+        }
+        d -= MONTH_DAYS[m];
+      }
+      return 'DEC 31';
+    }
+
     let items = [];
     let bgmBuffer = null;
     let audioCtx = null;
@@ -402,6 +439,7 @@
     const downloadLink = document.getElementById('downloadLink');
     const resolutionMode = document.getElementById('resolutionMode');
     const aspectMode = document.getElementById('aspectMode');
+    const fitMode = document.getElementById('fitMode');
     const fillMode = document.getElementById('fillMode');
     const audioMode = document.getElementById('audioMode');
     const bgmUploadRow = document.getElementById('bgmUploadRow');
@@ -466,7 +504,8 @@
           url,
           type: file.type.startsWith('video/') ? 'video' : 'image',
           name: file.name,
-          lastModified: file.lastModified || 0
+          lastModified: file.lastModified || 0,
+          monthMarker: null // 0..11 or null
         });
       });
       if (incoming.length > remain) {
@@ -504,6 +543,10 @@
       }
       refreshUI();
     });
+    document.getElementById('clearMonthsBtn').addEventListener('click', () => {
+      items.forEach(it => it.monthMarker = null);
+      refreshUI();
+    });
     document.getElementById('clearAllBtn').addEventListener('click', () => {
       items.forEach(it => URL.revokeObjectURL(it.url));
       items = [];
@@ -519,13 +562,28 @@
       }
     }
 
+    function cycleMonthMarker(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      if (it.monthMarker === null) it.monthMarker = 0;
+      else if (it.monthMarker < 11) it.monthMarker += 1;
+      else it.monthMarker = null;
+      refreshUI();
+    }
+
     function refreshUI() {
       countBadge.textContent = `${items.length} / ${TARGET_FRAMES}`;
       thumbGrid.innerHTML = '';
 
       items.forEach((it, idx) => {
         const div = document.createElement('div');
-        div.className = 'thumb-item';
+        div.className = 'thumb-item' + (it.monthMarker !== null ? ' has-month' : '');
+        div.title = 'Tap to toggle month marker';
+        div.onclick = (e) => {
+          if (e.target.classList.contains('thumb-del')) return;
+          cycleMonthMarker(it.id);
+        };
+
         if (it.type === 'image') {
           const img = document.createElement('img');
           img.src = it.url;
@@ -538,6 +596,14 @@
           vid.preload = 'metadata';
           div.appendChild(vid);
         }
+
+        if (it.monthMarker !== null) {
+          const mBadge = document.createElement('span');
+          mBadge.className = 'thumb-month';
+          mBadge.textContent = MONTHS[it.monthMarker];
+          div.appendChild(mBadge);
+        }
+
         const badge = document.createElement('span');
         badge.className = 'thumb-idx';
         badge.textContent = String(idx + 1).padStart(3, '0');
@@ -582,16 +648,34 @@
       return seq;
     }
 
-    function drawCoverToCtx(targetCtx, cw, ch, el, vw, vh) {
-      const scale = Math.max(cw / vw, ch / vh);
-      const dw = vw * scale, dh = vh * scale;
-      const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
+    function drawFramedToCtx(targetCtx, cw, ch, el, vw, vh, mode) {
       targetCtx.fillStyle = '#000';
       targetCtx.fillRect(0, 0, cw, ch);
-      targetCtx.drawImage(el, dx, dy, dw, dh);
+
+      if (mode === 'cover') {
+        const scale = Math.max(cw / vw, ch / vh);
+        const dw = vw * scale, dh = vh * scale;
+        targetCtx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        return;
+      }
+
+      if (mode === 'blur') {
+        // Blurred background fill
+        const bgScale = Math.max(cw / vw, ch / vh) * 1.08;
+        const bw = vw * bgScale, bh = vh * bgScale;
+        targetCtx.save();
+        targetCtx.filter = 'blur(24px) brightness(0.55)';
+        targetCtx.drawImage(el, (cw - bw) / 2, (ch - bh) / 2, bw, bh);
+        targetCtx.restore();
+      }
+
+      // Contained foreground (no cropping)
+      const scale = Math.min(cw / vw, ch / vh);
+      const dw = vw * scale, dh = vh * scale;
+      targetCtx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     }
 
-    function prerenderToOffscreen(item, cw, ch) {
+    function prerenderToOffscreen(item, cw, ch, mode) {
       return new Promise((resolve) => {
         const off = document.createElement('canvas');
         off.width = cw;
@@ -603,7 +687,7 @@
         if (item.type === 'image') {
           const img = new Image();
           img.onload = () => {
-            drawCoverToCtx(octx, cw, ch, img, img.naturalWidth || cw, img.naturalHeight || ch);
+            drawFramedToCtx(octx, cw, ch, img, img.naturalWidth || cw, img.naturalHeight || ch, mode);
             resolve(off);
           };
           img.onerror = () => resolve(off);
@@ -618,7 +702,7 @@
             if (finished) return;
             finished = true;
             if (vid.videoWidth && vid.videoHeight) {
-              drawCoverToCtx(octx, cw, ch, vid, vid.videoWidth, vid.videoHeight);
+              drawFramedToCtx(octx, cw, ch, vid, vid.videoWidth, vid.videoHeight, mode);
             }
             vid.src = '';
             vid.load();
@@ -633,7 +717,7 @@
       });
     }
 
-    function drawOverlay(frameIdx) {
+    function drawOverlay(frameIdx, activeMonthLabel) {
       const mode = overlayMode.value;
       if (mode === 'none') return;
 
@@ -645,7 +729,7 @@
       ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
       ctx.shadowBlur = 8;
 
-      if (mode === 'my2026' || mode === 'watermark') {
+      if (mode === 'date_wm' || mode === 'watermark' || mode === 'date') {
         ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.textAlign = 'left';
@@ -653,7 +737,7 @@
         ctx.fillText('my2026', pad, pad);
       }
 
-      if (mode === 'watermark') {
+      if (mode === 'date_wm' || mode === 'watermark') {
         ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
         ctx.textAlign = 'left';
@@ -665,8 +749,12 @@
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       ctx.textAlign = 'right';
       ctx.textBaseline = 'bottom';
-      ctx.fillText(`${String(frameIdx + 1).padStart(3, '0')}/${TARGET_FRAMES}`, canvas.width - pad, canvas.height - pad);
 
+      const rightText = (mode === 'date_wm' || mode === 'date')
+        ? (activeMonthLabel || dayIndexToLabel(frameIdx))
+        : `${String(frameIdx + 1).padStart(3, '0')}/${TARGET_FRAMES}`;
+
+      ctx.fillText(rightText, canvas.width - pad, canvas.height - pad);
       ctx.restore();
     }
 
@@ -682,11 +770,12 @@
       updateCanvasSize();
       const cw = canvas.width;
       const ch = canvas.height;
+      const currentFit = fitMode.value;
 
       const cache = new Map();
       for (let i = 0; i < items.length; i++) {
         const it = items[i];
-        const off = await prerenderToOffscreen(it, cw, ch);
+        const off = await prerenderToOffscreen(it, cw, ch, currentFit);
         cache.set(it.id, off);
         const pct = Math.round(((i + 1) / items.length) * 50);
         progressBar.style.width = `${pct}%`;
@@ -694,9 +783,10 @@
       }
 
       const seq = buildSequence(items, fillMode.value);
+      const hasManualMonths = items.some(it => it.monthMarker !== null);
 
       ctx.drawImage(cache.get(seq[0].id), 0, 0);
-      drawOverlay(0);
+      drawOverlay(0, hasManualMonths ? (seq[0].monthMarker !== null ? MONTHS[seq[0].monthMarker] : '') : null);
 
       const canvasStream = canvas.captureStream(FPS);
       const videoTrack = canvasStream.getVideoTracks()[0];
@@ -734,11 +824,17 @@
 
       const frameMs = 1000 / FPS;
       const startTime = performance.now();
+      let currentMonthLabel = '';
 
       for (let f = 0; f < TARGET_FRAMES; f++) {
-        const frameCanvas = cache.get(seq[f].id);
+        const item = seq[f];
+        if (hasManualMonths && item.monthMarker !== null) {
+          currentMonthLabel = MONTHS[item.monthMarker];
+        }
+
+        const frameCanvas = cache.get(item.id);
         ctx.drawImage(frameCanvas, 0, 0);
-        drawOverlay(f);
+        drawOverlay(f, hasManualMonths ? currentMonthLabel : null);
 
         const pct = 50 + Math.round(((f + 1) / TARGET_FRAMES) * 50);
         progressBar.style.width = `${pct}%`;
