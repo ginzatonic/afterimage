@@ -233,7 +233,12 @@
     }
 
     footer { text-align: center; margin-top: 24px; font-size: 12px; color: var(--muted); line-height: 1.6; }
-    footer strong { color: #cfd5e3; font-weight: 600; letter-spacing: 0.3px; }
+    footer a {
+      color: #cfd5e3; font-weight: 600; letter-spacing: 0.3px;
+      text-decoration: none; border-bottom: 1px solid rgba(207, 213, 227, 0.35);
+      transition: 0.15s;
+    }
+    footer a:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
   </style>
 </head>
 <body>
@@ -323,17 +328,22 @@
       </div>
 
       <div class="grid-2">
-        <div class="control-row" style="margin-bottom:0;">
-          <label><span id="lblOverlay">日付オーバーレイ</span></label>
-          <select id="overlayMode"></select>
+        <div class="control-row">
+          <label><span id="lblDateOverlay">日付表示</span></label>
+          <select id="dateOverlayMode"></select>
         </div>
-        <div class="control-row" style="margin-bottom:0;">
-          <label>
-            <span id="lblCredit">クレジット / ID</span>
-            <span class="control-hint" id="creditHint">空欄で非表示</span>
-          </label>
-          <input type="text" id="creditInput" value="ginza_tonic" maxlength="32" placeholder="ginza_tonic" />
+        <div class="control-row">
+          <label><span id="lblCounterOverlay">コマ数表示</span></label>
+          <select id="counterOverlayMode"></select>
         </div>
+      </div>
+
+      <div class="control-row" style="margin-bottom:0;">
+        <label>
+          <span id="lblCredit">クレジット / ID</span>
+          <span class="control-hint" id="creditHint">空欄で非表示</span>
+        </label>
+        <input type="text" id="creditInput" value="ginza_tonic" maxlength="32" placeholder="ginza_tonic" />
       </div>
 
       <div class="control-row" id="bgmUploadRow" style="display:none; margin-top:12px;">
@@ -366,7 +376,7 @@
     </div>
 
     <footer id="footerText">
-      By <strong>ginza_tonic</strong> · 処理はお使いのブラウザ内で完結します。
+      By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。
     </footer>
   </div>
 
@@ -396,7 +406,8 @@
         lblAspect: 'Aspect Ratio',
         lblFit: 'Framing',
         lblAudio: 'Audio',
-        lblOverlay: 'Date Overlay',
+        lblDateOverlay: 'Date Display',
+        lblCounterOverlay: 'Frame Counter',
         lblCredit: 'Credit / Handle',
         creditHint: 'Leave blank to hide',
         lblBgmFile: 'Audio File (MP3 / M4A / WAV)',
@@ -405,7 +416,7 @@
         bgmFailed: 'Failed to load',
         step3: '3. Render',
         addToStart: 'Add Media to Start',
-        footer: 'By <strong>ginza_tonic</strong> · Processing runs locally in your browser.',
+        footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
         count: (n) => `${n} item${n === 1 ? '' : 's'}`,
         added: (a, t) => `Added ${a} item${a === 1 ? '' : 's'} (${t} total).`,
         limitHit: (t) => `Limit reached (${MAX_ITEMS} max). Using ${t} items.`,
@@ -454,15 +465,16 @@
           ['mute', 'Silent'],
           ['bgm', 'Custom track']
         ],
-        overlayOpts: [
+        dateOverlayOpts: [
           ['ymd', '【YYYY Mon DD】'],
-          ['ymd_counter', '【YYYY Mon DD】 + Frame counter'],
           ['md', '【Mon DD】'],
-          ['md_counter', '【Mon DD】 + Frame counter'],
           ['ym', '【YYYY Mon】'],
           ['month', '【Mon】'],
-          ['counter', 'Frame counter'],
-          ['none', 'None']
+          ['none', 'Hidden']
+        ],
+        counterOverlayOpts: [
+          ['show', 'Show (001/365)'],
+          ['none', 'Hidden']
         ]
       },
       ja: {
@@ -485,7 +497,8 @@
         lblAspect: 'アスペクト比',
         lblFit: '画像の収め方',
         lblAudio: '音声',
-        lblOverlay: '日付オーバーレイ',
+        lblDateOverlay: '日付表示',
+        lblCounterOverlay: 'コマ数表示',
         lblCredit: 'クレジット / ID',
         creditHint: '空欄で非表示',
         lblBgmFile: '音声ファイル（MP3 / M4A / WAV）',
@@ -494,7 +507,7 @@
         bgmFailed: '読み込みに失敗しました',
         step3: '3. 書き出し',
         addToStart: '素材を追加してください',
-        footer: 'By <strong>ginza_tonic</strong> · 処理はお使いのブラウザ内で完結します。',
+        footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
         count: (n) => `${n} 件`,
         added: (a, t) => `${a} 件追加しました（合計 ${t} 件）`,
         limitHit: (t) => `上限（${MAX_ITEMS}個）に達したため、${t}件まで追加しました。`,
@@ -543,14 +556,15 @@
           ['mute', '無音'],
           ['bgm', 'BGMファイルを追加']
         ],
-        overlayOpts: [
+        dateOverlayOpts: [
           ['ymd', '【YYYY/MM/DD】'],
-          ['ymd_counter', '【YYYY/MM/DD】＋ コマ番号'],
           ['md', '【MM/DD】'],
-          ['md_counter', '【MM/DD】＋ コマ番号'],
           ['ym', '【YYYY/MM】'],
           ['month', '【MM月】'],
-          ['counter', 'コマ番号'],
+          ['none', 'なし']
+        ],
+        counterOverlayOpts: [
+          ['show', '表示（001/365）'],
           ['none', 'なし']
         ]
       }
@@ -601,7 +615,8 @@
     const bgmUploadRow = document.getElementById('bgmUploadRow');
     const bgmInput = document.getElementById('bgmInput');
     const bgmInfo = document.getElementById('bgmInfo');
-    const overlayMode = document.getElementById('overlayMode');
+    const dateOverlayMode = document.getElementById('dateOverlayMode');
+    const counterOverlayMode = document.getElementById('counterOverlayMode');
     const creditInput = document.getElementById('creditInput');
 
     const savedCredit = localStorage.getItem('my2026_credit');
@@ -653,7 +668,8 @@
       document.getElementById('lblAspect').textContent = t.lblAspect;
       document.getElementById('lblFit').textContent = t.lblFit;
       document.getElementById('lblAudio').textContent = t.lblAudio;
-      document.getElementById('lblOverlay').textContent = t.lblOverlay;
+      document.getElementById('lblDateOverlay').textContent = t.lblDateOverlay;
+      document.getElementById('lblCounterOverlay').textContent = t.lblCounterOverlay;
       document.getElementById('lblCredit').textContent = t.lblCredit;
       document.getElementById('creditHint').textContent = t.creditHint;
       document.getElementById('lblBgmFile').textContent = t.lblBgmFile;
@@ -671,7 +687,8 @@
       populateSelect(aspectMode, t.aspectOpts, '9:16');
       populateSelect(fitMode, t.fitOpts, 'blur');
       populateSelect(audioMode, t.audioOpts, 'mute');
-      populateSelect(overlayMode, t.overlayOpts, 'ymd');
+      populateSelect(dateOverlayMode, t.dateOverlayOpts, 'ymd');
+      populateSelect(counterOverlayMode, t.counterOverlayOpts, 'none');
 
       countBadge.textContent = t.count(items.length);
       updateSummary();
@@ -742,7 +759,6 @@
         customFramesHint.textContent = `${(cf / FPS).toFixed(1)}s @ 24fps`;
       }
 
-      // 「引き延ばさない」の文言を現在の枚数に応じて動的に更新
       const noneOpt = fillMode.querySelector('option[value="none"]');
       if (noneOpt) {
         noneOpt.textContent = t.fillNoneLabel(items.length);
@@ -1036,9 +1052,10 @@
     }
 
     function drawOverlay(frameIdx, totalFrames, item) {
-      const mode = overlayMode.value;
+      const dateMode = dateOverlayMode.value;
+      const showCounter = counterOverlayMode.value === 'show';
       const credit = creditInput.value.trim();
-      if (mode === 'none' && !credit) return;
+      if (dateMode === 'none' && !showCounter && !credit) return;
 
       const pad = Math.round(canvas.width * 0.045);
       const fontSize = Math.max(13, Math.round(canvas.width * 0.036));
@@ -1055,22 +1072,21 @@
         ctx.fillText(credit, pad, canvas.height - pad);
       }
 
-      if (mode !== 'none') {
-        const counterText = `${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`;
+      const parts = [];
+      if (dateMode === 'ymd') parts.push(formatYMD(item.lastModified));
+      else if (dateMode === 'md') parts.push(formatMD(item.lastModified));
+      else if (dateMode === 'ym') parts.push(formatYM(item.lastModified));
+      else if (dateMode === 'month') parts.push(formatMonthOnly(item.lastModified));
+
+      if (showCounter) {
+        parts.push(`${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`);
+      }
+
+      if (parts.length > 0) {
         ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-
-        let rightText = '';
-        if (mode === 'ymd') rightText = formatYMD(item.lastModified);
-        else if (mode === 'ymd_counter') rightText = `${formatYMD(item.lastModified)} ${counterText}`;
-        else if (mode === 'md') rightText = formatMD(item.lastModified);
-        else if (mode === 'md_counter') rightText = `${formatMD(item.lastModified)} ${counterText}`;
-        else if (mode === 'ym') rightText = formatYM(item.lastModified);
-        else if (mode === 'month') rightText = formatMonthOnly(item.lastModified);
-        else rightText = counterText;
-
-        ctx.fillText(rightText, canvas.width - pad, canvas.height - pad);
+        ctx.fillText(parts.join(' '), canvas.width - pad, canvas.height - pad);
       }
 
       ctx.restore();
