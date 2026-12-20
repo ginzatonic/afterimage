@@ -6,33 +6,32 @@
   <title>私の2026年を構成するnコマ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #050406;
-      --surface: #0d0a0f;
-      --surface-elevated: #161119;
-      --border: rgba(212, 175, 55, 0.18);
-      --border-strong: rgba(212, 175, 55, 0.42);
-      --gold: #d4af37;
-      --gold-light: #f3e09d;
-      --gold-dim: rgba(212, 175, 55, 0.65);
-      --crimson: #b81d38;
-      --crimson-bright: #e02847;
-      --crimson-glow: rgba(184, 29, 56, 0.35);
-      --text: #f3ece0;
-      --muted: #9a8d7f;
-      --radius: 14px;
+      --bg: #0c0c0e;
+      --surface: rgba(18, 18, 22, 0.9);
+      --surface-solid: #141418;
+      --surface-elevated: #1c1c22;
+      --border: #2c2c35;
+      --border-strong: #525260;
+      --accent: #e4e4e7;
+      --accent-inv: #09090b;
+      --highlight: #a3e635;
+      --danger: #f43f5e;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --radius: 4px;
     }
 
     * {
       box-sizing: border-box;
-      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
     }
 
     body {
       margin: 0;
-      padding: 28px 16px 64px;
+      padding: 20px 14px 64px;
       background-color: var(--bg);
       color: var(--text);
       display: flex;
@@ -43,82 +42,126 @@
       overflow-x: hidden;
     }
 
-    /* 12種類のフルーツ・モザイク背景レイヤー */
-    #bgMosaic {
-      position: fixed;
-      inset: -40px;
-      z-index: -2;
-      pointer-events: none;
-      filter: blur(55px) saturate(1.15);
-      opacity: 0.72;
-      transition: background 0.6s ease;
-    }
-    /* モザイクの質感をぼんやり整える暗幕レイヤー */
-    #bgVignette {
+    /* 12種類のフルーツモザイク背景レイヤー */
+    #fruitBgCanvas {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
       z-index: -1;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(5, 4, 6, 0.35), rgba(5, 4, 6, 0.88) 85%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 28px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 28px);
+      image-rendering: pixelated;
+      opacity: 0.42;
     }
 
-    .container { width: 100%; max-width: 760px; position: relative; }
+    .container {
+      width: 100%;
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+    }
 
+    /* ヘッダー：左にロゴ＋タイトル、右にコントロール */
     .top-bar {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
 
-    .theme-picker {
+    @media (max-width: 640px) {
+      .top-bar {
+        flex-direction: column;
+      }
+      .top-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(13, 10, 15, 0.82);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px 4px 12px;
-      flex-wrap: wrap;
+      gap: 14px;
+      min-width: 0;
     }
-    .theme-label {
+
+    /* ヘッダー内のロゴスロット（矩形・左配置） */
+    .logo-slot {
+      flex-shrink: 0;
+      height: 44px;
+      min-width: 44px;
+      padding: 0 8px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      overflow: hidden;
+    }
+    .logo-slot img {
+      height: 100%;
+      width: auto;
+      max-width: 120px;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-slot-placeholder {
       font-family: "IBM Plex Mono", monospace;
       font-size: 10px;
-      color: var(--gold-dim);
-      letter-spacing: 0.8px;
-      margin-right: 4px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
     }
-    .theme-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+
+    .title-block {
+      min-width: 0;
     }
-    .theme-dot:hover {
-      transform: scale(1.22);
+    .spec-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
-    .theme-dot.active {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45);
-      transform: scale(1.2);
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    header h1 span {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--highlight);
+    }
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .lang-toggle {
       display: inline-flex;
-      background: rgba(13, 10, 15, 0.92);
+      background: #09090b;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      border-radius: 3px;
+      padding: 2px;
     }
     .lang-btn {
       background: transparent;
@@ -126,438 +169,456 @@
       color: var(--muted);
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 4px 9px;
+      border-radius: 2px;
       cursor: pointer;
-      transition: 0.2s;
-      letter-spacing: 0.5px;
     }
     .lang-btn.active {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(184, 29, 56, 0.18));
-      color: var(--gold-light);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.18);
+      background: var(--text);
+      color: var(--accent-inv);
+      font-weight: 600;
     }
 
-    /* ヘッダー：左側にロゴ、右側にタイトル */
-    header {
-      margin-bottom: 28px;
-      padding: 8px 4px;
-    }
-    .header-inner {
+    /* 背景12種セレクター */
+    .bg-bar {
       display: flex;
       align-items: center;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-wrap: wrap;
     }
-    @media (max-width: 560px) {
-      .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
+    .bg-bar-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-
-    /* 丸型ではない角丸ロゴスロット（ヘッダー内左配置） */
-    .logo-slot {
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
-      border: 1px dashed rgba(212, 175, 55, 0.4);
-      border-radius: 12px;
+    .bg-swatches {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .bg-swatch {
+      width: 24px;
+      height: 22px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      color: #fff;
+      text-shadow: 0 1px 2px #000;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.08), rgba(13, 10, 15, 0.6));
-      overflow: hidden;
+      transition: transform 0.12s;
     }
-    .logo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    .bg-swatch:hover {
+      transform: translateY(-1px);
     }
-    .logo-slot-placeholder {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 9px;
-      letter-spacing: 1.4px;
-      color: var(--gold-dim);
-      text-transform: uppercase;
+    .bg-swatch.active {
+      border-color: #fff;
+      outline: 1px solid var(--highlight);
     }
 
-    .header-text {
-      text-align: left;
-      flex: 1;
-    }
-    .spec-line {
-      font-family: "Cinzel", serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 4px;
-      opacity: 0.9;
-    }
-    header h1 {
-      margin: 0;
-      font-family: "Shippori Mincho", "Cinzel", serif;
-      font-size: 28px;
-      letter-spacing: 1.8px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--text);
-      text-shadow: 0 2px 24px rgba(212, 175, 55, 0.16);
-    }
-    header h1.en-heading {
-      font-family: "Cinzel", "Shippori Mincho", serif;
-      letter-spacing: 2.4px;
-    }
-    header h1 span {
-      background: linear-gradient(135deg, #f3e09d 0%, #d4af37 45%, #b81d38 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-family: "Cinzel", serif;
-      font-weight: 800;
-    }
-    header p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-      letter-spacing: 0.3px;
-    }
-
-    .ornament {
-      width: 100%;
-      height: 1px;
-      margin: 18px 0 0;
-      background: linear-gradient(90deg, var(--gold), rgba(212, 175, 55, 0.12), transparent);
-      opacity: 0.45;
-    }
-
+    /* カード */
     .card {
-      background: linear-gradient(180deg, rgba(16, 12, 19, 0.84), rgba(10, 8, 12, 0.90));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.08);
+      padding: 18px;
+      margin-bottom: 14px;
     }
     .card-title {
-      font-family: "Cinzel", "Shippori Mincho", serif;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
       font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
+      letter-spacing: 0.04em;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .upload-box {
-      border: 1px dashed rgba(212, 175, 55, 0.32);
-      border-radius: 12px;
-      padding: 30px 16px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 3px;
+      padding: 26px 14px;
       text-align: center;
-      transition: all 0.25s ease;
-      background: rgba(212, 175, 55, 0.02);
+      background: #0a0a0d;
       cursor: pointer;
     }
     .upload-box:hover, .upload-box.dragover {
-      border-color: var(--gold);
-      background: rgba(184, 29, 56, 0.08);
-      box-shadow: inset 0 0 24px rgba(184, 29, 56, 0.12);
+      border-color: var(--text);
+      background: #141419;
     }
     .upload-box label {
       display: block;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       cursor: pointer;
-      font-size: 15px;
-      letter-spacing: 0.6px;
-      color: var(--gold-light);
+      font-size: 14px;
+      color: var(--text);
     }
     .upload-box input[type="file"] { display: none; }
     .upload-sub {
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
       color: var(--muted);
-      letter-spacing: 1px;
     }
 
     .count-badge {
       font-family: "IBM Plex Mono", monospace;
-      background: rgba(184, 29, 56, 0.18);
-      color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: #09090b;
+      color: var(--highlight);
+      border: 1px solid var(--border);
       font-size: 11px;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 2px;
     }
 
-    .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
-    .reorder-hint {
-      font-family: "IBM Plex Mono", "Shippori Mincho", monospace;
-      font-size: 10px;
-      color: var(--gold-dim);
-      margin-left: auto;
-      letter-spacing: 0.3px;
+    .action-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      align-items: center;
     }
     .btn-sub {
       background: var(--surface-elevated);
-      color: #d6cbb9;
+      color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-size: 11px;
       font-weight: 500;
       cursor: pointer;
-      transition: 0.18s;
-      letter-spacing: 0.3px;
     }
     .btn-sub:hover {
-      border-color: var(--gold);
-      color: var(--gold-light);
+      border-color: var(--text);
     }
-    .btn-danger { color: #e2788a; border-color: rgba(184, 29, 56, 0.35); }
-    .btn-danger:hover { border-color: var(--crimson-bright); color: #ffb3bf; }
+    .btn-danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    .btn-danger:hover {
+      border-color: var(--danger);
+      color: #fff;
+      background: rgba(244, 63, 94, 0.2);
+    }
+
+    .drag-hint {
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 10px;
+      color: var(--muted);
+      margin-left: auto;
+    }
 
     .thumb-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-      gap: 8px; margin-top: 14px; max-height: 280px; overflow-y: auto; padding: 2px 4px 2px 2px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
     .thumb-item {
-      position: relative; aspect-ratio: 1; border-radius: 7px; overflow: hidden;
-      background: #000; border: 1px solid rgba(212, 175, 55, 0.22);
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
       cursor: grab;
       user-select: none;
-      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
     }
-    .thumb-item:active { cursor: grabbing; }
+    .thumb-item:active {
+      cursor: grabbing;
+    }
     .thumb-item.dragging {
       opacity: 0.4;
-      transform: scale(0.95);
-      border-color: var(--gold-light);
+      border-color: var(--highlight);
     }
     .thumb-item.drag-over {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 2px rgba(243, 224, 157, 0.65);
-      transform: scale(1.04);
+      outline: 2px solid var(--highlight);
+      outline-offset: -2px;
     }
     .thumb-item img, .thumb-item video {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
       pointer-events: none;
     }
     .thumb-idx {
       font-family: "IBM Plex Mono", monospace;
-      position: absolute; bottom: 3px; left: 3px;
-      background: rgba(5, 4, 6, 0.85); color: var(--text);
-      font-size: 9px; font-weight: 500; padding: 1px 4px; border-radius: 3px;
-      pointer-events: none;
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      background: rgba(0, 0, 0, 0.85);
+      color: var(--text);
+      font-size: 9px;
+      padding: 1px 4px;
     }
     .thumb-date {
       font-family: "IBM Plex Mono", monospace;
-      position: absolute; top: 3px; left: 3px;
-      background: rgba(5, 4, 6, 0.85); color: var(--gold-light);
-      font-size: 8px; font-weight: 500; padding: 1px 4px; border-radius: 3px;
-      pointer-events: none;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      background: rgba(0, 0, 0, 0.85);
+      color: var(--highlight);
+      font-size: 8px;
+      padding: 1px 3px;
     }
     .thumb-del {
-      position: absolute; top: 3px; right: 3px;
-      background: rgba(184, 29, 56, 0.92); color: #fff;
-      border: none; border-radius: 50%; width: 17px; height: 17px;
-      font-size: 11px; line-height: 17px; padding: 0; cursor: pointer; text-align: center;
-      z-index: 2;
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(244, 63, 94, 0.92);
+      color: #fff;
+      border: none;
+      width: 16px;
+      height: 16px;
+      font-size: 11px;
+      line-height: 16px;
+      padding: 0;
+      cursor: pointer;
+      text-align: center;
+      border-radius: 2px;
     }
 
-    .control-row { margin-bottom: 14px; }
+    .control-row { margin-bottom: 12px; }
     .control-row label {
-      display: flex; justify-content: space-between; align-items: baseline;
-      font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #dfd4c1;
-      letter-spacing: 0.4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--text);
     }
     .control-hint {
       font-family: "IBM Plex Mono", monospace;
-      color: var(--gold-dim);
-      font-weight: 400;
+      color: var(--muted);
       font-size: 10px;
-      letter-spacing: 0.4px;
     }
     select, input[type="text"], input[type="number"] {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      background: #08060a; color: var(--text); border: 1px solid var(--border);
-      font-size: 13px; outline: none; transition: 0.18s;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 3px;
+      background: #09090b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      outline: none;
     }
     input[type="number"], input[type="text"] {
-      font-family: "IBM Plex Mono", "Shippori Mincho", monospace;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
     }
     select:focus, input[type="text"]:focus, input[type="number"]:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.12);
+      border-color: var(--text);
     }
-    select:disabled, input:disabled { opacity: 0.35; cursor: not-allowed; }
+    select:disabled, input:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-primary {
       width: 100%;
-      padding: 15px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      border-radius: 10px;
-      background: linear-gradient(135deg, #6e0e22 0%, #b81d38 52%, #7d1127 100%);
-      color: var(--gold-light);
-      font-family: "Shippori Mincho", "Cinzel", serif;
-      font-size: 15px;
+      padding: 13px;
+      border: 1px solid var(--text);
+      border-radius: 3px;
+      background: var(--text);
+      color: var(--accent-inv);
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.25s ease;
-      letter-spacing: 1.4px;
-      box-shadow: 0 10px 28px var(--crimson-glow), inset 0 1px 0 rgba(243, 224, 157, 0.28);
+      letter-spacing: 0.02em;
     }
     .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 34px rgba(184, 29, 56, 0.5), 0 0 18px rgba(212, 175, 55, 0.2);
-      border-color: var(--gold-light);
+      background: var(--highlight);
+      border-color: var(--highlight);
     }
     .btn-primary:disabled {
-      opacity: 0.38;
+      opacity: 0.35;
       cursor: not-allowed;
-      box-shadow: none;
+      background: var(--surface-elevated);
+      color: var(--muted);
+      border-color: var(--border);
     }
 
     .preview-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    canvas {
-      max-width: 100%; max-height: 380px; background: #000;
-      border-radius: 10px; border: 1px solid var(--border);
+    canvas#workCanvas {
+      max-width: 100%;
+      max-height: 380px;
+      background: #000;
+      border-radius: 2px;
+      border: 1px solid var(--border);
     }
     video#resultVideo {
-      width: 100%; max-height: 380px; border-radius: 10px; background: #000;
-      display: none; border: 1px solid var(--border-strong);
+      width: 100%;
+      max-height: 380px;
+      border-radius: 2px;
+      background: #000;
+      display: none;
+      border: 1px solid var(--border-strong);
     }
 
     .result-actions {
       display: none;
       width: 100%;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .download-btn {
-      display: block; width: 100%; padding: 14px; text-align: center;
-      background: linear-gradient(135deg, #f3e09d 0%, #d4af37 50%, #aa8420 100%);
-      color: #0b080d;
+      display: block;
+      width: 100%;
+      padding: 12px;
+      text-align: center;
+      background: var(--highlight);
+      color: #09090b;
       font-weight: 700;
-      border-radius: 10px;
+      border-radius: 3px;
       text-decoration: none;
-      font-size: 14px;
-      letter-spacing: 0.8px;
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+      font-size: 13px;
     }
     .btn-share-main {
-      width: 100%; padding: 12px; border-radius: 8px;
-      background: var(--surface-elevated); color: var(--gold-light);
-      border: 1px solid var(--border-strong); font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: 0.18s; text-align: center;
-      letter-spacing: 0.4px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 3px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
     }
-    .btn-share-main:hover {
-      border-color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.1);
-    }
+    .btn-share-main:hover { border-color: var(--text); }
 
     .share-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
     }
     .btn-share {
-      width: 100%; padding: 10px 8px; border-radius: 8px;
-      background: #09070b; color: #d6cbb9;
-      border: 1px solid var(--border); font-size: 12px; font-weight: 500;
-      cursor: pointer; transition: 0.18s; text-align: center; text-decoration: none;
+      width: 100%;
+      padding: 9px 6px;
+      border-radius: 3px;
+      background: #09090b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
       display: inline-block;
     }
-    .btn-share:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-share:hover { border-color: var(--text); }
 
     .status {
-      font-family: "IBM Plex Mono", "Shippori Mincho", monospace;
-      font-size: 11px; color: var(--gold-light); text-align: center; min-height: 18px; letter-spacing: 0.4px;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 11px;
+      color: var(--highlight);
+      text-align: center;
+      min-height: 16px;
     }
     .meta-info {
-      font-family: "IBM Plex Mono", "Shippori Mincho", monospace;
-      font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
     }
     .progress-bar-wrap {
-      width: 100%; height: 4px; background: #1d1721; border-radius: 999px;
-      overflow: hidden; margin-top: 10px; display: none;
+      width: 100%;
+      height: 4px;
+      background: #09090b;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 10px;
+      display: none;
     }
     .progress-bar {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-light));
+      height: 100%;
+      width: 0%;
+      background: var(--highlight);
       transition: width 0.08s linear;
     }
 
     footer {
-      text-align: center; margin-top: 28px; font-size: 12px; color: var(--muted);
-      line-height: 1.8; letter-spacing: 0.4px;
+      text-align: center;
+      margin-top: 20px;
+      padding: 10px;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
     footer a {
-      color: var(--gold-light); font-weight: 600; letter-spacing: 0.8px;
-      font-family: "Cinzel", serif;
-      text-decoration: none; border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-      transition: 0.18s;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
     }
-    footer a:hover { color: #fff; border-bottom-color: var(--gold-light); }
   </style>
 </head>
 <body>
-  <div id="bgMosaic"></div>
-  <div id="bgVignette"></div>
+  <canvas id="fruitBgCanvas" width="128" height="128"></canvas>
 
   <div class="container">
-    <div class="top-bar">
-      <div class="theme-picker" id="themePicker" aria-label="Fruit Mosaic Background">
-        <span class="theme-label" id="themeLabel">BG</span>
-        <!-- JSで12種類のドットを生成 -->
-      </div>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" id="btnEn">EN</button>
-        <button type="button" class="lang-btn" id="btnJa">日本語</button>
-      </div>
-    </div>
-
-    <header>
-      <div class="header-inner">
+    <header class="top-bar">
+      <div class="brand-row">
         <!-- ロゴ画像を足すときは、下の <span> を消して <img src="logo.png" alt="Logo" /> を入れてください -->
         <div class="logo-slot" id="logoSlot" aria-label="Logo">
           <span class="logo-slot-placeholder">LOGO</span>
         </div>
-        <div class="header-text">
+        <div class="title-block">
           <div class="spec-line">Produced by Dopamine Age Ltd.</div>
           <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
           <p id="subtitle">1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう</p>
         </div>
       </div>
-      <div class="ornament"></div>
+
+      <div class="top-controls">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" id="btnEn">EN</button>
+          <button type="button" class="lang-btn" id="btnJa">日本語</button>
+        </div>
+      </div>
     </header>
+
+    <!-- 背景12種（フルーツモザイク） -->
+    <div class="bg-bar">
+      <div class="bg-bar-label">
+        <span id="bgLabel">BG</span>
+        <span id="bgCurrentName" style="color:var(--text);">01 Strawberry</span>
+      </div>
+      <div class="bg-swatches" id="bgSwatches"></div>
+    </div>
 
     <div class="card">
       <div class="card-title">
-        <span id="titleStep1">I. 素材を追加</span>
+        <span id="titleStep1">01. 素材を追加</span>
         <span class="count-badge" id="countBadge">0 件</span>
       </div>
 
       <div class="upload-box" id="dropZone">
         <label for="fileInput" id="uploadLabel">写真・動画を選択、またはドロップ</label>
-        <div class="upload-sub" id="uploadSub">MAX365個</div>
+        <div class="upload-sub" id="uploadSub">MAX 365個</div>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple />
       </div>
 
@@ -566,14 +627,14 @@
         <button class="btn-sub" id="sortDateDescBtn" type="button">日付順（新しい→古い）</button>
         <button class="btn-sub" id="shuffleBtn" type="button">シャッフル</button>
         <button class="btn-sub btn-danger" id="clearAllBtn" type="button">すべて削除</button>
-        <span class="reorder-hint" id="reorderHint">※ドラッグで並び替え可能</span>
+        <span class="drag-hint" id="dragHint">※サムネイルをドラッグして並び替え可</span>
       </div>
 
       <div class="thumb-grid" id="thumbGrid"></div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span id="titleStep2">II. 書き出し設定</span></div>
+      <div class="card-title"><span id="titleStep2">02. 書き出し設定</span></div>
 
       <div class="grid-2">
         <div class="control-row">
@@ -651,7 +712,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span id="titleStep3">III. 書き出し</span></div>
+      <div class="card-title"><span id="titleStep3">03. 書き出し</span></div>
       <button class="btn-primary" id="renderBtn" disabled>素材を追加してください</button>
       <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="status" id="statusText" style="margin-top:10px;"></div>
@@ -677,69 +738,175 @@
   </div>
 
   <script>
+    /* =========================================
+       12種類のフルーツモザイク背景ジェネレーター
+    ========================================= */
+    const FRUIT_BGS = [
+      { id: 0,  name: '01 Strawberry', base: '#1a0a0e', colors: ['#e11d48', '#f43f5e', '#fb7185', '#4ade80'], type: 'strawberry' },
+      { id: 1,  name: '02 Orange',     base: '#190f05', colors: ['#ea580c', '#f97316', '#fb923c', '#22c55e'], type: 'citrus' },
+      { id: 2,  name: '03 Lemon',      base: '#171506', colors: ['#ca8a04', '#eab308', '#facc15', '#84cc16'], type: 'lemon' },
+      { id: 3,  name: '04 Kiwi',       base: '#0d1709', colors: ['#65a30d', '#84cc16', '#bef264', '#3f2e1f'], type: 'kiwi' },
+      { id: 4,  name: '05 Melon',      base: '#0b1610', colors: ['#4ade80', '#86efac', '#16a34a', '#d9f99d'], type: 'melon' },
+      { id: 5,  name: '06 Watermelon', base: '#18090c', colors: ['#15803d', '#22c55e', '#f43f5e', '#111827'], type: 'watermelon' },
+      { id: 6,  name: '07 Grape',      base: '#110a1c', colors: ['#7e22ce', '#9333ea', '#c084fc', '#4ade80'], type: 'grape' },
+      { id: 7,  name: '08 Blueberry',  base: '#080e1c', colors: ['#1d4ed8', '#2563eb', '#60a5fa', '#93c5fd'], type: 'berry' },
+      { id: 8,  name: '09 Peach',      base: '#1b100e', colors: ['#f97316', '#fda4af', '#fecdd3', '#84cc16'], type: 'peach' },
+      { id: 9,  name: '10 Cherry',     base: '#17070b', colors: ['#be123c', '#e11d48', '#fda4af', '#4d7c0f'], type: 'cherry' },
+      { id: 10, name: '11 Apple',      base: '#190808', colors: ['#dc2626', '#ef4444', '#fca5a5', '#65a30d'], type: 'apple' },
+      { id: 11, name: '12 Banana',     base: '#171406', colors: ['#eab308', '#fde047', '#fef08a', '#78350f'], type: 'banana' }
+    ];
+
+    const bgCanvas = document.getElementById('fruitBgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const bgSwatches = document.getElementById('bgSwatches');
+    const bgCurrentName = document.getElementById('bgCurrentName');
+
+    // 10x10のドット絵風フルーツ形状マスク
+    function drawFruitShape(ctx, type, cx, cy, s, cols) {
+      const [c1, c2, c3, cLeaf] = cols;
+      const px = (x, y, c) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(Math.round(cx + x * s), Math.round(cy + y * s), s, s);
+      };
+
+      if (type === 'strawberry') {
+        [[-1,-3],[0,-3],[1,-3]].forEach(([x,y]) => px(x,y,cLeaf));
+        for (let y=-2; y<=2; y++) {
+          const w = y === 2 ? 0 : (y === 1 ? 1 : 2);
+          for (let x=-w; x<=w; x++) {
+            px(x, y, (x+y)%2===0 ? c1 : c2);
+          }
+        }
+        px(-1,0,c3); px(1,-1,c3);
+      } else if (type === 'citrus' || type === 'kiwi' || type === 'peach' || type === 'apple') {
+        for (let y=-2; y<=2; y++) {
+          for (let x=-2; x<=2; x++) {
+            if (Math.abs(x)===2 && Math.abs(y)===2) continue;
+            let c = (x*x + y*y <= 1) ? c3 : ((x+y)%2===0 ? c1 : c2);
+            if (type === 'kiwi' && x===0 && y===0) c = cLeaf;
+            px(x, y, c);
+          }
+        }
+        if (type === 'apple' || type === 'peach') px(0,-3,cLeaf);
+        if (type === 'citrus') px(1,-3,cLeaf);
+      } else if (type === 'lemon') {
+        for (let y=-1; y<=1; y++) {
+          for (let x=-2; x<=2; x++) px(x, y, (x+y)%2===0 ? c1 : c2);
+        }
+        px(-3,0,c3); px(3,0,c3); px(0,-2,cLeaf);
+      } else if (type === 'melon') {
+        for (let y=-2; y<=2; y++) {
+          for (let x=-2; x<=2; x++) {
+            if (Math.abs(x)===2 && Math.abs(y)===2) continue;
+            px(x, y, (Math.abs(x-y)%2===0) ? c1 : c2);
+          }
+        }
+        px(0,-3,c3);
+      } else if (type === 'watermelon') {
+        for (let x=-3; x<=3; x++) px(x, 2, c1);
+        for (let x=-2; x<=2; x++) px(x, 1, c2);
+        for (let x=-2; x<=2; x++) px(x, 0, c3);
+        for (let x=-1; x<=1; x++) px(x, -1, c3);
+        px(0,-2,c3); px(-1,0,cLeaf); px(1,0,cLeaf);
+      } else if (type === 'grape') {
+        px(0,-3,cLeaf);
+        [[-1,-2],[0,-2],[1,-2],[-1,-1],[0,-1],[1,-1],[0,0],[1,0],[0,1]].forEach(([x,y],i) => {
+          px(x, y, i%3===0 ? c3 : (i%2===0 ? c1 : c2));
+        });
+      } else if (type === 'berry') {
+        [[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0],[0,1]].forEach(([x,y],i) => {
+          px(x, y, i%2===0 ? c1 : c2);
+        });
+        px(-1,-2,c3); px(1,-2,c3);
+      } else if (type === 'cherry') {
+        px(0,-3,cLeaf); px(-1,-2,cLeaf); px(1,-2,cLeaf);
+        px(-2,-1,c1); px(-1,-1,c2); px(-2,0,c2); px(-1,0,c3);
+        px(1,0,c1); px(2,0,c2); px(1,1,c2); px(2,1,c3);
+      } else if (type === 'banana') {
+        [[2,-2],[2,-1],[1,0],[0,1],[-1,1],[-2,0]].forEach(([x,y],i) => {
+          px(x, y, i%2===0 ? c1 : c2);
+          px(x, y-1, c3);
+        });
+        px(2,-3,cLeaf);
+      }
+    }
+
+    function renderFruitBackground(bgIdx) {
+      const f = FRUIT_BGS[bgIdx] || FRUIT_BGS[0];
+      const w = Math.max(96, Math.ceil(window.innerWidth / 12));
+      const h = Math.max(96, Math.ceil(window.innerHeight / 12));
+      bgCanvas.width = w;
+      bgCanvas.height = h;
+
+      bgCtx.fillStyle = f.base;
+      bgCtx.fillRect(0, 0, w, h);
+
+      // モザイク状のベースノイズ
+      for (let y = 0; y < h; y += 2) {
+        for (let x = 0; x < w; x += 2) {
+          if ((x * 13 + y * 7 + bgIdx * 17) % 11 === 0) {
+            bgCtx.fillStyle = f.colors[(x + y) % 3] + '28';
+            bgCtx.fillRect(x, y, 2, 2);
+          }
+        }
+      }
+
+      // フルーツのシルエットがぼんやり見える配置
+      const step = 18;
+      for (let gy = -4; gy < h + step; gy += step) {
+        for (let gx = -4; gx < w + step; gx += step) {
+          const offset = (Math.floor(gy / step) % 2) * (step / 2);
+          drawFruitShape(bgCtx, f.type, gx + offset, gy, 1.5, f.colors.map(c => c + 'cc'));
+        }
+      }
+
+      bgCurrentName.textContent = f.name;
+      localStorage.setItem('my2026_bg', String(bgIdx));
+      document.querySelectorAll('.bg-swatch').forEach((el, i) => {
+        el.classList.toggle('active', i === bgIdx);
+      });
+    }
+
+    FRUIT_BGS.forEach((f, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bg-swatch';
+      btn.style.background = `linear-gradient(135deg, ${f.base} 20%, ${f.colors[0]} 60%, ${f.colors[2]} 100%)`;
+      btn.title = f.name;
+      btn.textContent = String(idx + 1).padStart(2, '0');
+      btn.addEventListener('click', () => renderFruitBackground(idx));
+      bgSwatches.appendChild(btn);
+    });
+
+    const savedBg = parseInt(localStorage.getItem('my2026_bg') || '0', 10);
+    let currentBgIdx = isNaN(savedBg) ? 0 : Math.max(0, Math.min(11, savedBg));
+    renderFruitBackground(currentBgIdx);
+    window.addEventListener('resize', () => {
+      const idx = parseInt(localStorage.getItem('my2026_bg') || '0', 10);
+      renderFruitBackground(idx);
+    });
+
+    /* =========================================
+       アプリ本体
+    ========================================= */
     const FPS = 24;
     const MAX_ITEMS = 365;
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-
-    /* 12種類のフルーツ・モザイク背景テーマ */
-    const FRUIT_THEMES = [
-      { id: 'strawberry', nameJa: 'イチゴ', nameEn: 'Strawberry', dot: '#d9384a', bg: 'radial-gradient(at 15% 15%, #a81c30 0%, transparent 45%), radial-gradient(at 85% 20%, #e04f5f 0%, transparent 42%), radial-gradient(at 50% 80%, #6e1020 0%, transparent 50%), radial-gradient(at 20% 85%, #d4af37 0%, transparent 38%), #120609' },
-      { id: 'lemon', nameJa: 'レモン', nameEn: 'Lemon', dot: '#e6c84f', bg: 'radial-gradient(at 18% 12%, #c9a724 0%, transparent 45%), radial-gradient(at 82% 28%, #8f7e1c 0%, transparent 44%), radial-gradient(at 45% 82%, #3d4a1e 0%, transparent 52%), radial-gradient(at 88% 85%, #e6d165 0%, transparent 36%), #0e0d06' },
-      { id: 'blueberry', nameJa: 'ブルーベリー', nameEn: 'Blueberry', dot: '#4d64a8', bg: 'radial-gradient(at 16% 18%, #283a75 0%, transparent 48%), radial-gradient(at 84% 15%, #4a3570 0%, transparent 44%), radial-gradient(at 55% 82%, #19264d 0%, transparent 50%), radial-gradient(at 20% 78%, #6379bd 0%, transparent 35%), #060812' },
-      { id: 'kiwi', nameJa: 'キウイ', nameEn: 'Kiwi', dot: '#6ba84f', bg: 'radial-gradient(at 15% 20%, #3d6b2b 0%, transparent 46%), radial-gradient(at 85% 18%, #739c38 0%, transparent 42%), radial-gradient(at 48% 85%, #2b3d1e 0%, transparent 52%), radial-gradient(at 78% 82%, #a3b856 0%, transparent 34%), #070d06' },
-      { id: 'orange', nameJa: 'オレンジ', nameEn: 'Orange', dot: '#d97a2b', bg: 'radial-gradient(at 14% 16%, #b85818 0%, transparent 45%), radial-gradient(at 86% 24%, #d9822b 0%, transparent 42%), radial-gradient(at 52% 84%, #6e2d0e 0%, transparent 52%), radial-gradient(at 22% 80%, #e0a943 0%, transparent 36%), #120804' },
-      { id: 'grape', nameJa: 'ブドウ', nameEn: 'Grape', dot: '#7d4491', bg: 'radial-gradient(at 18% 14%, #522366 0%, transparent 46%), radial-gradient(at 82% 22%, #7c357d 0%, transparent 44%), radial-gradient(at 45% 85%, #2f1240 0%, transparent 50%), radial-gradient(at 80% 78%, #4e2f78 0%, transparent 38%), #0a050f' },
-      { id: 'peach', nameJa: 'ピーチ', nameEn: 'Peach', dot: '#e08b7e', bg: 'radial-gradient(at 16% 18%, #b86258 0%, transparent 45%), radial-gradient(at 84% 20%, #d49672 0%, transparent 44%), radial-gradient(at 50% 82%, #7a343b 0%, transparent 50%), radial-gradient(at 24% 84%, #e6b89c 0%, transparent 35%), #120909' },
-      { id: 'watermelon', nameJa: 'スイカ', nameEn: 'Watermelon', dot: '#d9485d', bg: 'radial-gradient(at 15% 15%, #b52a40 0%, transparent 46%), radial-gradient(at 86% 18%, #2e6640 0%, transparent 45%), radial-gradient(at 50% 85%, #8a1d32 0%, transparent 50%), radial-gradient(at 20% 82%, #4a8a5d 0%, transparent 38%), #0d0608' },
-      { id: 'pineapple', nameJa: 'パイナップル', nameEn: 'Pineapple', dot: '#d4a633', bg: 'radial-gradient(at 18% 12%, #b5891b 0%, transparent 44%), radial-gradient(at 82% 24%, #4f6b2c 0%, transparent 44%), radial-gradient(at 46% 84%, #755312 0%, transparent 52%), radial-gradient(at 80% 80%, #e0c053 0%, transparent 35%), #0f0c05' },
-      { id: 'cherry', nameJa: 'チェリー', nameEn: 'Cherry', dot: '#9e1c34', bg: 'radial-gradient(at 16% 16%, #7d1025 0%, transparent 46%), radial-gradient(at 84% 20%, #b3243e 0%, transparent 42%), radial-gradient(at 48% 82%, #470816 0%, transparent 52%), radial-gradient(at 78% 84%, #8c2e40 0%, transparent 38%), #0f0507' },
-      { id: 'mango', nameJa: 'マンゴー', nameEn: 'Mango', dot: '#e09a2b', bg: 'radial-gradient(at 15% 18%, #c97f18 0%, transparent 45%), radial-gradient(at 85% 20%, #bf4b28 0%, transparent 44%), radial-gradient(at 50% 82%, #7d4a0c 0%, transparent 50%), radial-gradient(at 22% 84%, #e6b843 0%, transparent 36%), #120b04' },
-      { id: 'raspberry', nameJa: 'ラズベリー', nameEn: 'Raspberry', dot: '#b8255f', bg: 'radial-gradient(at 18% 14%, #8f1847 0%, transparent 46%), radial-gradient(at 82% 22%, #bf366b 0%, transparent 44%), radial-gradient(at 48% 84%, #4f0d2b 0%, transparent 50%), radial-gradient(at 20% 80%, #732963 0%, transparent 38%), #0f050b' }
-    ];
-
-    const bgMosaic = document.getElementById('bgMosaic');
-    const themePicker = document.getElementById('themePicker');
-    let currentThemeId = localStorage.getItem('my2026_fruit_theme') || FRUIT_THEMES[0].id;
-
-    function applyFruitTheme(id) {
-      const theme = FRUIT_THEMES.find(t => t.id === id) || FRUIT_THEMES[0];
-      currentThemeId = theme.id;
-      localStorage.setItem('my2026_fruit_theme', theme.id);
-      bgMosaic.style.background = theme.bg;
-      document.querySelectorAll('.theme-dot').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.id === theme.id);
-      });
-    }
-
-    function renderThemeDots() {
-      themePicker.querySelectorAll('.theme-dot').forEach(el => el.remove());
-      FRUIT_THEMES.forEach(t => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'theme-dot' + (t.id === currentThemeId ? ' active' : '');
-        btn.dataset.id = t.id;
-        btn.style.backgroundColor = t.dot;
-        btn.title = lang === 'ja' ? t.nameJa : t.nameEn;
-        btn.setAttribute('aria-label', btn.title);
-        btn.addEventListener('click', () => applyFruitTheme(t.id));
-        themePicker.appendChild(btn);
-      });
-    }
 
     const I18N = {
       en: {
         title: 'n frames of my 2026',
         headingHtml: 'n frames of my <span>2026</span>',
         subtitle: 'Drop 1–365 photos or clips to recap your year in rapid 24fps framing.',
-        step1: 'I. Media',
+        step1: '01. Media',
         uploadLabel: 'Select or drop photos & videos',
         uploadSub: 'MAX 365 items',
         sortDateAsc: 'Date (Oldest → Newest)',
         sortDateDesc: 'Date (Newest → Oldest)',
         shuffle: 'Shuffle',
         clearAll: 'Clear All',
-        reorderHint: 'Drag thumbnails to reorder',
-        step2: 'II. Export',
+        dragHint: 'Drag thumbnails to reorder',
+        step2: '02. Export',
         lblDuration: 'Frame Count',
         fpsHint: '24 frames = 1s',
         lblFill: 'When under target frames',
@@ -757,7 +924,7 @@
         bgmNone: 'None',
         bgmDecoding: 'Decoding...',
         bgmFailed: 'Failed to load',
-        step3: 'III. Render',
+        step3: '03. Render',
         addToStart: 'Add Media to Start',
         footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
         count: (n) => `${n} item${n === 1 ? '' : 's'}`,
@@ -820,15 +987,15 @@
         title: '私の2026年を構成するnコマ',
         headingHtml: '私の<span>2026</span>年を構成するnコマ',
         subtitle: '1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう',
-        step1: 'I. 素材を追加',
+        step1: '01. 素材を追加',
         uploadLabel: '写真・動画を選択、またはドロップ',
-        uploadSub: 'MAX365個',
+        uploadSub: 'MAX 365個',
         sortDateAsc: '日付順（古い→新しい）',
         sortDateDesc: '日付順（新しい→古い）',
         shuffle: 'シャッフル',
         clearAll: 'すべて削除',
-        reorderHint: '※ドラッグで並び替え可能',
-        step2: 'II. 書き出し設定',
+        dragHint: '※サムネイルをドラッグして並び替え可',
+        step2: '02. 書き出し設定',
         lblDuration: 'コマ数設定',
         fpsHint: '24コマ＝1秒',
         lblFill: '目標コマ数に足りない場合',
@@ -846,7 +1013,7 @@
         bgmNone: '未選択',
         bgmDecoding: '読み込み中...',
         bgmFailed: '読み込みに失敗しました',
-        step3: 'III. 書き出し',
+        step3: '03. 書き出し',
         addToStart: '素材を追加してください',
         footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
         count: (n) => `${n} 件`,
@@ -913,7 +1080,7 @@
       : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
 
     let items = [];
-    let draggedIndex = null;
+    let dragSrcIndex = null;
     let bgmBuffer = null;
     let audioCtx = null;
     let lastRenderedBlob = null;
@@ -959,9 +1126,7 @@
     const creditInput = document.getElementById('creditInput');
 
     const savedCredit = localStorage.getItem('my2026_credit');
-    if (savedCredit !== null) {
-      creditInput.value = savedCredit;
-    }
+    if (savedCredit !== null) creditInput.value = savedCredit;
     creditInput.addEventListener('input', () => {
       localStorage.setItem('my2026_credit', creditInput.value);
       updateShareLinks();
@@ -987,7 +1152,6 @@
       const t = I18N[lang];
       document.title = t.title;
       siteHeading.innerHTML = t.headingHtml;
-      siteHeading.classList.toggle('en-heading', lang === 'en');
       btnEn.classList.toggle('active', lang === 'en');
       btnJa.classList.toggle('active', lang === 'ja');
 
@@ -999,7 +1163,7 @@
       document.getElementById('sortDateDescBtn').textContent = t.sortDateDesc;
       document.getElementById('shuffleBtn').textContent = t.shuffle;
       document.getElementById('clearAllBtn').textContent = t.clearAll;
-      document.getElementById('reorderHint').textContent = t.reorderHint;
+      document.getElementById('dragHint').textContent = t.dragHint;
       document.getElementById('titleStep2').textContent = t.step2;
       document.getElementById('lblDuration').textContent = t.lblDuration;
       document.getElementById('fpsHint').textContent = t.fpsHint;
@@ -1031,7 +1195,6 @@
       populateSelect(dateOverlayMode, t.dateOverlayOpts, 'ymd');
       populateSelect(counterOverlayMode, t.counterOverlayOpts, 'none');
 
-      renderThemeDots();
       countBadge.textContent = t.count(items.length);
       updateSummary();
       updateShareLinks();
@@ -1101,9 +1264,7 @@
       }
 
       const noneOpt = fillMode.querySelector('option[value="none"]');
-      if (noneOpt) {
-        noneOpt.textContent = t.fillNoneLabel(items.length);
-      }
+      if (noneOpt) noneOpt.textContent = t.fillNoneLabel(items.length);
 
       fillMode.disabled = durationMode.value === 'natural';
       const planned = getPlannedFrames();
@@ -1142,11 +1303,7 @@
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({
-            files: [file],
-            title: t.title,
-            text: text
-          });
+          await navigator.share({ files: [file], title: t.title, text });
           return;
         } catch (err) {
           if (err.name === 'AbortError') return;
@@ -1271,23 +1428,26 @@
         const div = document.createElement('div');
         div.className = 'thumb-item';
         div.draggable = true;
-        div.dataset.index = idx;
+        div.dataset.index = String(idx);
 
-        /* ドラッグ＆ドロップで自由に並び替え */
+        // ドラッグ＆ドロップで手動並び替え
         div.addEventListener('dragstart', (e) => {
-          draggedIndex = idx;
+          dragSrcIndex = idx;
           div.classList.add('dragging');
           e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(idx));
         });
         div.addEventListener('dragend', () => {
+          dragSrcIndex = null;
           div.classList.remove('dragging');
-          draggedIndex = null;
-          thumbGrid.querySelectorAll('.thumb-item').forEach(el => el.classList.remove('drag-over'));
+          document.querySelectorAll('.thumb-item.drag-over').forEach(el => el.classList.remove('drag-over'));
         });
         div.addEventListener('dragover', (e) => {
           e.preventDefault();
-          if (draggedIndex === null || draggedIndex === idx) return;
-          div.classList.add('drag-over');
+          e.dataTransfer.dropEffect = 'move';
+          if (dragSrcIndex !== null && dragSrcIndex !== idx) {
+            div.classList.add('drag-over');
+          }
         });
         div.addEventListener('dragleave', () => {
           div.classList.remove('drag-over');
@@ -1295,10 +1455,10 @@
         div.addEventListener('drop', (e) => {
           e.preventDefault();
           div.classList.remove('drag-over');
-          if (draggedIndex === null || draggedIndex === idx) return;
-          const moved = items.splice(draggedIndex, 1)[0];
+          if (dragSrcIndex === null || dragSrcIndex === idx) return;
+          const [moved] = items.splice(dragSrcIndex, 1);
           items.splice(idx, 0, moved);
-          draggedIndex = null;
+          dragSrcIndex = null;
           refreshUI();
         });
 
@@ -1433,12 +1593,12 @@
       const smallSize = Math.max(11, Math.round(canvas.width * 0.025));
 
       ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+      ctx.shadowBlur = 8;
 
       if (credit) {
-        ctx.font = `500 ${smallSize}px "IBM Plex Mono", "Cinzel", serif`;
-        ctx.fillStyle = 'rgba(243, 224, 157, 0.65)';
+        ctx.font = `500 ${smallSize}px "IBM Plex Mono", sans-serif`;
+        ctx.fillStyle = 'rgba(244, 244, 245, 0.72)';
         ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
         ctx.fillText(credit, pad, canvas.height - pad);
       }
@@ -1454,8 +1614,8 @@
       }
 
       if (parts.length > 0) {
-        ctx.font = `600 ${fontSize}px "IBM Plex Mono", "Shippori Mincho", monospace`;
-        ctx.fillStyle = 'rgba(243, 236, 224, 0.92)';
+        ctx.font = `600 ${fontSize}px "IBM Plex Mono", "Noto Sans JP", monospace`;
+        ctx.fillStyle = 'rgba(244, 244, 245, 0.94)';
         ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
         ctx.fillText(parts.join(' '), canvas.width - pad, canvas.height - pad);
       }
@@ -1564,7 +1724,6 @@
       renderBtn.disabled = false;
     });
 
-    applyFruitTheme(currentThemeId);
     applyLanguage(lang);
     updateCanvasSize();
   </script>
