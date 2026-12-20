@@ -359,17 +359,11 @@
     }
     .btn-share-main:hover { background: var(--text); color: #000; }
 
-    .share-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-    }
     .btn-share {
-      width: 100%; padding: 8px 6px;
+      width: 100%; padding: 9px 10px;
       background: #000; color: var(--text);
       border: 1px solid var(--border); font-size: 11px; font-weight: 500;
-      cursor: pointer; text-align: center; text-decoration: none;
-      display: inline-block;
+      cursor: pointer; text-align: center;
       font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
     }
     .btn-share:hover { border-color: var(--text); background: var(--surface-elevated); }
@@ -547,12 +541,8 @@
         <video id="resultVideo" controls playsinline></video>
         <div class="result-actions" id="resultActions">
           <a id="downloadLink" class="download-btn" download="afterimage_2026_reel.mp4">動画をダウンロード</a>
-          <button type="button" class="btn-share-main" id="shareNativeBtn">動画をシェア（Instagram / TikTok / Discord / LINE / X）</button>
-          <div class="share-row">
-            <a class="btn-share" id="shareXBtn" target="_blank" rel="noopener noreferrer">Xに投稿</a>
-            <a class="btn-share" id="shareLineBtn" target="_blank" rel="noopener noreferrer">LINEで送る</a>
-            <button type="button" class="btn-share" id="copyTextBtn">テキストをコピー</button>
-          </div>
+          <button type="button" class="btn-share-main" id="shareNativeBtn">動画をシェア（OS共有シート）</button>
+          <button type="button" class="btn-share" id="copyTextBtn">テキストをコピー</button>
         </div>
       </div>
     </div>
@@ -708,9 +698,7 @@
         rendering: (i, t) => `Rendering: ${i} / ${t} frames`,
         done: (f, s, fps) => `Done — ${f} frames (${s}s @ ${fps}fps)`,
         dl: (ext) => `Download Video (.${ext.toUpperCase()})`,
-        shareNative: 'Share Video (Instagram / TikTok / Discord / LINE / X)',
-        shareX: 'Post to X',
-        shareLine: 'Send via LINE',
+        shareNative: 'Share Video (OS Share Sheet)',
         copyText: 'Copy Caption',
         shareCopied: 'Caption copied. Attach the downloaded video when posting.',
         fillNoneLabel: (n) => n > 0 ? `Do not stretch (stop at ${n})` : 'Do not stretch (stop at last item)',
@@ -804,9 +792,7 @@
         rendering: (i, t) => `書き出し中：${i} / ${t} コマ`,
         done: (f, s, fps) => `完了：${f} コマ（${s}秒 / ${fps}fps）`,
         dl: (ext) => `動画をダウンロード（.${ext.toUpperCase()}）`,
-        shareNative: '動画をシェア（Instagram / TikTok / Discord / LINE / X）',
-        shareX: 'Xに投稿',
-        shareLine: 'LINEで送る',
+        shareNative: '動画をシェア（OS共有シート）',
         copyText: 'テキストをコピー',
         shareCopied: 'キャプションをコピーしました。ダウンロードした動画を添付して投稿してください。',
         fillNoneLabel: (n) => n > 0 ? `引き延ばさない（${n}コマで終了）` : '引き延ばさない（末尾で終了）',
@@ -890,8 +876,6 @@
     const resultActions = document.getElementById('resultActions');
     const downloadLink = document.getElementById('downloadLink');
     const shareNativeBtn = document.getElementById('shareNativeBtn');
-    const shareXBtn = document.getElementById('shareXBtn');
-    const shareLineBtn = document.getElementById('shareLineBtn');
     const copyTextBtn = document.getElementById('copyTextBtn');
     const speedMode = document.getElementById('speedMode');
     const speedHint = document.getElementById('speedHint');
@@ -918,7 +902,6 @@
     }
     creditInput.addEventListener('input', () => {
       localStorage.setItem('my2026_credit', creditInput.value);
-      updateShareLinks();
     });
 
     function getSelectedFps() {
@@ -975,8 +958,6 @@
       document.getElementById('titleStep3').textContent = t.step3;
       document.getElementById('footerText').innerHTML = t.footer;
       shareNativeBtn.textContent = t.shareNative;
-      shareXBtn.textContent = t.shareX;
-      shareLineBtn.textContent = t.shareLine;
       copyTextBtn.textContent = t.copyText;
 
       if (!bgmBuffer) bgmInfo.textContent = t.bgmNone;
@@ -992,7 +973,6 @@
 
       countBadge.textContent = t.count(items.length);
       updateSummary();
-      updateShareLinks();
     }
 
     btnEn.addEventListener('click', () => applyLanguage('en'));
@@ -1089,11 +1069,14 @@
       return t.shareText(name, lastRenderedFrames);
     }
 
-    function updateShareLinks() {
-      const text = buildShareMessage();
-      const url = window.location.href;
-      shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-      shareLineBtn.href = `https://line.me/R/share?text=${encodeURIComponent(`${text}\n${url}`)}`;
+    function updateShareButtonVisibility() {
+      if (!lastRenderedBlob) {
+        shareNativeBtn.style.display = 'none';
+        return;
+      }
+      const file = new File([lastRenderedBlob], lastRenderedFilename, { type: lastRenderedBlob.type });
+      const canShareFile = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+      shareNativeBtn.style.display = canShareFile ? 'block' : 'none';
     }
 
     copyTextBtn.addEventListener('click', async () => {
@@ -1122,11 +1105,6 @@
           if (err.name === 'AbortError') return;
         }
       }
-
-      try {
-        await navigator.clipboard.writeText(`${text}\n${window.location.href}`);
-      } catch (e) {}
-      statusText.textContent = t.shareCopied;
     });
 
     function updateCanvasSize() {
@@ -1525,7 +1503,7 @@
       downloadLink.download = lastRenderedFilename;
       downloadLink.textContent = t.dl(ext);
       resultActions.style.display = 'flex';
-      updateShareLinks();
+      updateShareButtonVisibility();
       statusText.textContent = t.done(totalItems, lastRenderedSec, selectedFps);
       renderBtn.disabled = false;
     });
