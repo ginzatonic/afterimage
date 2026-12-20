@@ -6,27 +6,24 @@
   <title>私の2026年を構成するnコマ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0c0e;
-      --surface: rgba(18, 18, 22, 0.9);
-      --surface-solid: #141418;
-      --surface-elevated: #1c1c22;
-      --border: #2c2c35;
-      --border-strong: #525260;
-      --accent: #e4e4e7;
-      --accent-inv: #09090b;
-      --highlight: #a3e635;
-      --danger: #f43f5e;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --radius: 4px;
+      --bg: #08080a;
+      --surface: rgba(12, 12, 16, 0.88);
+      --surface-elevated: rgba(24, 24, 32, 0.95);
+      --border: rgba(255, 255, 255, 0.24);
+      --border-strong: rgba(255, 255, 255, 0.7);
+      --accent: #00ff99;
+      --accent-2: #ff0055;
+      --text: #f0f0f0;
+      --muted: #9a9aa6;
+      --radius: 0px;
     }
 
     * {
       box-sizing: border-box;
-      font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
     }
 
     body {
@@ -38,130 +35,69 @@
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      position: relative;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* 12種類のフルーツモザイク背景レイヤー */
-    #fruitBgCanvas {
+    /* フルーツ形がなんとなく見えるモザイク背景 */
+    .fruit-bg {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .fruit-bg canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: blur(6px) contrast(1.15) saturate(1.25);
+      opacity: 0.42;
+      transform: scale(1.04);
+    }
+    /* スキャンライン＆グリッドでネット美学っぽく */
+    .scanlines {
+      position: fixed;
+      inset: 0;
       z-index: -1;
       pointer-events: none;
-      image-rendering: pixelated;
-      opacity: 0.42;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 3px, 18px 18px, 18px 18px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 780px;
-      position: relative;
-      z-index: 1;
-    }
+    .container { width: 100%; max-width: 760px; position: relative; }
 
-    /* ヘッダー：左にロゴ＋タイトル、右にコントロール */
-    .top-bar {
+    .lang-bar {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    @media (max-width: 640px) {
-      .top-bar {
-        flex-direction: column;
-      }
-      .top-controls {
-        width: 100%;
-        justify-content: space-between;
-      }
-    }
-
-    .brand-row {
-      display: flex;
       align-items: center;
-      gap: 14px;
-      min-width: 0;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
     }
-
-    /* ヘッダー内のロゴスロット（矩形・左配置） */
-    .logo-slot {
-      flex-shrink: 0;
-      height: 44px;
-      min-width: 44px;
-      padding: 0 8px;
-      border: 1px dashed var(--border-strong);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #09090b;
-      overflow: hidden;
-    }
-    .logo-slot img {
-      height: 100%;
-      width: auto;
-      max-width: 120px;
-      object-fit: contain;
-      display: block;
-    }
-    .logo-slot-placeholder {
+    .sys-tag {
       font-family: "IBM Plex Mono", monospace;
       font-size: 10px;
-      letter-spacing: 0.08em;
       color: var(--muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
-
-    .title-block {
-      min-width: 0;
-    }
-    .spec-line {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      color: var(--text);
-    }
-    header h1 span {
-      font-family: "IBM Plex Mono", monospace;
-      color: var(--highlight);
-    }
-    header p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-    }
-
     .lang-toggle {
       display: inline-flex;
-      background: #09090b;
       border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 2px;
+      background: #000;
     }
     .lang-btn {
       background: transparent;
@@ -169,86 +105,100 @@
       color: var(--muted);
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 2px;
+      font-weight: 600;
+      padding: 4px 10px;
       cursor: pointer;
     }
     .lang-btn.active {
       background: var(--text);
-      color: var(--accent-inv);
-      font-weight: 600;
+      color: #000;
     }
 
-    /* 背景12種セレクター */
-    .bg-bar {
+    header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding: 8px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      flex-wrap: wrap;
-    }
-    .bg-bar-label {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .bg-swatches {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .bg-swatch {
-      width: 24px;
-      height: 22px;
-      padding: 0;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 14px;
       border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      cursor: pointer;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 9px;
-      color: #fff;
-      text-shadow: 0 1px 2px #000;
+      background: var(--surface);
+      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.12);
+    }
+    @media (max-width: 560px) {
+      header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+
+    /* ヘッダー内に配置した四角いロゴ枠 */
+    .logo-slot {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border: 1px dashed var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s;
+      background: #000;
+      overflow: hidden;
     }
-    .bg-swatch:hover {
-      transform: translateY(-1px);
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
-    .bg-swatch.active {
-      border-color: #fff;
-      outline: 1px solid var(--highlight);
+    .logo-slot-placeholder {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--muted);
     }
 
-    /* カード */
+    .header-text { flex: 1; }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text);
+      text-shadow: 2px 0 rgba(255, 0, 85, 0.65), -2px 0 rgba(0, 255, 153, 0.55);
+    }
+    header h1 span {
+      font-family: "IBM Plex Mono", monospace;
+      background: var(--text);
+      color: #000;
+      padding: 0 6px;
+      margin: 0 2px;
+      text-shadow: none;
+    }
+    header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
       padding: 18px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.65);
     }
     .card-title {
       font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      letter-spacing: 0.04em;
+      padding-bottom: 6px;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -256,19 +206,18 @@
 
     .upload-box {
       border: 1px dashed var(--border-strong);
-      border-radius: 3px;
-      padding: 26px 14px;
+      padding: 26px 16px;
       text-align: center;
-      background: #0a0a0d;
+      background: rgba(0, 0, 0, 0.55);
       cursor: pointer;
     }
     .upload-box:hover, .upload-box.dragover {
-      border-color: var(--text);
-      background: #141419;
+      background: rgba(255, 255, 255, 0.08);
+      border-style: solid;
     }
     .upload-box label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 4px;
       cursor: pointer;
       font-size: 14px;
@@ -283,197 +232,128 @@
 
     .count-badge {
       font-family: "IBM Plex Mono", monospace;
-      background: #09090b;
-      color: var(--highlight);
-      border: 1px solid var(--border);
+      background: #000;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
       font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 2px;
+      padding: 1px 8px;
+      font-weight: 600;
     }
 
-    .action-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .action-row { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
     .btn-sub {
-      background: var(--surface-elevated);
+      background: #000;
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 3px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
     }
     .btn-sub:hover {
+      background: var(--text);
+      color: #000;
       border-color: var(--text);
     }
-    .btn-danger {
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.45);
-    }
-    .btn-danger:hover {
-      border-color: var(--danger);
-      color: #fff;
-      background: rgba(244, 63, 94, 0.2);
-    }
+    .btn-danger { color: #ff6b81; border-color: rgba(255, 0, 85, 0.5); }
+    .btn-danger:hover { background: #ff0055; color: #fff; border-color: #ff0055; }
 
     .drag-hint {
       font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
       font-size: 10px;
       color: var(--muted);
-      margin-left: auto;
+      margin-top: 8px;
     }
 
     .thumb-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-      gap: 6px;
-      margin-top: 12px;
-      max-height: 280px;
-      overflow-y: auto;
-      padding-right: 4px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 6px; margin-top: 10px; max-height: 260px; overflow-y: auto; padding-right: 4px;
     }
     .thumb-item {
-      position: relative;
-      aspect-ratio: 1;
-      border-radius: 2px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid var(--border);
+      position: relative; aspect-ratio: 1; overflow: hidden;
+      background: #000; border: 1px solid var(--border);
       cursor: grab;
       user-select: none;
     }
-    .thumb-item:active {
-      cursor: grabbing;
-    }
-    .thumb-item.dragging {
-      opacity: 0.4;
-      border-color: var(--highlight);
-    }
-    .thumb-item.drag-over {
-      outline: 2px solid var(--highlight);
-      outline-offset: -2px;
-    }
-    .thumb-item img, .thumb-item video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-    }
+    .thumb-item:active { cursor: grabbing; }
+    .thumb-item.dragging { opacity: 0.35; border-style: dashed; border-color: #fff; }
+    .thumb-item.drag-over { outline: 2px solid #00ff99; outline-offset: -2px; }
+    .thumb-item img, .thumb-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .thumb-idx {
       font-family: "IBM Plex Mono", monospace;
-      position: absolute;
-      bottom: 2px;
-      left: 2px;
-      background: rgba(0, 0, 0, 0.85);
-      color: var(--text);
-      font-size: 9px;
-      padding: 1px 4px;
+      position: absolute; bottom: 2px; left: 2px;
+      background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.4);
+      font-size: 9px; font-weight: 600; padding: 0 3px;
     }
     .thumb-date {
       font-family: "IBM Plex Mono", monospace;
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      background: rgba(0, 0, 0, 0.85);
-      color: var(--highlight);
-      font-size: 8px;
-      padding: 1px 3px;
+      position: absolute; top: 2px; left: 2px;
+      background: #000; color: #ccc;
+      font-size: 8px; padding: 0 3px;
     }
     .thumb-del {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      background: rgba(244, 63, 94, 0.92);
-      color: #fff;
-      border: none;
-      width: 16px;
-      height: 16px;
-      font-size: 11px;
-      line-height: 16px;
-      padding: 0;
-      cursor: pointer;
-      text-align: center;
-      border-radius: 2px;
+      position: absolute; top: 2px; right: 2px;
+      background: #ff0055; color: #fff;
+      border: 1px solid #000; width: 16px; height: 16px;
+      font-size: 11px; line-height: 14px; padding: 0; cursor: pointer; text-align: center;
+      font-family: "IBM Plex Mono", monospace;
     }
 
     .control-row { margin-bottom: 12px; }
     .control-row label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12px;
-      font-weight: 500;
-      margin-bottom: 5px;
-      color: var(--text);
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text);
     }
     .control-hint {
       font-family: "IBM Plex Mono", monospace;
       color: var(--muted);
+      font-weight: 400;
       font-size: 10px;
     }
     select, input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 3px;
-      background: #09090b;
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      outline: none;
-    }
-    input[type="number"], input[type="text"] {
+      width: 100%; padding: 8px 10px;
+      background: #000; color: var(--text); border: 1px solid var(--border);
+      font-size: 12px; outline: none;
       font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
     }
     select:focus, input[type="text"]:focus, input[type="number"]:focus {
       border-color: var(--text);
     }
-    select:disabled, input:disabled { opacity: 0.4; cursor: not-allowed; }
+    select:disabled, input:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .btn-primary {
       width: 100%;
       padding: 13px;
       border: 1px solid var(--text);
-      border-radius: 3px;
       background: var(--text);
-      color: var(--accent-inv);
+      color: #000;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.5px;
+      box-shadow: 3px 3px 0 #ff0055;
     }
     .btn-primary:hover:not(:disabled) {
-      background: var(--highlight);
-      border-color: var(--highlight);
+      background: #00ff99;
+      border-color: #00ff99;
+      box-shadow: 3px 3px 0 #fff;
     }
     .btn-primary:disabled {
-      opacity: 0.35;
+      opacity: 0.3;
       cursor: not-allowed;
-      background: var(--surface-elevated);
-      color: var(--muted);
-      border-color: var(--border);
+      box-shadow: none;
     }
 
     .preview-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     canvas#workCanvas {
-      max-width: 100%;
-      max-height: 380px;
-      background: #000;
-      border-radius: 2px;
+      max-width: 100%; max-height: 380px; background: #000;
       border: 1px solid var(--border);
     }
     video#resultVideo {
-      width: 100%;
-      max-height: 380px;
-      border-radius: 2px;
-      background: #000;
-      display: none;
-      border: 1px solid var(--border-strong);
+      width: 100%; max-height: 380px; background: #000;
+      display: none; border: 1px solid var(--border-strong);
     }
 
     .result-actions {
@@ -483,30 +363,23 @@
       gap: 8px;
     }
     .download-btn {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      text-align: center;
-      background: var(--highlight);
-      color: #09090b;
+      display: block; width: 100%; padding: 12px; text-align: center;
+      background: #00ff99;
+      color: #000;
       font-weight: 700;
-      border-radius: 3px;
       text-decoration: none;
       font-size: 13px;
+      border: 1px solid #000;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
     }
     .btn-share-main {
-      width: 100%;
-      padding: 11px;
-      border-radius: 3px;
-      background: var(--surface-elevated);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
+      width: 100%; padding: 10px;
+      background: #000; color: var(--text);
+      border: 1px solid var(--border-strong); font-size: 12px; font-weight: 700;
+      cursor: pointer; text-align: center;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
     }
-    .btn-share-main:hover { border-color: var(--text); }
+    .btn-share-main:hover { background: var(--text); color: #000; }
 
     .share-row {
       display: grid;
@@ -514,111 +387,80 @@
       gap: 6px;
     }
     .btn-share {
-      width: 100%;
-      padding: 9px 6px;
-      border-radius: 3px;
-      background: #09090b;
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 11px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
+      width: 100%; padding: 8px 6px;
+      background: #000; color: var(--text);
+      border: 1px solid var(--border); font-size: 11px; font-weight: 500;
+      cursor: pointer; text-align: center; text-decoration: none;
       display: inline-block;
+      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
     }
-    .btn-share:hover { border-color: var(--text); }
+    .btn-share:hover { border-color: var(--text); background: var(--surface-elevated); }
 
     .status {
       font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 11px;
-      color: var(--highlight);
-      text-align: center;
-      min-height: 16px;
+      font-size: 11px; color: #00ff99; text-align: center; min-height: 16px;
     }
     .meta-info {
       font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 10px;
+      font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px;
     }
     .progress-bar-wrap {
-      width: 100%;
-      height: 4px;
-      background: #09090b;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      margin-top: 10px;
-      display: none;
+      width: 100%; height: 6px; background: #000; border: 1px solid var(--border);
+      overflow: hidden; margin-top: 10px; display: none;
     }
     .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--highlight);
-      transition: width 0.08s linear;
+      height: 100%; width: 0%;
+      background: #00ff99;
     }
 
     footer {
-      text-align: center;
-      margin-top: 20px;
-      padding: 10px;
+      text-align: center; margin-top: 24px; font-size: 11px; color: var(--muted);
+      line-height: 1.7;
       font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
     }
     footer a {
-      color: var(--text);
-      font-weight: 600;
+      color: var(--text); font-weight: 700;
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <canvas id="fruitBgCanvas" width="128" height="128"></canvas>
+  <div class="fruit-bg" aria-hidden="true">
+    <canvas id="fruitBgCanvas" width="96" height="64"></canvas>
+  </div>
+  <div class="scanlines" aria-hidden="true"></div>
 
   <div class="container">
-    <header class="top-bar">
-      <div class="brand-row">
-        <!-- ロゴ画像を足すときは、下の <span> を消して <img src="logo.png" alt="Logo" /> を入れてください -->
-        <div class="logo-slot" id="logoSlot" aria-label="Logo">
-          <span class="logo-slot-placeholder">LOGO</span>
-        </div>
-        <div class="title-block">
-          <div class="spec-line">Produced by Dopamine Age Ltd.</div>
-          <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
-          <p id="subtitle">1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう</p>
-        </div>
+    <div class="lang-bar">
+      <span class="sys-tag" id="fruitTag">BG: LOADING...</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn">EN</button>
+        <button type="button" class="lang-btn" id="btnJa">日本語</button>
       </div>
+    </div>
 
-      <div class="top-controls">
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" id="btnEn">EN</button>
-          <button type="button" class="lang-btn" id="btnJa">日本語</button>
-        </div>
+    <header>
+      <!-- ロゴ画像を足すときは、下の <span> を消して <img src="logo.png" alt="Logo" /> を入れてください -->
+      <div class="logo-slot" id="logoSlot" aria-label="Logo">
+        <span class="logo-slot-placeholder">LOGO</span>
+      </div>
+      <div class="header-text">
+        <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
+        <p id="subtitle">1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう</p>
       </div>
     </header>
 
-    <!-- 背景12種（フルーツモザイク） -->
-    <div class="bg-bar">
-      <div class="bg-bar-label">
-        <span id="bgLabel">BG</span>
-        <span id="bgCurrentName" style="color:var(--text);">01 Strawberry</span>
-      </div>
-      <div class="bg-swatches" id="bgSwatches"></div>
-    </div>
-
     <div class="card">
       <div class="card-title">
-        <span id="titleStep1">01. 素材を追加</span>
+        <span id="titleStep1">1. 素材を追加</span>
         <span class="count-badge" id="countBadge">0 件</span>
       </div>
 
       <div class="upload-box" id="dropZone">
         <label for="fileInput" id="uploadLabel">写真・動画を選択、またはドロップ</label>
-        <div class="upload-sub" id="uploadSub">MAX 365個</div>
+        <div class="upload-sub" id="uploadSub">MAX365個</div>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple />
       </div>
 
@@ -627,14 +469,14 @@
         <button class="btn-sub" id="sortDateDescBtn" type="button">日付順（新しい→古い）</button>
         <button class="btn-sub" id="shuffleBtn" type="button">シャッフル</button>
         <button class="btn-sub btn-danger" id="clearAllBtn" type="button">すべて削除</button>
-        <span class="drag-hint" id="dragHint">※サムネイルをドラッグして並び替え可</span>
       </div>
 
+      <div class="drag-hint" id="dragHint">※サムネイルをドラッグ＆ドロップで順番を自由に入れ替えできます</div>
       <div class="thumb-grid" id="thumbGrid"></div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span id="titleStep2">02. 書き出し設定</span></div>
+      <div class="card-title"><span id="titleStep2">2. 書き出し設定</span></div>
 
       <div class="grid-2">
         <div class="control-row">
@@ -712,7 +554,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span id="titleStep3">03. 書き出し</span></div>
+      <div class="card-title"><span id="titleStep3">3. 書き出し</span></div>
       <button class="btn-primary" id="renderBtn" disabled>素材を追加してください</button>
       <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="status" id="statusText" style="margin-top:10px;"></div>
@@ -738,157 +580,104 @@
   </div>
 
   <script>
-    /* =========================================
-       12種類のフルーツモザイク背景ジェネレーター
-    ========================================= */
-    const FRUIT_BGS = [
-      { id: 0,  name: '01 Strawberry', base: '#1a0a0e', colors: ['#e11d48', '#f43f5e', '#fb7185', '#4ade80'], type: 'strawberry' },
-      { id: 1,  name: '02 Orange',     base: '#190f05', colors: ['#ea580c', '#f97316', '#fb923c', '#22c55e'], type: 'citrus' },
-      { id: 2,  name: '03 Lemon',      base: '#171506', colors: ['#ca8a04', '#eab308', '#facc15', '#84cc16'], type: 'lemon' },
-      { id: 3,  name: '04 Kiwi',       base: '#0d1709', colors: ['#65a30d', '#84cc16', '#bef264', '#3f2e1f'], type: 'kiwi' },
-      { id: 4,  name: '05 Melon',      base: '#0b1610', colors: ['#4ade80', '#86efac', '#16a34a', '#d9f99d'], type: 'melon' },
-      { id: 5,  name: '06 Watermelon', base: '#18090c', colors: ['#15803d', '#22c55e', '#f43f5e', '#111827'], type: 'watermelon' },
-      { id: 6,  name: '07 Grape',      base: '#110a1c', colors: ['#7e22ce', '#9333ea', '#c084fc', '#4ade80'], type: 'grape' },
-      { id: 7,  name: '08 Blueberry',  base: '#080e1c', colors: ['#1d4ed8', '#2563eb', '#60a5fa', '#93c5fd'], type: 'berry' },
-      { id: 8,  name: '09 Peach',      base: '#1b100e', colors: ['#f97316', '#fda4af', '#fecdd3', '#84cc16'], type: 'peach' },
-      { id: 9,  name: '10 Cherry',     base: '#17070b', colors: ['#be123c', '#e11d48', '#fda4af', '#4d7c0f'], type: 'cherry' },
-      { id: 10, name: '11 Apple',      base: '#190808', colors: ['#dc2626', '#ef4444', '#fca5a5', '#65a30d'], type: 'apple' },
-      { id: 11, name: '12 Banana',     base: '#171406', colors: ['#eab308', '#fde047', '#fef08a', '#78350f'], type: 'banana' }
+    // 12種類のフルーツ背景（すべてランダム表示）
+    const FRUITS = [
+      { id: 'STRAWBERRY', bg: '#18050a', main: '#d62839', sub: '#ff6b7a', leaf: '#2d8a4e', type: 'berry' },
+      { id: 'LEMON',      bg: '#161404', main: '#f4d35e', sub: '#fff3a1', leaf: '#5c8a2f', type: 'citrus' },
+      { id: 'MELON',      bg: '#07140b', main: '#7cd992', sub: '#c4f5ce', leaf: '#2f6b41', type: 'round' },
+      { id: 'GRAPE',      bg: '#100618', main: '#7b2cbf', sub: '#c77dff', leaf: '#3a7d44', type: 'cluster' },
+      { id: 'ORANGE',     bg: '#1a0c04', main: '#ff7b00', sub: '#ffb703', leaf: '#386641', type: 'citrus' },
+      { id: 'KIWI',       bg: '#0b1406', main: '#70a83b', sub: '#d8f3a1', leaf: '#583d25', type: 'slice' },
+      { id: 'PEACH',      bg: '#1a0d0e', main: '#ff9b85', sub: '#ffd6ba', leaf: '#4d7c47', type: 'round' },
+      { id: 'BLUEBERRY',  bg: '#060a18', main: '#3a56b8', sub: '#8aa4ff', leaf: '#2d5a4c', type: 'cluster' },
+      { id: 'WATERMELON', bg: '#0c160a', main: '#e63946', sub: '#ff8fa3', leaf: '#2b9348', type: 'slice' },
+      { id: 'PINEAPPLE',  bg: '#171204', main: '#f0b429', sub: '#ffe082', leaf: '#2b7a4b', type: 'oval' },
+      { id: 'CHERRY',     bg: '#170408', main: '#b80f2e', sub: '#ff4d6d', leaf: '#2f7a44', type: 'pair' },
+      { id: 'DRAGONFRUIT',bg: '#170512', main: '#e01e7f', sub: '#f5f5f5', leaf: '#52b788', type: 'oval' }
     ];
 
-    const bgCanvas = document.getElementById('fruitBgCanvas');
-    const bgCtx = bgCanvas.getContext('2d');
-    const bgSwatches = document.getElementById('bgSwatches');
-    const bgCurrentName = document.getElementById('bgCurrentName');
+    function renderRandomFruitMosaic() {
+      const fruit = FRUITS[Math.floor(Math.random() * FRUITS.length)];
+      document.getElementById('fruitTag').textContent = `BG_FRUIT: ${fruit.id}`;
+      const c = document.getElementById('fruitBgCanvas');
+      const cx = c.getContext('2d');
+      const w = c.width, h = c.height;
 
-    // 10x10のドット絵風フルーツ形状マスク
-    function drawFruitShape(ctx, type, cx, cy, s, cols) {
-      const [c1, c2, c3, cLeaf] = cols;
-      const px = (x, y, c) => {
-        ctx.fillStyle = c;
-        ctx.fillRect(Math.round(cx + x * s), Math.round(cy + y * s), s, s);
+      cx.fillStyle = fruit.bg;
+      cx.fillRect(0, 0, w, h);
+
+      // フルーツのシルエットを複数配置してモザイクっぽく見せる
+      const drawOne = (ox, oy, s) => {
+        cx.save();
+        cx.translate(ox, oy);
+        if (fruit.type === 'berry') {
+          cx.fillStyle = fruit.main;
+          cx.beginPath();
+          cx.moveTo(0, s);
+          cx.bezierCurveTo(-s, s * 0.2, -s * 0.9, -s * 0.8, 0, -s * 0.6);
+          cx.bezierCurveTo(s * 0.9, -s * 0.8, s, s * 0.2, 0, s);
+          cx.fill();
+          cx.fillStyle = fruit.leaf;
+          cx.fillRect(-s * 0.45, -s * 0.85, s * 0.9, s * 0.35);
+          cx.fillStyle = fruit.sub;
+          cx.fillRect(-s * 0.2, -s * 0.1, 2, 2);
+          cx.fillRect(s * 0.2, s * 0.15, 2, 2);
+        } else if (fruit.type === 'cluster') {
+          cx.fillStyle = fruit.main;
+          const pts = [[-0.4,-0.3],[0,-0.3],[0.4,-0.3],[-0.2,0.1],[0.2,0.1],[0,0.5]];
+          pts.forEach(([px, py]) => {
+            cx.beginPath(); cx.arc(px * s, py * s, s * 0.32, 0, Math.PI * 2); cx.fill();
+          });
+          cx.fillStyle = fruit.sub;
+          cx.beginPath(); cx.arc(-0.2 * s, -0.3 * s, s * 0.12, 0, Math.PI * 2); cx.fill();
+          cx.fillStyle = fruit.leaf;
+          cx.fillRect(-s * 0.1, -s * 0.85, s * 0.5, s * 0.25);
+        } else if (fruit.type === 'slice') {
+          cx.fillStyle = fruit.leaf;
+          cx.beginPath(); cx.arc(0, 0, s * 0.95, 0, Math.PI * 2); cx.fill();
+          cx.fillStyle = fruit.main;
+          cx.beginPath(); cx.arc(0, 0, s * 0.78, 0, Math.PI * 2); cx.fill();
+          cx.fillStyle = fruit.sub;
+          cx.beginPath(); cx.arc(0, 0, s * 0.32, 0, Math.PI * 2); cx.fill();
+        } else if (fruit.type === 'pair') {
+          cx.fillStyle = fruit.leaf;
+          cx.fillRect(-s * 0.08, -s * 0.9, s * 0.16, s * 0.7);
+          cx.fillStyle = fruit.main;
+          cx.beginPath(); cx.arc(-s * 0.4, s * 0.2, s * 0.42, 0, Math.PI * 2); cx.fill();
+          cx.beginPath(); cx.arc(s * 0.4, s * 0.3, s * 0.42, 0, Math.PI * 2); cx.fill();
+          cx.fillStyle = fruit.sub;
+          cx.beginPath(); cx.arc(-s * 0.5, s * 0.05, s * 0.14, 0, Math.PI * 2); cx.fill();
+        } else if (fruit.type === 'oval') {
+          cx.fillStyle = fruit.leaf;
+          cx.beginPath();
+          cx.moveTo(-s * 0.45, -s * 0.5);
+          cx.lineTo(0, -s * 1.15);
+          cx.lineTo(s * 0.45, -s * 0.5);
+          cx.fill();
+          cx.fillStyle = fruit.main;
+          cx.beginPath(); cx.ellipse(0, s * 0.15, s * 0.65, s * 0.8, 0, 0, Math.PI * 2); cx.fill();
+          cx.fillStyle = fruit.sub;
+          cx.beginPath(); cx.ellipse(0, s * 0.15, s * 0.32, s * 0.42, 0, 0, Math.PI * 2); cx.fill();
+        } else {
+          // round / citrus
+          cx.fillStyle = fruit.main;
+          cx.beginPath(); cx.arc(0, 0, s * 0.85, 0, Math.PI * 2); cx.fill();
+          cx.fillStyle = fruit.sub;
+          cx.beginPath(); cx.arc(-s * 0.25, -s * 0.25, s * 0.28, 0, Math.PI * 2); cx.fill();
+          cx.fillStyle = fruit.leaf;
+          cx.beginPath(); cx.ellipse(s * 0.25, -s * 0.85, s * 0.35, s * 0.18, -0.4, 0, Math.PI * 2); cx.fill();
+        }
+        cx.restore();
       };
 
-      if (type === 'strawberry') {
-        [[-1,-3],[0,-3],[1,-3]].forEach(([x,y]) => px(x,y,cLeaf));
-        for (let y=-2; y<=2; y++) {
-          const w = y === 2 ? 0 : (y === 1 ? 1 : 2);
-          for (let x=-w; x<=w; x++) {
-            px(x, y, (x+y)%2===0 ? c1 : c2);
-          }
-        }
-        px(-1,0,c3); px(1,-1,c3);
-      } else if (type === 'citrus' || type === 'kiwi' || type === 'peach' || type === 'apple') {
-        for (let y=-2; y<=2; y++) {
-          for (let x=-2; x<=2; x++) {
-            if (Math.abs(x)===2 && Math.abs(y)===2) continue;
-            let c = (x*x + y*y <= 1) ? c3 : ((x+y)%2===0 ? c1 : c2);
-            if (type === 'kiwi' && x===0 && y===0) c = cLeaf;
-            px(x, y, c);
-          }
-        }
-        if (type === 'apple' || type === 'peach') px(0,-3,cLeaf);
-        if (type === 'citrus') px(1,-3,cLeaf);
-      } else if (type === 'lemon') {
-        for (let y=-1; y<=1; y++) {
-          for (let x=-2; x<=2; x++) px(x, y, (x+y)%2===0 ? c1 : c2);
-        }
-        px(-3,0,c3); px(3,0,c3); px(0,-2,cLeaf);
-      } else if (type === 'melon') {
-        for (let y=-2; y<=2; y++) {
-          for (let x=-2; x<=2; x++) {
-            if (Math.abs(x)===2 && Math.abs(y)===2) continue;
-            px(x, y, (Math.abs(x-y)%2===0) ? c1 : c2);
-          }
-        }
-        px(0,-3,c3);
-      } else if (type === 'watermelon') {
-        for (let x=-3; x<=3; x++) px(x, 2, c1);
-        for (let x=-2; x<=2; x++) px(x, 1, c2);
-        for (let x=-2; x<=2; x++) px(x, 0, c3);
-        for (let x=-1; x<=1; x++) px(x, -1, c3);
-        px(0,-2,c3); px(-1,0,cLeaf); px(1,0,cLeaf);
-      } else if (type === 'grape') {
-        px(0,-3,cLeaf);
-        [[-1,-2],[0,-2],[1,-2],[-1,-1],[0,-1],[1,-1],[0,0],[1,0],[0,1]].forEach(([x,y],i) => {
-          px(x, y, i%3===0 ? c3 : (i%2===0 ? c1 : c2));
-        });
-      } else if (type === 'berry') {
-        [[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0],[0,1]].forEach(([x,y],i) => {
-          px(x, y, i%2===0 ? c1 : c2);
-        });
-        px(-1,-2,c3); px(1,-2,c3);
-      } else if (type === 'cherry') {
-        px(0,-3,cLeaf); px(-1,-2,cLeaf); px(1,-2,cLeaf);
-        px(-2,-1,c1); px(-1,-1,c2); px(-2,0,c2); px(-1,0,c3);
-        px(1,0,c1); px(2,0,c2); px(1,1,c2); px(2,1,c3);
-      } else if (type === 'banana') {
-        [[2,-2],[2,-1],[1,0],[0,1],[-1,1],[-2,0]].forEach(([x,y],i) => {
-          px(x, y, i%2===0 ? c1 : c2);
-          px(x, y-1, c3);
-        });
-        px(2,-3,cLeaf);
-      }
+      drawOne(w * 0.18, h * 0.26, 15);
+      drawOne(w * 0.82, h * 0.22, 13);
+      drawOne(w * 0.50, h * 0.52, 20);
+      drawOne(w * 0.22, h * 0.82, 14);
+      drawOne(w * 0.84, h * 0.78, 16);
     }
+    renderRandomFruitMosaic();
 
-    function renderFruitBackground(bgIdx) {
-      const f = FRUIT_BGS[bgIdx] || FRUIT_BGS[0];
-      const w = Math.max(96, Math.ceil(window.innerWidth / 12));
-      const h = Math.max(96, Math.ceil(window.innerHeight / 12));
-      bgCanvas.width = w;
-      bgCanvas.height = h;
-
-      bgCtx.fillStyle = f.base;
-      bgCtx.fillRect(0, 0, w, h);
-
-      // モザイク状のベースノイズ
-      for (let y = 0; y < h; y += 2) {
-        for (let x = 0; x < w; x += 2) {
-          if ((x * 13 + y * 7 + bgIdx * 17) % 11 === 0) {
-            bgCtx.fillStyle = f.colors[(x + y) % 3] + '28';
-            bgCtx.fillRect(x, y, 2, 2);
-          }
-        }
-      }
-
-      // フルーツのシルエットがぼんやり見える配置
-      const step = 18;
-      for (let gy = -4; gy < h + step; gy += step) {
-        for (let gx = -4; gx < w + step; gx += step) {
-          const offset = (Math.floor(gy / step) % 2) * (step / 2);
-          drawFruitShape(bgCtx, f.type, gx + offset, gy, 1.5, f.colors.map(c => c + 'cc'));
-        }
-      }
-
-      bgCurrentName.textContent = f.name;
-      localStorage.setItem('my2026_bg', String(bgIdx));
-      document.querySelectorAll('.bg-swatch').forEach((el, i) => {
-        el.classList.toggle('active', i === bgIdx);
-      });
-    }
-
-    FRUIT_BGS.forEach((f, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'bg-swatch';
-      btn.style.background = `linear-gradient(135deg, ${f.base} 20%, ${f.colors[0]} 60%, ${f.colors[2]} 100%)`;
-      btn.title = f.name;
-      btn.textContent = String(idx + 1).padStart(2, '0');
-      btn.addEventListener('click', () => renderFruitBackground(idx));
-      bgSwatches.appendChild(btn);
-    });
-
-    const savedBg = parseInt(localStorage.getItem('my2026_bg') || '0', 10);
-    let currentBgIdx = isNaN(savedBg) ? 0 : Math.max(0, Math.min(11, savedBg));
-    renderFruitBackground(currentBgIdx);
-    window.addEventListener('resize', () => {
-      const idx = parseInt(localStorage.getItem('my2026_bg') || '0', 10);
-      renderFruitBackground(idx);
-    });
-
-    /* =========================================
-       アプリ本体
-    ========================================= */
     const FPS = 24;
     const MAX_ITEMS = 365;
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -898,15 +687,15 @@
         title: 'n frames of my 2026',
         headingHtml: 'n frames of my <span>2026</span>',
         subtitle: 'Drop 1–365 photos or clips to recap your year in rapid 24fps framing.',
-        step1: '01. Media',
+        step1: 'I. Media',
         uploadLabel: 'Select or drop photos & videos',
         uploadSub: 'MAX 365 items',
-        sortDateAsc: 'Date (Oldest → Newest)',
-        sortDateDesc: 'Date (Newest → Oldest)',
+        sortDateAsc: 'Date (Old → New)',
+        sortDateDesc: 'Date (New → Old)',
         shuffle: 'Shuffle',
         clearAll: 'Clear All',
-        dragHint: 'Drag thumbnails to reorder',
-        step2: '02. Export',
+        dragHint: '* Drag and drop thumbnails to reorder manually',
+        step2: 'II. Export',
         lblDuration: 'Frame Count',
         fpsHint: '24 frames = 1s',
         lblFill: 'When under target frames',
@@ -924,7 +713,7 @@
         bgmNone: 'None',
         bgmDecoding: 'Decoding...',
         bgmFailed: 'Failed to load',
-        step3: '03. Render',
+        step3: 'III. Render',
         addToStart: 'Add Media to Start',
         footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
         count: (n) => `${n} item${n === 1 ? '' : 's'}`,
@@ -987,15 +776,15 @@
         title: '私の2026年を構成するnコマ',
         headingHtml: '私の<span>2026</span>年を構成するnコマ',
         subtitle: '1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう',
-        step1: '01. 素材を追加',
+        step1: '1. 素材を追加',
         uploadLabel: '写真・動画を選択、またはドロップ',
-        uploadSub: 'MAX 365個',
+        uploadSub: 'MAX365個',
         sortDateAsc: '日付順（古い→新しい）',
         sortDateDesc: '日付順（新しい→古い）',
         shuffle: 'シャッフル',
         clearAll: 'すべて削除',
-        dragHint: '※サムネイルをドラッグして並び替え可',
-        step2: '02. 書き出し設定',
+        dragHint: '※サムネイルをドラッグ＆ドロップで順番を自由に入れ替えできます',
+        step2: '2. 書き出し設定',
         lblDuration: 'コマ数設定',
         fpsHint: '24コマ＝1秒',
         lblFill: '目標コマ数に足りない場合',
@@ -1013,7 +802,7 @@
         bgmNone: '未選択',
         bgmDecoding: '読み込み中...',
         bgmFailed: '読み込みに失敗しました',
-        step3: '03. 書き出し',
+        step3: '3. 書き出し',
         addToStart: '素材を追加してください',
         footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
         count: (n) => `${n} 件`,
@@ -1080,13 +869,13 @@
       : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
 
     let items = [];
-    let dragSrcIndex = null;
     let bgmBuffer = null;
     let audioCtx = null;
     let lastRenderedBlob = null;
     let lastRenderedFilename = 'my2026_reel.mp4';
     let lastRenderedFrames = 0;
     let lastRenderedSec = '0.0';
+    let dragSrcIndex = null;
 
     const btnEn = document.getElementById('btnEn');
     const btnJa = document.getElementById('btnJa');
@@ -1126,7 +915,9 @@
     const creditInput = document.getElementById('creditInput');
 
     const savedCredit = localStorage.getItem('my2026_credit');
-    if (savedCredit !== null) creditInput.value = savedCredit;
+    if (savedCredit !== null) {
+      creditInput.value = savedCredit;
+    }
     creditInput.addEventListener('input', () => {
       localStorage.setItem('my2026_credit', creditInput.value);
       updateShareLinks();
@@ -1264,7 +1055,9 @@
       }
 
       const noneOpt = fillMode.querySelector('option[value="none"]');
-      if (noneOpt) noneOpt.textContent = t.fillNoneLabel(items.length);
+      if (noneOpt) {
+        noneOpt.textContent = t.fillNoneLabel(items.length);
+      }
 
       fillMode.disabled = durationMode.value === 'natural';
       const planned = getPlannedFrames();
@@ -1303,7 +1096,11 @@
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({ files: [file], title: t.title, text });
+          await navigator.share({
+            files: [file],
+            title: t.title,
+            text: text
+          });
           return;
         } catch (err) {
           if (err.name === 'AbortError') return;
@@ -1428,26 +1225,22 @@
         const div = document.createElement('div');
         div.className = 'thumb-item';
         div.draggable = true;
-        div.dataset.index = String(idx);
+        div.dataset.index = idx;
 
         // ドラッグ＆ドロップで手動並び替え
         div.addEventListener('dragstart', (e) => {
           dragSrcIndex = idx;
           div.classList.add('dragging');
           e.dataTransfer.effectAllowed = 'move';
-          e.dataTransfer.setData('text/plain', String(idx));
         });
         div.addEventListener('dragend', () => {
-          dragSrcIndex = null;
           div.classList.remove('dragging');
           document.querySelectorAll('.thumb-item.drag-over').forEach(el => el.classList.remove('drag-over'));
         });
         div.addEventListener('dragover', (e) => {
           e.preventDefault();
           e.dataTransfer.dropEffect = 'move';
-          if (dragSrcIndex !== null && dragSrcIndex !== idx) {
-            div.classList.add('drag-over');
-          }
+          div.classList.add('drag-over');
         });
         div.addEventListener('dragleave', () => {
           div.classList.remove('drag-over');
@@ -1456,7 +1249,7 @@
           e.preventDefault();
           div.classList.remove('drag-over');
           if (dragSrcIndex === null || dragSrcIndex === idx) return;
-          const [moved] = items.splice(dragSrcIndex, 1);
+          const moved = items.splice(dragSrcIndex, 1)[0];
           items.splice(idx, 0, moved);
           dragSrcIndex = null;
           refreshUI();
@@ -1485,8 +1278,8 @@
         const del = document.createElement('button');
         del.className = 'thumb-del';
         del.textContent = '×';
-        del.onclick = (e) => {
-          e.stopPropagation();
+        del.onclick = (ev) => {
+          ev.stopPropagation();
           removeItem(it.id);
         };
         div.appendChild(del);
@@ -1597,8 +1390,8 @@
       ctx.shadowBlur = 8;
 
       if (credit) {
-        ctx.font = `500 ${smallSize}px "IBM Plex Mono", sans-serif`;
-        ctx.fillStyle = 'rgba(244, 244, 245, 0.72)';
+        ctx.font = `600 ${smallSize}px "IBM Plex Mono", "Noto Sans JP", monospace`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
         ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
         ctx.fillText(credit, pad, canvas.height - pad);
       }
@@ -1614,8 +1407,8 @@
       }
 
       if (parts.length > 0) {
-        ctx.font = `600 ${fontSize}px "IBM Plex Mono", "Noto Sans JP", monospace`;
-        ctx.fillStyle = 'rgba(244, 244, 245, 0.94)';
+        ctx.font = `700 ${fontSize}px "IBM Plex Mono", "Noto Sans JP", monospace`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
         ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
         ctx.fillText(parts.join(' '), canvas.width - pad, canvas.height - pad);
       }
