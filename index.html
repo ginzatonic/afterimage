@@ -22,7 +22,7 @@
       --radius: 0px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
     }
@@ -237,13 +237,6 @@
     .btn-danger { color: #ff6b81; border-color: rgba(255, 0, 85, 0.5); }
     .btn-danger:hover { background: #ff0055; color: #fff; border-color: #ff0055; }
 
-    .drag-hint {
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
     .thumb-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
       gap: 6px; margin-top: 10px; max-height: 260px; overflow-y: auto; padding-right: 4px;
@@ -251,12 +244,8 @@
     .thumb-item {
       position: relative; aspect-ratio: 1; overflow: hidden;
       background: #000; border: 1px solid var(--border);
-      cursor: grab;
       user-select: none;
     }
-    .thumb-item:active { cursor: grabbing; }
-    .thumb-item.dragging { opacity: 0.35; border-style: dashed; border-color: #fff; }
-    .thumb-item.drag-over { outline: 2px solid #00ff99; outline-offset: -2px; }
     .thumb-item img, .thumb-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .thumb-idx {
       font-family: "IBM Plex Mono", monospace;
@@ -446,7 +435,6 @@
         <button class="btn-sub btn-danger" id="clearAllBtn" type="button">すべて削除</button>
       </div>
 
-      <div class="drag-hint" id="dragHint">※サムネイルをドラッグ＆ドロップで順番を自由に入れ替えできます</div>
       <div class="thumb-grid" id="thumbGrid"></div>
     </div>
 
@@ -675,7 +663,6 @@
         sortDateDesc: 'Date (New → Old)',
         shuffle: 'Shuffle',
         clearAll: 'Clear All',
-        dragHint: '* Drag and drop thumbnails to reorder manually',
         step2: 'II. Export',
         lblSpeed: 'Speed (FPS)',
         speedHint: (fps) => `${fps} items/sec`,
@@ -772,7 +759,6 @@
         sortDateDesc: '日付順（新しい→古い）',
         shuffle: 'シャッフル',
         clearAll: 'すべて削除',
-        dragHint: '※サムネイルをドラッグ＆ドロップで順番を自由に入れ替えできます',
         step2: '2. 書き出し設定',
         lblSpeed: '速度（FPS）',
         speedHint: (fps) => `1秒あたり${fps}枚`,
@@ -869,10 +855,10 @@
     let bgmBuffer = null;
     let audioCtx = null;
     let lastRenderedBlob = null;
+    let lastRenderedUrl = null;
     let lastRenderedFilename = 'afterimage_2026_reel.mp4';
     let lastRenderedFrames = 0;
     let lastRenderedSec = '0.0';
-    let dragSrcIndex = null;
 
     const btnEn = document.getElementById('btnEn');
     const btnJa = document.getElementById('btnJa');
@@ -959,7 +945,6 @@
       document.getElementById('sortDateDescBtn').textContent = t.sortDateDesc;
       document.getElementById('shuffleBtn').textContent = t.shuffle;
       document.getElementById('clearAllBtn').textContent = t.clearAll;
-      document.getElementById('dragHint').textContent = t.dragHint;
       document.getElementById('titleStep2').textContent = t.step2;
       document.getElementById('lblSpeed').textContent = t.lblSpeed;
       document.getElementById('lblDuration').textContent = t.lblDuration;
@@ -1243,35 +1228,6 @@
       items.forEach((it, idx) => {
         const div = document.createElement('div');
         div.className = 'thumb-item';
-        div.draggable = true;
-        div.dataset.index = idx;
-
-        div.addEventListener('dragstart', (e) => {
-          dragSrcIndex = idx;
-          div.classList.add('dragging');
-          e.dataTransfer.effectAllowed = 'move';
-        });
-        div.addEventListener('dragend', () => {
-          div.classList.remove('dragging');
-          document.querySelectorAll('.thumb-item.drag-over').forEach(el => el.classList.remove('drag-over'));
-        });
-        div.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          e.dataTransfer.dropEffect = 'move';
-          div.classList.add('drag-over');
-        });
-        div.addEventListener('dragleave', () => {
-          div.classList.remove('drag-over');
-        });
-        div.addEventListener('drop', (e) => {
-          e.preventDefault();
-          div.classList.remove('drag-over');
-          if (dragSrcIndex === null || dragSrcIndex === idx) return;
-          const moved = items.splice(dragSrcIndex, 1)[0];
-          items.splice(idx, 0, moved);
-          dragSrcIndex = null;
-          refreshUI();
-        });
 
         if (it.type === 'image') {
           const img = document.createElement('img');
@@ -1333,6 +1289,8 @@
     }
 
     function drawFramedToCtx(targetCtx, cw, ch, el, vw, vh, mode) {
+      targetCtx.save();
+      targetCtx.filter = 'none';
       targetCtx.fillStyle = '#000';
       targetCtx.fillRect(0, 0, cw, ch);
 
@@ -1340,21 +1298,30 @@
         const scale = Math.max(cw / vw, ch / vh);
         const dw = vw * scale, dh = vh * scale;
         targetCtx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        targetCtx.restore();
         return;
       }
 
       if (mode === 'blur') {
-        const bgScale = Math.max(cw / vw, ch / vh) * 1.08;
-        const bw = vw * bgScale, bh = vh * bgScale;
-        targetCtx.save();
-        targetCtx.filter = 'blur(24px) brightness(0.55)';
-        targetCtx.drawImage(el, (cw - bw) / 2, (ch - bh) / 2, bw, bh);
-        targetCtx.restore();
+        // 独立した小型オフスクリーンに元素材だけを1回描いてぼかし、枠の入れ子を防ぐ
+        const bgCanvas = document.createElement('canvas');
+        bgCanvas.width = 96;
+        bgCanvas.height = Math.max(1, Math.round(96 * (ch / cw)));
+        const bgCtx = bgCanvas.getContext('2d');
+        const bgScale = Math.max(bgCanvas.width / vw, bgCanvas.height / vh);
+        const bdw = vw * bgScale, bdh = vh * bgScale;
+        bgCtx.filter = 'blur(8px) brightness(0.6) saturate(1.15)';
+        bgCtx.drawImage(el, (bgCanvas.width - bdw) / 2, (bgCanvas.height - bdh) / 2, bdw, bdh);
+        bgCtx.filter = 'none';
+
+        targetCtx.imageSmoothingEnabled = true;
+        targetCtx.drawImage(bgCanvas, 0, 0, cw, ch);
       }
 
       const scale = Math.min(cw / vw, ch / vh);
       const dw = vw * scale, dh = vh * scale;
       targetCtx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      targetCtx.restore();
     }
 
     function prerenderToOffscreen(item, cw, ch, mode) {
@@ -1382,13 +1349,21 @@
             if (vid.videoWidth && vid.videoHeight) {
               drawFramedToCtx(octx, cw, ch, vid, vid.videoWidth, vid.videoHeight, mode);
             }
-            vid.src = ''; vid.load();
+            vid.pause();
+            vid.removeAttribute('src');
+            vid.load();
             resolve(off);
           };
-          vid.addEventListener('loadeddata', finish, { once: true });
+          vid.addEventListener('loadedmetadata', () => {
+            if (vid.duration && isFinite(vid.duration)) {
+              vid.currentTime = Math.min(0.05, vid.duration * 0.1);
+            }
+          }, { once: true });
+          vid.addEventListener('seeked', finish, { once: true });
+          vid.addEventListener('loadeddata', () => setTimeout(finish, 180), { once: true });
           vid.addEventListener('error', finish, { once: true });
           vid.src = item.url; vid.load();
-          setTimeout(finish, 1500);
+          setTimeout(finish, 1600);
         }
       });
     }
@@ -1404,6 +1379,7 @@
       const smallSize = Math.max(11, Math.round(canvas.width * 0.025));
 
       ctx.save();
+      ctx.filter = 'none';
       ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
       ctx.shadowBlur = 8;
 
@@ -1441,11 +1417,18 @@
       const holdFrames = Math.round(CONTAINER_FPS / selectedFps);
 
       renderBtn.disabled = true;
+      resultVideo.pause();
+      resultVideo.removeAttribute('src');
       resultVideo.style.display = 'none';
       resultActions.style.display = 'none';
       canvas.style.display = 'block';
       progressWrap.style.display = 'block';
       progressBar.style.width = '0%';
+
+      if (lastRenderedUrl) {
+        URL.revokeObjectURL(lastRenderedUrl);
+        lastRenderedUrl = null;
+      }
 
       updateCanvasSize();
       const cw = canvas.width, ch = canvas.height;
@@ -1465,6 +1448,8 @@
         statusText.textContent = t.prep(i + 1, uniqueIds.length, pct);
       }
 
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(cache.get(seq[0].id), 0, 0);
       drawOverlay(0, totalItems, seq[0]);
 
@@ -1506,6 +1491,8 @@
 
       for (let f = 0; f < totalContainerFrames; f++) {
         const itemIdx = Math.floor(f / holdFrames);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, cw, ch);
         ctx.drawImage(cache.get(seq[itemIdx].id), 0, 0);
         drawOverlay(itemIdx, totalItems, seq[itemIdx]);
 
@@ -1525,6 +1512,7 @@
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
 
       lastRenderedBlob = blob;
+      lastRenderedUrl = outUrl;
       lastRenderedFilename = `afterimage_2026_${totalItems}frames_${selectedFps}fps.${ext}`;
       lastRenderedFrames = totalItems;
       lastRenderedSec = targetDurationSec.toFixed(1);
