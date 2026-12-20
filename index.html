@@ -284,11 +284,14 @@
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span id="lblDuration">時間枠</span></label>
+          <label>
+            <span id="lblDuration">コマ数設定</span>
+            <span class="control-hint" id="fpsHint">24コマ＝1秒</span>
+          </label>
           <select id="durationMode"></select>
         </div>
         <div class="control-row">
-          <label><span id="lblFill">時間枠に足りない場合</span></label>
+          <label><span id="lblFill">目標コマ数に足りない場合</span></label>
           <select id="fillMode" disabled></select>
         </div>
       </div>
@@ -296,7 +299,7 @@
       <div class="control-row" id="customFramesRow" style="display:none;">
         <label>
           <span id="lblCustomFrames">カスタムコマ数（1〜365）</span>
-          <span class="control-hint" id="customFramesHint">5.0s @ 24fps</span>
+          <span class="control-hint" id="customFramesHint">120コマ ≈ 5.0秒</span>
         </label>
         <input type="number" id="customFramesInput" min="1" max="365" value="120" />
       </div>
@@ -399,9 +402,11 @@
         shuffle: 'Shuffle',
         clearAll: 'Clear All',
         step2: '2. Export',
-        lblDuration: 'Duration',
-        lblFill: 'When under target duration',
+        lblDuration: 'Frame Count',
+        fpsHint: '24 frames = 1s',
+        lblFill: 'When under target frames',
         lblCustomFrames: 'Custom Frames (1–365)',
+        customHint: (cf, sec) => `${cf} frames ≈ ${sec}s`,
         lblResolution: 'Resolution',
         lblAspect: 'Aspect Ratio',
         lblFit: 'Framing',
@@ -438,12 +443,8 @@
         },
         durationOpts: [
           ['natural', 'Natural (1 frame per item, no loop)'],
-          ['365', '365 frames (15.2s)'],
-          ['custom', 'Custom frames (1–365)'],
-          ['5', '5 seconds (120 frames)'],
-          ['10', '10 seconds (240 frames)'],
-          ['15', '15 seconds (360 frames)'],
-          ['30', '30 seconds (720 frames)']
+          ['max', 'MAX (365 frames / ~15.2s)'],
+          ['custom', 'Custom frames (1–365)']
         ],
         fillOpts: [
           ['none', 'Do not stretch (stop at last item)'],
@@ -490,9 +491,11 @@
         shuffle: 'シャッフル',
         clearAll: 'すべて削除',
         step2: '2. 書き出し設定',
-        lblDuration: '時間枠',
-        lblFill: '時間枠に足りない場合',
+        lblDuration: 'コマ数設定',
+        fpsHint: '24コマ＝1秒',
+        lblFill: '目標コマ数に足りない場合',
         lblCustomFrames: 'カスタムコマ数（1〜365）',
+        customHint: (cf, sec) => `${cf}コマ ≈ ${sec}秒`,
         lblResolution: '解像度',
         lblAspect: 'アスペクト比',
         lblFit: '画像の収め方',
@@ -529,12 +532,8 @@
         },
         durationOpts: [
           ['natural', 'そのままの長さ（1素材1コマ・ループなし）'],
-          ['365', '365コマ（約15.2秒）'],
-          ['custom', 'カスタムコマ数（1〜365）'],
-          ['5', '5秒（120コマ）'],
-          ['10', '10秒（240コマ）'],
-          ['15', '15秒（360コマ）'],
-          ['30', '30秒（720コマ）']
+          ['max', 'MAX（365コマ / 約15.2秒）'],
+          ['custom', 'カスタムコマ数（1〜365）']
         ],
         fillOpts: [
           ['none', '引き延ばさない（末尾で終了）'],
@@ -662,6 +661,7 @@
       document.getElementById('clearAllBtn').textContent = t.clearAll;
       document.getElementById('titleStep2').textContent = t.step2;
       document.getElementById('lblDuration').textContent = t.lblDuration;
+      document.getElementById('fpsHint').textContent = t.fpsHint;
       document.getElementById('lblFill').textContent = t.lblFill;
       document.getElementById('lblCustomFrames').textContent = t.lblCustomFrames;
       document.getElementById('lblResolution').textContent = t.lblResolution;
@@ -736,9 +736,8 @@
     function getTargetFrameCount() {
       const dm = durationMode.value;
       if (dm === 'natural') return items.length;
-      if (dm === '365') return 365;
-      if (dm === 'custom') return getClampedCustomFrames();
-      return Math.round(parseInt(dm, 10) * FPS);
+      if (dm === 'max') return MAX_ITEMS;
+      return getClampedCustomFrames();
     }
 
     function getPlannedFrames() {
@@ -756,7 +755,7 @@
       customFramesRow.style.display = isCustom ? 'block' : 'none';
       if (isCustom) {
         const cf = getClampedCustomFrames();
-        customFramesHint.textContent = `${(cf / FPS).toFixed(1)}s @ 24fps`;
+        customFramesHint.textContent = t.customHint(cf, (cf / FPS).toFixed(1));
       }
 
       const noneOpt = fillMode.querySelector('option[value="none"]');
