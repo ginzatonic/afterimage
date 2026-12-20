@@ -1,1535 +1,1450 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Afterimage — 私の2026年を構成するnコマ</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2308080a'/><path d='M3 16c3.5-6.2 8.2-9.5 13-9.5S25.5 9.8 29 16c-3.5 6.2-8.2 9.5-13 9.5S6.5 22.2 3 16z' fill='none' stroke='%23f0f0f0' stroke-width='2'/><circle cx='16' cy='16' r='5.5' fill='%2300ff99'/><circle cx='16' cy='16' r='2.4' fill='%2308080a'/><rect x='18' y='12.5' width='2' height='2' fill='%23f0f0f0'/></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #08080a;
-      --surface: rgba(12, 12, 16, 0.88);
-      --surface-elevated: rgba(24, 24, 32, 0.95);
-      --border: rgba(255, 255, 255, 0.24);
-      --border-strong: rgba(255, 255, 255, 0.7);
-      --accent: #00ff99;
-      --accent-2: #ff0055;
-      --text: #f0f0f0;
-      --muted: #9a9aa6;
-      --radius: 0px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afterimage / 私の2026年を構成するnコマ</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Cpath d='M8 32 Q32 10 56 32 Q32 54 8 32 Z' fill='none' stroke='%23f5f5f5' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%2339ff14'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23050505'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050505;
+    --panel: rgba(8, 8, 8, 0.90);
+    --panel-solid: #0a0a0a;
+    --fg: #f4f4f4;
+    --muted: #9a9a9a;
+    --line: #2f2f2f;
+    --line-bright: #f4f4f4;
+    --accent: #39ff14;
+    --danger: #ff2e4c;
+    --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    }
+  * {
+    box-sizing: border-box;
+    border-radius: 0px !important;
+  }
 
-    body {
-      margin: 0;
-      padding: 20px 14px 64px;
-      background-color: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    /* フルーツ形がなんとなく見えるモザイク背景 */
-    .fruit-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      overflow: hidden;
-      background: var(--bg);
-    }
-    .fruit-bg canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      filter: blur(6px) contrast(1.15) saturate(1.25);
-      opacity: 0.42;
-      transform: scale(1.04);
-    }
-    /* スキャンライン＆グリッドでネット美学っぽく */
-    .scanlines {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(0, 0, 0, 0.22) 0px,
-          rgba(0, 0, 0, 0.22) 1px,
-          transparent 1px,
-          transparent 3px
-        ),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 100% 3px, 18px 18px, 18px 18px;
-    }
+  /* Fruit mosaic background */
+  #bg-mosaic {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background-size: 100% 100%;
+    filter: blur(28px) saturate(1.25) contrast(1.1);
+    opacity: 0.42;
+    transform: scale(1.12);
+    pointer-events: none;
+  }
 
-    .container { width: 100%; max-width: 760px; position: relative; }
+  /* Grid overlay */
+  #bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
 
-    .lang-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed var(--border);
-      padding-bottom: 8px;
-    }
-    .sys-tag {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-    .lang-toggle {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      background: #000;
-    }
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-    .lang-btn.active {
-      background: var(--text);
-      color: #000;
-    }
+  /* Scanlines */
+  #bg-scan {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+  }
 
-    header {
-      margin-bottom: 22px;
-      padding: 16px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.12);
-    }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
 
-    .header-kicker {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      color: var(--accent);
-      letter-spacing: 1.5px;
-      margin-bottom: 4px;
-    }
+  header {
+    border: 1px solid var(--line-bright);
+    background: var(--panel);
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
 
-    .header-text { flex: 1; }
-    header h1 {
-      margin: 0;
-      font-size: 26px;
-      letter-spacing: 0.5px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: var(--text);
-      text-shadow: 2px 0 rgba(255, 0, 85, 0.65), -2px 0 rgba(0, 255, 153, 0.55);
-    }
-    header h1 span {
-      font-family: "IBM Plex Mono", monospace;
-      background: var(--text);
-      color: #000;
-      padding: 0 6px;
-      margin: 0 2px;
-      text-shadow: none;
-    }
-    header p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-    }
+  .brand-top {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.65);
-    }
-    .card-title {
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-    }
+  h1 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: -1.5px 0 rgba(255, 0, 80, 0.55), 1.5px 0 rgba(57, 255, 20, 0.45);
+  }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
 
-    .upload-box {
-      border: 1px dashed var(--border-strong);
-      padding: 26px 16px;
-      text-align: center;
-      background: rgba(0, 0, 0, 0.55);
-      cursor: pointer;
-    }
-    .upload-box:hover, .upload-box.dragover {
-      background: rgba(255, 255, 255, 0.08);
-      border-style: solid;
-    }
-    .upload-box label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 4px;
-      cursor: pointer;
-      font-size: 14px;
-      color: var(--text);
-    }
-    .upload-box input[type="file"] { display: none; }
-    .upload-sub {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
+  .lang-switch {
+    display: flex;
+    border: 1px solid var(--line-bright);
+  }
 
-    .count-badge {
-      font-family: "IBM Plex Mono", monospace;
-      background: #000;
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      font-size: 11px;
-      padding: 1px 8px;
-      font-weight: 600;
-    }
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
 
-    .action-row { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
-    .btn-sub {
-      background: #000;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-    }
-    .btn-sub:hover {
-      background: var(--text);
-      color: #000;
-      border-color: var(--text);
-    }
-    .btn-danger { color: #ff6b81; border-color: rgba(255, 0, 85, 0.5); }
-    .btn-danger:hover { background: #ff0055; color: #fff; border-color: #ff0055; }
+  .lang-switch button.active {
+    background: var(--accent);
+    color: #050505;
+    font-weight: 700;
+  }
 
-    .thumb-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
-      gap: 6px; margin-top: 10px; max-height: 260px; overflow-y: auto; padding-right: 4px;
-    }
-    .thumb-item {
-      position: relative; aspect-ratio: 1; overflow: hidden;
-      background: #000; border: 1px solid var(--border);
-      user-select: none;
-    }
-    .thumb-item img, .thumb-item video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-    .thumb-idx {
-      font-family: "IBM Plex Mono", monospace;
-      position: absolute; bottom: 2px; left: 2px;
-      background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.4);
-      font-size: 9px; font-weight: 600; padding: 0 3px;
-    }
-    .thumb-date {
-      font-family: "IBM Plex Mono", monospace;
-      position: absolute; top: 2px; left: 2px;
-      background: #000; color: #ccc;
-      font-size: 8px; padding: 0 3px;
-    }
-    .thumb-del {
-      position: absolute; top: 2px; right: 2px;
-      background: #ff0055; color: #fff;
-      border: 1px solid #000; width: 16px; height: 16px;
-      font-size: 11px; line-height: 14px; padding: 0; cursor: pointer; text-align: center;
-      font-family: "IBM Plex Mono", monospace;
-    }
+  .grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
 
-    .control-row { margin-bottom: 12px; }
-    .control-row label {
-      display: flex; justify-content: space-between; align-items: baseline;
-      font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text);
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
     }
-    .control-hint {
-      font-family: "IBM Plex Mono", monospace;
-      color: var(--muted);
-      font-weight: 400;
-      font-size: 10px;
-    }
-    select, input[type="text"], input[type="number"] {
-      width: 100%; padding: 8px 10px;
-      background: #000; color: var(--text); border: 1px solid var(--border);
-      font-size: 12px; outline: none;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-    }
-    select:focus, input[type="text"]:focus, input[type="number"]:focus {
-      border-color: var(--text);
-    }
-    select:disabled, input:disabled { opacity: 0.35; cursor: not-allowed; }
+  }
 
-    .btn-primary {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid var(--text);
-      background: var(--text);
-      color: #000;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      letter-spacing: 0.5px;
-      box-shadow: 3px 3px 0 #ff0055;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: #00ff99;
-      border-color: #00ff99;
-      box-shadow: 3px 3px 0 #fff;
-    }
-    .btn-primary:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+  .panel {
+    border: 1px solid var(--line-bright);
+    background: var(--panel);
+    padding: 14px;
+    margin-bottom: 16px;
+  }
 
-    .preview-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    canvas#workCanvas {
-      max-width: 100%; max-height: 380px; background: #000;
-      border: 1px solid var(--border);
-    }
-    video#resultVideo {
-      width: 100%; max-height: 380px; background: #000;
-      display: none; border: 1px solid var(--border-strong);
-    }
+  .panel-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
-    .result-actions {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .download-btn {
-      display: block; width: 100%; padding: 12px; text-align: center;
-      background: #00ff99;
-      color: #000;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 13px;
-      border: 1px solid #000;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-    }
-    .btn-share-main {
-      width: 100%; padding: 10px;
-      background: #000; color: var(--text);
-      border: 1px solid var(--border-strong); font-size: 12px; font-weight: 700;
-      cursor: pointer; text-align: center;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-    }
-    .btn-share-main:hover { background: var(--text); color: #000; }
+  .dropzone {
+    border: 1px dashed var(--accent);
+    background: rgba(57, 255, 20, 0.04);
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 12px;
+  }
 
-    .share-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-    }
-    .btn-share {
-      width: 100%; padding: 8px 6px;
-      background: #000; color: var(--text);
-      border: 1px solid var(--border); font-size: 11px; font-weight: 500;
-      cursor: pointer; text-align: center; text-decoration: none;
-      display: inline-block;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-    }
-    .btn-share:hover { border-color: var(--text); background: var(--surface-elevated); }
+  .dropzone:hover, .dropzone.dragover {
+    background: rgba(57, 255, 20, 0.12);
+  }
 
-    .status {
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 11px; color: #00ff99; text-align: center; min-height: 16px;
-    }
-    .meta-info {
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px;
-    }
-    .progress-bar-wrap {
-      width: 100%; height: 6px; background: #000; border: 1px solid var(--border);
-      overflow: hidden; margin-top: 10px; display: none;
-    }
-    .progress-bar {
-      height: 100%; width: 0%;
-      background: #00ff99;
-    }
+  .dropzone strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
 
-    footer {
-      text-align: center; margin-top: 24px; font-size: 11px; color: var(--muted);
-      line-height: 1.7;
-      font-family: "IBM Plex Mono", "Noto Sans JP", monospace;
-      border-top: 1px dashed var(--border);
-      padding-top: 12px;
-    }
-    footer a {
-      color: var(--text); font-weight: 700;
-      text-decoration: underline;
-    }
-  </style>
+  .dropzone span {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  input[type="file"] {
+    display: none;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    background: var(--panel-solid);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    padding: 7px 9px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    outline: none;
+  }
+
+  select:focus, input[type="number"]:focus, input[type="text"]:focus {
+    border-color: var(--accent);
+  }
+
+  .checks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .check-item input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+
+  .btn {
+    border: 1px solid var(--line-bright);
+    background: var(--panel-solid);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: background 0.12s, color 0.12s;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--fg);
+    color: #050505;
+  }
+
+  .btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #050505;
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #6bff4e;
+    border-color: #6bff4e;
+    color: #050505;
+  }
+
+  .btn-danger {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger);
+    color: #050505;
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .btn-row .btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    margin: 4px 0 0;
+    line-height: 1.45;
+  }
+
+  .stats-bar {
+    border: 1px solid var(--line);
+    background: #050505;
+    padding: 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .stats-bar b {
+    color: var(--accent);
+  }
+
+  .canvas-stage {
+    border: 1px solid var(--line-bright);
+    background: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    max-height: 62vh;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  #previewCanvas, #resultVideo {
+    max-width: 100%;
+    max-height: 62vh;
+    display: block;
+    background: #000000;
+  }
+
+  .progress-wrap {
+    border: 1px solid var(--line);
+    height: 10px;
+    background: #050505;
+    margin: 10px 0 6px;
+    display: none;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.08s linear;
+  }
+
+  .status-line {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    min-height: 16px;
+    margin-bottom: 8px;
+  }
+
+  .share-box {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .share-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .thumb {
+    border: 1px solid var(--line);
+    background: #000000;
+    position: relative;
+    aspect-ratio: 1 / 1;
+    cursor: grab;
+    overflow: hidden;
+  }
+
+  .thumb.dragging {
+    opacity: 0.35;
+    border-color: var(--accent);
+  }
+
+  .thumb.drag-over {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
+  }
+
+  .thumb img, .thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  .thumb-idx {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    background: rgba(0, 0, 0, 0.85);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 4px;
+    border: 1px solid var(--line);
+  }
+
+  .thumb-date {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.82);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 2px 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .thumb-del {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--danger);
+    background: rgba(0, 0, 0, 0.88);
+    color: var(--danger);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    background: #050505;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
 </head>
 <body>
-  <div class="fruit-bg" aria-hidden="true">
-    <canvas id="fruitBgCanvas" width="96" height="64"></canvas>
-  </div>
-  <div class="scanlines" aria-hidden="true"></div>
+<div id="bg-mosaic"></div>
+<div id="bg-grid"></div>
+<div id="bg-scan"></div>
 
-  <div class="container">
-    <div class="lang-bar">
-      <span class="sys-tag" id="fruitTag">BG: LOADING...</span>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" id="btnEn">EN</button>
-        <button type="button" class="lang-btn" id="btnJa">日本語</button>
-      </div>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand-top">Afterimage / 2026</div>
+      <h1 id="t-title">私の2026年を構成するnコマ</h1>
+      <p class="subtitle" id="t-subtitle">LOCAL RENDER · 1–365 FRAMES · NO UPLOAD</p>
     </div>
-
-    <header>
-      <div class="header-text">
-        <div class="header-kicker">Afterimage / 2026</div>
-        <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
-        <p id="subtitle">1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう</p>
-      </div>
-    </header>
-
-    <div class="card">
-      <div class="card-title">
-        <span id="titleStep1">1. 素材を追加</span>
-        <span class="count-badge" id="countBadge">0 件</span>
-      </div>
-
-      <div class="upload-box" id="dropZone">
-        <label for="fileInput" id="uploadLabel">写真・動画を選択、またはドロップ</label>
-        <div class="upload-sub" id="uploadSub">MAX365個</div>
-        <input type="file" id="fileInput" accept="image/*,video/*" multiple />
-      </div>
-
-      <div class="action-row">
-        <button class="btn-sub" id="sortDateAscBtn" type="button">日付順（古い→新しい）</button>
-        <button class="btn-sub" id="sortDateDescBtn" type="button">日付順（新しい→古い）</button>
-        <button class="btn-sub" id="shuffleBtn" type="button">シャッフル</button>
-        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">すべて削除</button>
-      </div>
-
-      <div class="thumb-grid" id="thumbGrid"></div>
+    <div class="lang-switch">
+      <button type="button" id="lang-ja" class="active">JA</button>
+      <button type="button" id="lang-en">EN</button>
     </div>
+  </header>
 
-    <div class="card">
-      <div class="card-title"><span id="titleStep2">2. 書き出し設定</span></div>
+  <div class="grid">
+    <!-- Left Controls -->
+    <div>
+      <div class="panel">
+        <h2 class="panel-title">
+          <span id="t-sec-input">01 / 素材入力</span>
+          <span id="media-count">0 / 365</span>
+        </h2>
 
-      <div class="control-row">
-        <label>
-          <span id="lblSpeed">速度（FPS）</span>
-          <span class="control-hint" id="speedHint">1秒あたり24枚</span>
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <strong id="t-drop-main">写真・動画を追加（最大365枚）</strong>
+          <span id="t-drop-sub">クリックまたはドラッグ＆ドロップ · 端末内のみで処理</span>
+          <input type="file" id="fileInput" accept="image/*,video/*" multiple>
         </label>
-        <select id="speedMode"></select>
-      </div>
 
-      <div class="grid-2">
-        <div class="control-row">
-          <label>
-            <span id="lblDuration">コマ数設定</span>
-            <span class="control-hint" id="fpsHint">現在の速度で自動計算</span>
-          </label>
-          <select id="durationMode"></select>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-sort-date">撮影日順</button>
+          <button type="button" class="btn" id="btn-shuffle">シャッフル</button>
+          <button type="button" class="btn btn-danger" id="btn-clear">全削除</button>
         </div>
-        <div class="control-row">
-          <label><span id="lblFill">目標コマ数に足りない場合</span></label>
-          <select id="fillMode" disabled></select>
-        </div>
-      </div>
 
-      <div class="control-row" id="customFramesRow" style="display:none;">
-        <label>
-          <span id="lblCustomFrames">カスタムコマ数（1〜365）</span>
-          <span class="control-hint" id="customFramesHint">120コマ ≈ 5.0秒</span>
-        </label>
-        <input type="number" id="customFramesInput" min="1" max="365" value="120" />
-      </div>
-
-      <div class="grid-2">
-        <div class="control-row">
-          <label><span id="lblResolution">解像度</span></label>
-          <select id="resolutionMode">
-            <option value="720" selected>720p</option>
-            <option value="1080">1080p</option>
-            <option value="480">480p</option>
-          </select>
-        </div>
-        <div class="control-row">
-          <label><span id="lblAspect">アスペクト比</span></label>
-          <select id="aspectMode"></select>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="control-row">
-          <label><span id="lblFit">画像の収め方</span></label>
-          <select id="fitMode"></select>
-        </div>
-        <div class="control-row">
-          <label><span id="lblAudio">音声</span></label>
-          <select id="audioMode"></select>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="control-row">
-          <label><span id="lblDateOverlay">日付表示</span></label>
-          <select id="dateOverlayMode"></select>
-        </div>
-        <div class="control-row">
-          <label><span id="lblCounterOverlay">コマ数表示</span></label>
-          <select id="counterOverlayMode"></select>
-        </div>
-      </div>
-
-      <div class="control-row" style="margin-bottom:0;">
-        <label>
-          <span id="lblCredit">クレジット / ID</span>
-          <span class="control-hint" id="creditHint">空欄で非表示</span>
-        </label>
-        <input type="text" id="creditInput" value="ginza_tonic" maxlength="32" placeholder="ginza_tonic" />
-      </div>
-
-      <div class="control-row" id="bgmUploadRow" style="display:none; margin-top:12px;">
-        <label><span id="lblBgmFile">音声ファイル（MP3 / M4A / WAV）</span><strong id="bgmInfo">未選択</strong></label>
-        <input type="file" id="bgmInput" accept="audio/*" style="width:100%; font-size:12px; color:var(--muted);" />
-      </div>
-
-      <div class="meta-info" id="outputSummary"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span id="titleStep3">3. 書き出し</span></div>
-      <button class="btn-primary" id="renderBtn" disabled>素材を追加してください</button>
-      <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
-      <div class="status" id="statusText" style="margin-top:10px;"></div>
-
-      <div class="preview-area" style="margin-top:14px;">
-        <canvas id="workCanvas" width="720" height="1280"></canvas>
-        <video id="resultVideo" controls playsinline></video>
-        <div class="result-actions" id="resultActions">
-          <a id="downloadLink" class="download-btn" download="afterimage_2026_reel.mp4">動画をダウンロード</a>
-          <button type="button" class="btn-share-main" id="shareNativeBtn">動画をシェア（Instagram / TikTok / Discord / LINE / X）</button>
-          <div class="share-row">
-            <a class="btn-share" id="shareXBtn" target="_blank" rel="noopener noreferrer">Xに投稿</a>
-            <a class="btn-share" id="shareLineBtn" target="_blank" rel="noopener noreferrer">LINEで送る</a>
-            <button type="button" class="btn-share" id="copyTextBtn">テキストをコピー</button>
+        <div class="field">
+          <label id="t-bgm-label">BGM (任意 / MP3・WAV・M4A)</label>
+          <div class="audio-bar">
+            <span id="bgm-name">未選択</span>
+            <div>
+              <label class="btn" style="padding:3px 7px;font-size:10px;display:inline-block;" for="bgmInput" id="t-bgm-btn">選択</label>
+              <button type="button" class="btn btn-danger" id="bgm-clear" style="padding:3px 7px;font-size:10px;display:none;">×</button>
+              <input type="file" id="bgmInput" accept="audio/*">
+            </div>
           </div>
         </div>
       </div>
+
+      <div class="panel">
+        <h2 class="panel-title" id="t-sec-config">02 / 出力設定</h2>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fpsSelect" id="t-fps-label">速度 (FPS)</label>
+            <select id="fpsSelect">
+              <option value="24" selected>24 fps (Default)</option>
+              <option value="12">12 fps</option>
+              <option value="8">8 fps</option>
+              <option value="6">6 fps</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aspectSelect" id="t-aspect-label">アスペクト比</label>
+            <select id="aspectSelect">
+              <option value="9:16">9:16 (縦 / Reels)</option>
+              <option value="16:9">16:9 (横 / YouTube)</option>
+              <option value="1:1">1:1 (正方形)</option>
+              <option value="4:5">4:5 (Instagram)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="resSelect" id="t-res-label">解像度</label>
+            <select id="resSelect">
+              <option value="1080" selected>1080p</option>
+              <option value="720">720p</option>
+              <option value="1440">1440p</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="framingSelect" id="t-framing-label">収め方 (Framing)</label>
+            <select id="framingSelect">
+              <option value="contain" selected>黒帯 (Contain / 全体表示)</option>
+              <option value="blur">ぼかし背景 (Blur Fit)</option>
+              <option value="cover">画面いっぱい (Cover / 中央切り抜き)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="frameModeSelect" id="t-mode-label">コマ数モード</label>
+          <select id="frameModeSelect">
+            <option value="natural" selected>Natural (素材枚数そのまま)</option>
+            <option value="max">MAX (365コマに調整)</option>
+            <option value="custom">Custom (指定コマ数)</option>
+          </select>
+        </div>
+
+        <div class="field" id="customFrameWrap" style="display:none;">
+          <label for="customFrames" id="t-custom-label">指定コマ数 (1–365)</label>
+          <input type="number" id="customFrames" min="1" max="365" value="120">
+        </div>
+
+        <p class="hint" id="t-fps-hint">※ 選択中のFPSで再生時間を自動計算します（内部コンテナは24fps固定）。</p>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="creditInput" id="t-credit-label">クレジット表記（空欄で非表示）</label>
+          <input type="text" id="creditInput" value="ginza_tonic" placeholder="ginza_tonic">
+        </div>
+
+        <div class="checks">
+          <label class="check-item">
+            <input type="checkbox" id="optDate" checked>
+            <span id="t-opt-date">撮影日オーバーレイを表示</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="optCounter" checked>
+            <span id="t-opt-counter">コマ数カウンターを表示 (n/N)</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-render" disabled>動画を生成する (RENDER)</button>
+      <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status-line" id="statusLine"></div>
     </div>
 
-    <footer id="footerText">
-      Afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。
-    </footer>
+    <!-- Right Preview & Media Order -->
+    <div>
+      <div class="panel">
+        <h2 class="panel-title">
+          <span id="t-sec-preview">03 / プレビュー & 書き出し</span>
+          <span id="out-dim">1080×1920</span>
+        </h2>
+
+        <div class="stats-bar" id="statsBar">
+          <span><b id="st-frames">0</b> <span id="t-st-frames">コマ</span></span>
+          <span><b id="st-fps">24</b> fps</span>
+          <span><b id="st-sec">0.00</b> <span id="t-st-sec">秒</span></span>
+          <span id="st-bg-name">BG: --</span>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="previewCanvas" width="540" height="960"></canvas>
+          <video id="resultVideo" controls playsinline style="display:none;"></video>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between;align-items:center;">
+          <button type="button" class="btn" id="btn-preview-play" disabled>プレビュー再生</button>
+          <button type="button" class="btn" id="btn-download" style="display:none;border-color:var(--accent);color:var(--accent);">動画をダウンロード</button>
+        </div>
+
+        <div class="share-box" id="shareBox">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);" id="t-share-label">ワンクリック共有 / テキストコピー</div>
+          <div class="share-grid">
+            <button type="button" class="btn" id="share-x">X</button>
+            <button type="button" class="btn" id="share-ig">Instagram</button>
+            <button type="button" class="btn" id="share-tt">TikTok</button>
+            <button type="button" class="btn" id="share-discord">Discord</button>
+            <button type="button" class="btn" id="share-line">LINE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">
+          <span id="t-sec-order">04 / 素材の並び替え</span>
+          <span style="font-size:10px;color:var(--muted);" id="t-drag-hint">ドラッグ＆ドロップで移動</span>
+        </h2>
+        <div class="thumb-grid" id="thumbGrid"></div>
+      </div>
+    </div>
   </div>
 
-  <script>
-    // 12種類のフルーツ背景（すべてランダム表示）
-    const FRUITS = [
-      { id: 'STRAWBERRY', bg: '#18050a', main: '#d62839', sub: '#ff6b7a', leaf: '#2d8a4e', type: 'berry' },
-      { id: 'LEMON',      bg: '#161404', main: '#f4d35e', sub: '#fff3a1', leaf: '#5c8a2f', type: 'citrus' },
-      { id: 'MELON',      bg: '#07140b', main: '#7cd992', sub: '#c4f5ce', leaf: '#2f6b41', type: 'round' },
-      { id: 'GRAPE',      bg: '#100618', main: '#7b2cbf', sub: '#c77dff', leaf: '#3a7d44', type: 'cluster' },
-      { id: 'ORANGE',     bg: '#1a0c04', main: '#ff7b00', sub: '#ffb703', leaf: '#386641', type: 'citrus' },
-      { id: 'KIWI',       bg: '#0b1406', main: '#70a83b', sub: '#d8f3a1', leaf: '#583d25', type: 'slice' },
-      { id: 'PEACH',      bg: '#1a0d0e', main: '#ff9b85', sub: '#ffd6ba', leaf: '#4d7c47', type: 'round' },
-      { id: 'BLUEBERRY',  bg: '#060a18', main: '#3a56b8', sub: '#8aa4ff', leaf: '#2d5a4c', type: 'cluster' },
-      { id: 'WATERMELON', bg: '#0c160a', main: '#e63946', sub: '#ff8fa3', leaf: '#2b9348', type: 'slice' },
-      { id: 'PINEAPPLE',  bg: '#171204', main: '#f0b429', sub: '#ffe082', leaf: '#2b7a4b', type: 'oval' },
-      { id: 'CHERRY',     bg: '#170408', main: '#b80f2e', sub: '#ff4d6d', leaf: '#2f7a44', type: 'pair' },
-      { id: 'DRAGONFRUIT',bg: '#170512', main: '#e01e7f', sub: '#f5f5f5', leaf: '#52b788', type: 'oval' }
-    ];
+  <footer>
+    <div>Afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener">ginza_tonic</a></div>
+    <div id="t-footer-note">All processing happens locally in your browser.</div>
+  </footer>
+</div>
 
-    function renderRandomFruitMosaic() {
-      const fruit = FRUITS[Math.floor(Math.random() * FRUITS.length)];
-      document.getElementById('fruitTag').textContent = `BG: ${fruit.id}`;
-      const c = document.getElementById('fruitBgCanvas');
-      const cx = c.getContext('2d');
-      const w = c.width, h = c.height;
+<script>
+(() => {
+  const MAX_FRAMES = 365;
+  const OUTPUT_FPS = 24;
 
-      cx.fillStyle = fruit.bg;
-      cx.fillRect(0, 0, w, h);
+  // 12 fruit mosaic backgrounds
+  const FRUITS = [
+    { name: 'STRAWBERRY', bg: 'radial-gradient(circle at 30% 35%, #ff2a55 0%, #c81038 35%, transparent 65%), radial-gradient(circle at 70% 65%, #2ecc40 0%, #145a32 28%, transparent 55%), linear-gradient(135deg, #2b0912, #090909)' },
+    { name: 'LEMON', bg: 'radial-gradient(circle at 40% 45%, #fff04d 0%, #d4b900 38%, transparent 68%), radial-gradient(circle at 75% 25%, #ffe600 0%, transparent 45%), linear-gradient(135deg, #262205, #090909)' },
+    { name: 'MELON', bg: 'radial-gradient(circle at 50% 50%, #7dff8a 0%, #27ae60 36%, transparent 66%), radial-gradient(circle at 20% 80%, #ff9f43 0%, transparent 50%), linear-gradient(135deg, #0b2413, #090909)' },
+    { name: 'GRAPE', bg: 'radial-gradient(circle at 35% 30%, #8e44ad 0%, #4a235a 38%, transparent 66%), radial-gradient(circle at 68% 68%, #9b59b6 0%, transparent 52%), linear-gradient(135deg, #1b0a24, #090909)' },
+    { name: 'ORANGE', bg: 'radial-gradient(circle at 45% 40%, #ff8c1a 0%, #d35400 38%, transparent 66%), radial-gradient(circle at 78% 72%, #ffb347 0%, transparent 48%), linear-gradient(135deg, #2b1504, #090909)' },
+    { name: 'KIWI', bg: 'radial-gradient(circle at 50% 50%, #a8e063 0%, #56ab2f 34%, transparent 64%), radial-gradient(circle at 50% 50%, #e8f5c8 0%, transparent 22%), linear-gradient(135deg, #172409, #090909)' },
+    { name: 'PEACH', bg: 'radial-gradient(circle at 38% 42%, #ff9a9e 0%, #ff6b81 36%, transparent 66%), radial-gradient(circle at 72% 65%, #fad0c4 0%, transparent 48%), linear-gradient(135deg, #291015, #090909)' },
+    { name: 'BLUEBERRY', bg: 'radial-gradient(circle at 32% 38%, #4b6cb7 0%, #182848 40%, transparent 68%), radial-gradient(circle at 68% 62%, #6a89cc 0%, transparent 50%), linear-gradient(135deg, #091024, #090909)' },
+    { name: 'WATERMELON', bg: 'radial-gradient(circle at 50% 50%, #ff4757 0%, #c0392b 34%, transparent 62%), radial-gradient(circle at 50% 50%, #2ed573 0%, transparent 72%), linear-gradient(135deg, #0a1f12, #24090c)' },
+    { name: 'PINEAPPLE', bg: 'radial-gradient(circle at 50% 60%, #f9ca24 0%, #e67e22 36%, transparent 66%), radial-gradient(circle at 50% 20%, #2ecc71 0%, transparent 44%), linear-gradient(135deg, #1f1a06, #090909)' },
+    { name: 'CHERRY', bg: 'radial-gradient(circle at 34% 62%, #ff1744 0%, #8e0000 36%, transparent 64%), radial-gradient(circle at 66% 58%, #d50000 0%, transparent 50%), linear-gradient(135deg, #26060b, #090909)' },
+    { name: 'DRAGONFRUIT', bg: 'radial-gradient(circle at 42% 45%, #ff2e93 0%, #a80054 36%, transparent 66%), radial-gradient(circle at 75% 30%, #f4f4f4 0%, transparent 28%), linear-gradient(135deg, #240615, #090909)' }
+  ];
 
-      const drawOne = (ox, oy, s) => {
-        cx.save();
-        cx.translate(ox, oy);
-        if (fruit.type === 'berry') {
-          cx.fillStyle = fruit.main;
-          cx.beginPath();
-          cx.moveTo(0, s);
-          cx.bezierCurveTo(-s, s * 0.2, -s * 0.9, -s * 0.8, 0, -s * 0.6);
-          cx.bezierCurveTo(s * 0.9, -s * 0.8, s, s * 0.2, 0, s);
-          cx.fill();
-          cx.fillStyle = fruit.leaf;
-          cx.fillRect(-s * 0.45, -s * 0.85, s * 0.9, s * 0.35);
-          cx.fillStyle = fruit.sub;
-          cx.fillRect(-s * 0.2, -s * 0.1, 2, 2);
-          cx.fillRect(s * 0.2, s * 0.15, 2, 2);
-        } else if (fruit.type === 'cluster') {
-          cx.fillStyle = fruit.main;
-          const pts = [[-0.4,-0.3],[0,-0.3],[0.4,-0.3],[-0.2,0.1],[0.2,0.1],[0,0.5]];
-          pts.forEach(([px, py]) => {
-            cx.beginPath(); cx.arc(px * s, py * s, s * 0.32, 0, Math.PI * 2); cx.fill();
-          });
-          cx.fillStyle = fruit.sub;
-          cx.beginPath(); cx.arc(-0.2 * s, -0.3 * s, s * 0.12, 0, Math.PI * 2); cx.fill();
-          cx.fillStyle = fruit.leaf;
-          cx.fillRect(-s * 0.1, -s * 0.85, s * 0.5, s * 0.25);
-        } else if (fruit.type === 'slice') {
-          cx.fillStyle = fruit.leaf;
-          cx.beginPath(); cx.arc(0, 0, s * 0.95, 0, Math.PI * 2); cx.fill();
-          cx.fillStyle = fruit.main;
-          cx.beginPath(); cx.arc(0, 0, s * 0.78, 0, Math.PI * 2); cx.fill();
-          cx.fillStyle = fruit.sub;
-          cx.beginPath(); cx.arc(0, 0, s * 0.32, 0, Math.PI * 2); cx.fill();
-        } else if (fruit.type === 'pair') {
-          cx.fillStyle = fruit.leaf;
-          cx.fillRect(-s * 0.08, -s * 0.9, s * 0.16, s * 0.7);
-          cx.fillStyle = fruit.main;
-          cx.beginPath(); cx.arc(-s * 0.4, s * 0.2, s * 0.42, 0, Math.PI * 2); cx.fill();
-          cx.beginPath(); cx.arc(s * 0.4, s * 0.3, s * 0.42, 0, Math.PI * 2); cx.fill();
-          cx.fillStyle = fruit.sub;
-          cx.beginPath(); cx.arc(-s * 0.5, s * 0.05, s * 0.14, 0, Math.PI * 2); cx.fill();
-        } else if (fruit.type === 'oval') {
-          cx.fillStyle = fruit.leaf;
-          cx.beginPath();
-          cx.moveTo(-s * 0.45, -s * 0.5);
-          cx.lineTo(0, -s * 1.15);
-          cx.lineTo(s * 0.45, -s * 0.5);
-          cx.fill();
-          cx.fillStyle = fruit.main;
-          cx.beginPath(); cx.ellipse(0, s * 0.15, s * 0.65, s * 0.8, 0, 0, Math.PI * 2); cx.fill();
-          cx.fillStyle = fruit.sub;
-          cx.beginPath(); cx.ellipse(0, s * 0.15, s * 0.32, s * 0.42, 0, 0, Math.PI * 2); cx.fill();
-        } else {
-          cx.fillStyle = fruit.main;
-          cx.beginPath(); cx.arc(0, 0, s * 0.85, 0, Math.PI * 2); cx.fill();
-          cx.fillStyle = fruit.sub;
-          cx.beginPath(); cx.arc(-s * 0.25, -s * 0.25, s * 0.28, 0, Math.PI * 2); cx.fill();
-          cx.fillStyle = fruit.leaf;
-          cx.beginPath(); cx.ellipse(s * 0.25, -s * 0.85, s * 0.35, s * 0.18, -0.4, 0, Math.PI * 2); cx.fill();
-        }
-        cx.restore();
-      };
+  const chosenFruit = FRUITS[Math.floor(Math.random() * FRUITS.length)];
+  document.getElementById('bg-mosaic').style.backgroundImage = chosenFruit.bg;
+  document.getElementById('st-bg-name').textContent = `BG: ${chosenFruit.name}`;
 
-      drawOne(w * 0.18, h * 0.26, 15);
-      drawOne(w * 0.82, h * 0.22, 13);
-      drawOne(w * 0.50, h * 0.52, 20);
-      drawOne(w * 0.22, h * 0.82, 14);
-      drawOne(w * 0.84, h * 0.78, 16);
+  const I18N = {
+    ja: {
+      pageTitle: 'Afterimage / 私の2026年を構成するnコマ',
+      title: '私の2026年を構成するnコマ',
+      subtitle: 'LOCAL RENDER · 1–365 FRAMES · NO UPLOAD',
+      secInput: '01 / 素材入力',
+      dropMain: '写真・動画を追加（最大365枚）',
+      dropSub: 'クリックまたはドラッグ＆ドロップ · 端末内のみで処理',
+      sortDate: '撮影日順',
+      shuffle: 'シャッフル',
+      clear: '全削除',
+      bgmLabel: 'BGM (任意 / MP3・WAV・M4A)',
+      bgmBtn: '選択',
+      bgmNone: '未選択',
+      secConfig: '02 / 出力設定',
+      fpsLabel: '速度 (FPS)',
+      aspectLabel: 'アスペクト比',
+      resLabel: '解像度',
+      framingLabel: '収め方 (Framing)',
+      optContain: '黒帯 (Contain / 全体表示)',
+      optBlur: 'ぼかし背景 (Blur Fit)',
+      optCover: '画面いっぱい (Cover / 中央切り抜き)',
+      modeLabel: 'コマ数モード',
+      customLabel: '指定コマ数 (1–365)',
+      fpsHint: '※ 選択中のFPSで再生時間を自動計算します（内部コンテナは24fps固定）。',
+      creditLabel: 'クレジット表記（空欄で非表示）',
+      optDate: '撮影日オーバーレイを表示',
+      optCounter: 'コマ数カウンターを表示 (n/N)',
+      renderBtn: '動画を生成する (RENDER)',
+      secPreview: '03 / プレビュー & 書き出し',
+      stFrames: 'コマ',
+      stSec: '秒',
+      previewPlay: 'プレビュー再生',
+      previewStop: '停止',
+      downloadBtn: '動画をダウンロード',
+      shareLabel: 'ワンクリック共有 / テキストコピー',
+      secOrder: '04 / 素材の並び替え',
+      dragHint: 'ドラッグ＆ドロップで移動',
+      footerNote: 'すべての処理はお使いのブラウザ内で完結します。',
+      statusPreparing: 'フレームを事前描画中...',
+      statusRecording: '動画を書き出し中...',
+      statusDone: (n, fps, sec) => `完了: ${n}コマ / ${fps}fps / 約${sec}秒`,
+      copied: '共有テキストをコピーしました。'
+    },
+    en: {
+      pageTitle: 'Afterimage / n frames of my 2026',
+      title: 'n frames of my 2026',
+      subtitle: 'LOCAL RENDER · 1–365 FRAMES · NO UPLOAD',
+      secInput: '01 / MEDIA INPUT',
+      dropMain: 'Add Photos or Videos (up to 365)',
+      dropSub: 'Click or Drag & Drop · Processed locally in browser',
+      sortDate: 'Sort by Date',
+      shuffle: 'Shuffle',
+      clear: 'Clear All',
+      bgmLabel: 'BGM (Optional / MP3·WAV·M4A)',
+      bgmBtn: 'Select',
+      bgmNone: 'None',
+      secConfig: '02 / OUTPUT SETTINGS',
+      fpsLabel: 'Speed (FPS)',
+      aspectLabel: 'Aspect Ratio',
+      resLabel: 'Resolution',
+      framingLabel: 'Framing',
+      optContain: 'Letterbox Black (Contain)',
+      optBlur: 'Blurred Background (Blur Fit)',
+      optCover: 'Fill Frame (Cover / Crop)',
+      modeLabel: 'Frame Mode',
+      customLabel: 'Custom Frames (1–365)',
+      fpsHint: '* Duration scales with selected FPS (output container stays 24fps).',
+      creditLabel: 'Credit Overlay (leave blank to hide)',
+      optDate: 'Show date overlay',
+      optCounter: 'Show frame counter (n/N)',
+      renderBtn: 'RENDER VIDEO',
+      secPreview: '03 / PREVIEW & EXPORT',
+      stFrames: 'frames',
+      stSec: 'sec',
+      previewPlay: 'Preview',
+      previewStop: 'Stop',
+      downloadBtn: 'Download Video',
+      shareLabel: 'One-click Share / Copy Caption',
+      secOrder: '04 / REORDER MEDIA',
+      dragHint: 'Drag & drop to reorder',
+      footerNote: 'All processing happens locally in your browser.',
+      statusPreparing: 'Pre-rendering frames...',
+      statusRecording: 'Encoding video...',
+      statusDone: (n, fps, sec) => `Done: ${n} frames / ${fps}fps / ~${sec}s`,
+      copied: 'Caption copied to clipboard.'
     }
-    renderRandomFruitMosaic();
+  };
 
-    const CONTAINER_FPS = 24;
-    const MAX_ITEMS = 365;
-    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let lang = localStorage.getItem('afterimage_lang') || 'ja';
+  let items = []; // { id, file, type, url, dateMs, dateLabel, thumbUrl }
+  let bgmFile = null;
+  let previewTimer = null;
+  let lastBlobUrl = null;
+  let lastFilename = 'afterimage_2026.mp4';
+  let dragSrcIndex = null;
 
-    const I18N = {
-      en: {
-        title: 'Afterimage — n frames of my 2026',
-        headingHtml: 'n frames of my <span>2026</span>',
-        subtitle: 'Drop 1–365 photos or clips to recap your year at up to 24fps (6 / 8 / 12 / 24fps).',
-        step1: 'I. Media',
-        uploadLabel: 'Select or drop photos & videos',
-        uploadSub: 'MAX 365 items',
-        sortDateAsc: 'Date (Old → New)',
-        sortDateDesc: 'Date (New → Old)',
-        shuffle: 'Shuffle',
-        clearAll: 'Clear All',
-        step2: 'II. Export',
-        lblSpeed: 'Speed (FPS)',
-        speedHint: (fps) => `${fps} items/sec`,
-        lblDuration: 'Item Count',
-        fpsHint: 'Scales with selected FPS',
-        lblFill: 'When under target count',
-        lblCustomFrames: 'Custom Count (1–365)',
-        customHint: (cf, sec) => `${cf} items ≈ ${sec}s`,
-        lblResolution: 'Resolution',
-        lblAspect: 'Aspect Ratio',
-        lblFit: 'Framing',
-        lblAudio: 'Audio',
-        lblDateOverlay: 'Date Display',
-        lblCounterOverlay: 'Frame Counter',
-        lblCredit: 'Credit / Handle',
-        creditHint: 'Leave blank to hide',
-        lblBgmFile: 'Audio File (MP3 / M4A / WAV)',
-        bgmNone: 'None',
-        bgmDecoding: 'Decoding...',
-        bgmFailed: 'Failed to load',
-        step3: 'III. Render',
-        addToStart: 'Add Media to Start',
-        footer: 'Afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
-        count: (n) => `${n} item${n === 1 ? '' : 's'}`,
-        added: (a, t) => `Added ${a} item${a === 1 ? '' : 's'} (${t} total).`,
-        limitHit: (t) => `Limit reached (${MAX_ITEMS} max). Using ${t} items.`,
-        summary: (f, s, fps) => `Output: ${f} frames (${s}s @ ${fps}fps)`,
-        renderBtn: (f, s) => `Render Reel (${f} frames · ${s}s)`,
-        prep: (i, t, p) => `Preparing frames: ${i} / ${t} (${p}%)`,
-        rendering: (i, t) => `Rendering: ${i} / ${t} frames`,
-        done: (f, s, fps) => `Done — ${f} frames (${s}s @ ${fps}fps)`,
-        dl: (ext) => `Download Video (.${ext.toUpperCase()})`,
-        shareNative: 'Share Video (Instagram / TikTok / Discord / LINE / X)',
-        shareX: 'Post to X',
-        shareLine: 'Send via LINE',
-        copyText: 'Copy Caption',
-        shareCopied: 'Caption copied. Attach the downloaded video when posting.',
-        fillNoneLabel: (n) => n > 0 ? `Do not stretch (stop at ${n})` : 'Do not stretch (stop at last item)',
-        shareText: (name, f) => {
-          const owner = name ? `${name}'s` : 'my';
-          return `${f} frames of ${owner} 2026.\n#nframesofmy2026`;
-        },
-        speedOpts: [
-          ['24', '24fps — Fast strobe (1 frame each / 0.04s)'],
-          ['12', '12fps — Balanced (2 frames each / 0.08s)'],
-          ['8',  '8fps — Slightly slower (3 frames each / 0.13s)'],
-          ['6',  '6fps — Easy to view (4 frames each / 0.17s)']
-        ],
-        durationOpts: (fps) => [
-          ['natural', 'Natural (1 slot per item, no loop)'],
-          ['max', `MAX (365 items / ~${(365 / fps).toFixed(1)}s)`],
-          ['custom', 'Custom count (1–365)']
-        ],
-        fillOpts: [
-          ['none', 'Do not stretch (stop at last item)'],
-          ['loop', 'Loop sequentially'],
-          ['spread', 'Stretch evenly'],
-          ['random', 'Random (no repeats)']
-        ],
-        aspectOpts: [
-          ['9:16', '9:16 (Vertical)'],
-          ['16:9', '16:9 (Landscape)'],
-          ['1:1', '1:1 (Square)']
-        ],
-        fitOpts: [
-          ['blur', 'Fit (Blurred backdrop)'],
-          ['cover', 'Fill (Crop edges)'],
-          ['contain', 'Fit (Black bars)']
-        ],
-        audioOpts: [
-          ['mute', 'Silent'],
-          ['bgm', 'Custom track']
-        ],
-        dateOverlayOpts: [
-          ['ymd', '【YYYY Mon DD】'],
-          ['md', '【Mon DD】'],
-          ['ym', '【YYYY Mon】'],
-          ['month', '【Mon】'],
-          ['none', 'Hidden']
-        ],
-        counterOverlayOpts: [
-          ['show', 'Show (001/365)'],
-          ['none', 'Hidden']
-        ]
-      },
-      ja: {
-        title: 'Afterimage — 私の2026年を構成するnコマ',
-        headingHtml: '私の<span>2026</span>年を構成するnコマ',
-        subtitle: '1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう',
-        step1: '1. 素材を追加',
-        uploadLabel: '写真・動画を選択、またはドロップ',
-        uploadSub: 'MAX365個',
-        sortDateAsc: '日付順（古い→新しい）',
-        sortDateDesc: '日付順（新しい→古い）',
-        shuffle: 'シャッフル',
-        clearAll: 'すべて削除',
-        step2: '2. 書き出し設定',
-        lblSpeed: '速度（FPS）',
-        speedHint: (fps) => `1秒あたり${fps}枚`,
-        lblDuration: 'コマ数設定',
-        fpsHint: '現在の速度で自動計算',
-        lblFill: '目標コマ数に足りない場合',
-        lblCustomFrames: 'カスタムコマ数（1〜365）',
-        customHint: (cf, sec) => `${cf}コマ ≈ ${sec}秒`,
-        lblResolution: '解像度',
-        lblAspect: 'アスペクト比',
-        lblFit: '画像の収め方',
-        lblAudio: '音声',
-        lblDateOverlay: '日付表示',
-        lblCounterOverlay: 'コマ数表示',
-        lblCredit: 'クレジット / ID',
-        creditHint: '空欄で非表示',
-        lblBgmFile: '音声ファイル（MP3 / M4A / WAV）',
-        bgmNone: '未選択',
-        bgmDecoding: '読み込み中...',
-        bgmFailed: '読み込みに失敗しました',
-        step3: '3. 書き出し',
-        addToStart: '素材を追加してください',
-        footer: 'Afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
-        count: (n) => `${n} 件`,
-        added: (a, t) => `${a} 件追加しました（合計 ${t} 件）`,
-        limitHit: (t) => `上限（${MAX_ITEMS}個）に達したため、${t}件まで追加しました。`,
-        summary: (f, s, fps) => `出力予定：${f} コマ（${s}秒 / ${fps}fps）`,
-        renderBtn: (f, s) => `動画を生成（${f} コマ · ${s}秒）`,
-        prep: (i, t, p) => `素材を準備中：${i} / ${t}（${p}%）`,
-        rendering: (i, t) => `書き出し中：${i} / ${t} コマ`,
-        done: (f, s, fps) => `完了：${f} コマ（${s}秒 / ${fps}fps）`,
-        dl: (ext) => `動画をダウンロード（.${ext.toUpperCase()}）`,
-        shareNative: '動画をシェア（Instagram / TikTok / Discord / LINE / X）',
-        shareX: 'Xに投稿',
-        shareLine: 'LINEで送る',
-        copyText: 'テキストをコピー',
-        shareCopied: 'キャプションをコピーしました。ダウンロードした動画を添付して投稿してください。',
-        fillNoneLabel: (n) => n > 0 ? `引き延ばさない（${n}コマで終了）` : '引き延ばさない（末尾で終了）',
-        shareText: (name, f) => {
-          const owner = name || '私';
-          return `${owner}の2026年を構成する${f}コマ が完成しました\n#私の2026年を構成するnコマ`;
-        },
-        speedOpts: [
-          ['24', '24fps — 高速ストロボ（1コマ打ち / 0.04秒）'],
-          ['12', '12fps — バランス良（2コマ打ち / 0.08秒）'],
-          ['8',  '8fps — ややゆっくり（3コマ打ち / 0.13秒）'],
-          ['6',  '6fps — じっくり見せる（4コマ打ち / 0.17秒）']
-        ],
-        durationOpts: (fps) => [
-          ['natural', 'そのままの長さ（1素材1コマ・ループなし）'],
-          ['max', `MAX（365コマ / 約${(365 / fps).toFixed(1)}秒）`],
-          ['custom', 'カスタムコマ数（1〜365）']
-        ],
-        fillOpts: [
-          ['none', '引き延ばさない（末尾で終了）'],
-          ['loop', '順番にループ'],
-          ['spread', '均等に引き延ばす'],
-          ['random', 'ランダム配置（連続回避）']
-        ],
-        aspectOpts: [
-          ['9:16', '9:16（縦長）'],
-          ['16:9', '16:9（横長）'],
-          ['1:1', '1:1（正方形）']
-        ],
-        fitOpts: [
-          ['blur', '全体表示（ぼかし背景）'],
-          ['cover', '画面いっぱい（トリミング）'],
-          ['contain', '全体表示（黒帯）']
-        ],
-        audioOpts: [
-          ['mute', '無音'],
-          ['bgm', 'BGMファイルを追加']
-        ],
-        dateOverlayOpts: [
-          ['ymd', '【YYYY/MM/DD】'],
-          ['md', '【MM/DD】'],
-          ['ym', '【YYYY/MM】'],
-          ['month', '【MM月】'],
-          ['none', 'なし']
-        ],
-        counterOverlayOpts: [
-          ['show', '表示（001/365）'],
-          ['none', 'なし']
-        ]
+  const el = {
+    langJa: document.getElementById('lang-ja'),
+    langEn: document.getElementById('lang-en'),
+    fileInput: document.getElementById('fileInput'),
+    dropzone: document.getElementById('dropzone'),
+    bgmInput: document.getElementById('bgmInput'),
+    bgmName: document.getElementById('bgm-name'),
+    bgmClear: document.getElementById('bgm-clear'),
+    fpsSelect: document.getElementById('fpsSelect'),
+    aspectSelect: document.getElementById('aspectSelect'),
+    resSelect: document.getElementById('resSelect'),
+    framingSelect: document.getElementById('framingSelect'),
+    frameModeSelect: document.getElementById('frameModeSelect'),
+    customFrameWrap: document.getElementById('customFrameWrap'),
+    customFrames: document.getElementById('customFrames'),
+    creditInput: document.getElementById('creditInput'),
+    optDate: document.getElementById('optDate'),
+    optCounter: document.getElementById('optCounter'),
+    btnSortDate: document.getElementById('btn-sort-date'),
+    btnShuffle: document.getElementById('btn-shuffle'),
+    btnClear: document.getElementById('btn-clear'),
+    btnRender: document.getElementById('btn-render'),
+    btnPreviewPlay: document.getElementById('btn-preview-play'),
+    btnDownload: document.getElementById('btn-download'),
+    mediaCount: document.getElementById('media-count'),
+    outDim: document.getElementById('out-dim'),
+    stFrames: document.getElementById('st-frames'),
+    stFps: document.getElementById('st-fps'),
+    stSec: document.getElementById('st-sec'),
+    previewCanvas: document.getElementById('previewCanvas'),
+    resultVideo: document.getElementById('resultVideo'),
+    progressWrap: document.getElementById('progressWrap'),
+    progressBar: document.getElementById('progressBar'),
+    statusLine: document.getElementById('statusLine'),
+    shareBox: document.getElementById('shareBox'),
+    thumbGrid: document.getElementById('thumbGrid')
+  };
+
+  function applyLang() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    el.langJa.classList.toggle('active', lang === 'ja');
+    el.langEn.classList.toggle('active', lang === 'en');
+    document.getElementById('t-title').textContent = t.title;
+    document.getElementById('t-subtitle').textContent = t.subtitle;
+    document.getElementById('t-sec-input').textContent = t.secInput;
+    document.getElementById('t-drop-main').textContent = t.dropMain;
+    document.getElementById('t-drop-sub').textContent = t.dropSub;
+    el.btnSortDate.textContent = t.sortDate;
+    el.btnShuffle.textContent = t.shuffle;
+    el.btnClear.textContent = t.clear;
+    document.getElementById('t-bgm-label').textContent = t.bgmLabel;
+    document.getElementById('t-bgm-btn').textContent = t.bgmBtn;
+    if (!bgmFile) el.bgmName.textContent = t.bgmNone;
+    document.getElementById('t-sec-config').textContent = t.secConfig;
+    document.getElementById('t-fps-label').textContent = t.fpsLabel;
+    document.getElementById('t-aspect-label').textContent = t.aspectLabel;
+    document.getElementById('t-res-label').textContent = t.resLabel;
+    document.getElementById('t-framing-label').textContent = t.framingLabel;
+    el.framingSelect.options[0].textContent = t.optContain;
+    el.framingSelect.options[1].textContent = t.optBlur;
+    el.framingSelect.options[2].textContent = t.optCover;
+    document.getElementById('t-mode-label').textContent = t.modeLabel;
+    document.getElementById('t-custom-label').textContent = t.customLabel;
+    document.getElementById('t-fps-hint').textContent = t.fpsHint;
+    document.getElementById('t-credit-label').textContent = t.creditLabel;
+    document.getElementById('t-opt-date').textContent = t.optDate;
+    document.getElementById('t-opt-counter').textContent = t.optCounter;
+    el.btnRender.textContent = t.renderBtn;
+    document.getElementById('t-sec-preview').textContent = t.secPreview;
+    document.getElementById('t-st-frames').textContent = t.stFrames;
+    document.getElementById('t-st-sec').textContent = t.stSec;
+    el.btnPreviewPlay.textContent = previewTimer ? t.previewStop : t.previewPlay;
+    el.btnDownload.textContent = t.downloadBtn;
+    document.getElementById('t-share-label').textContent = t.shareLabel;
+    document.getElementById('t-sec-order').textContent = t.secOrder;
+    document.getElementById('t-drag-hint').textContent = t.dragHint;
+    document.getElementById('t-footer-note').textContent = t.footerNote;
+  }
+
+  function getDimensions() {
+    const base = parseInt(el.resSelect.value, 10);
+    const ratio = el.aspectSelect.value;
+    let w = base, h = base;
+    if (ratio === '9:16') { w = base; h = Math.round(base * 16 / 9); }
+    else if (ratio === '16:9') { w = Math.round(base * 16 / 9); h = base; }
+    else if (ratio === '4:5') { w = base; h = Math.round(base * 5 / 4); }
+    if (w % 2 !== 0) w += 1;
+    if (h % 2 !== 0) h += 1;
+    return { w, h };
+  }
+
+  function getTargetFrames() {
+    if (items.length === 0) return 0;
+    const mode = el.frameModeSelect.value;
+    if (mode === 'natural') return Math.min(items.length, MAX_FRAMES);
+    if (mode === 'max') return MAX_FRAMES;
+    const val = parseInt(el.customFrames.value, 10) || 1;
+    return Math.max(1, Math.min(MAX_FRAMES, val));
+  }
+
+  function updateStats() {
+    const { w, h } = getDimensions();
+    el.outDim.textContent = `${w}×${h}`;
+    el.mediaCount.textContent = `${items.length} / ${MAX_FRAMES}`;
+    const n = getTargetFrames();
+    const fps = parseInt(el.fpsSelect.value, 10);
+    const sec = n > 0 ? (n / fps).toFixed(2) : '0.00';
+    el.stFrames.textContent = n;
+    el.stFps.textContent = fps;
+    el.stSec.textContent = sec;
+    el.btnRender.disabled = items.length === 0;
+    el.btnPreviewPlay.disabled = items.length === 0;
+  }
+
+  function formatDate(ms) {
+    const d = new Date(ms);
+    if (Number.isNaN(d.getTime())) return '2026-01-01';
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  async function addFiles(fileList) {
+    const files = Array.from(fileList).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+    if (files.length === 0) return;
+
+    const remaining = MAX_FRAMES - items.length;
+    const toAdd = files.slice(0, remaining);
+
+    for (const file of toAdd) {
+      const url = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith('video/');
+      const dateMs = file.lastModified || Date.now();
+      items.push({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        file,
+        type: isVideo ? 'video' : 'image',
+        url,
+        dateMs,
+        dateLabel: formatDate(dateMs)
+      });
+    }
+
+    renderThumbs();
+    updateStats();
+    if (!previewTimer && items.length > 0) drawSinglePreview(0);
+  }
+
+  function renderThumbs() {
+    el.thumbGrid.innerHTML = '';
+    items.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'thumb';
+      card.draggable = true;
+      card.dataset.index = idx;
+
+      if (item.type === 'image') {
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.loading = 'lazy';
+        card.appendChild(img);
+      } else {
+        const vid = document.createElement('video');
+        vid.src = item.url;
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
+        card.appendChild(vid);
       }
+
+      const idxBadge = document.createElement('div');
+      idxBadge.className = 'thumb-idx';
+      idxBadge.textContent = idx + 1;
+      card.appendChild(idxBadge);
+
+      const dateBadge = document.createElement('div');
+      dateBadge.className = 'thumb-date';
+      dateBadge.textContent = item.dateLabel;
+      card.appendChild(dateBadge);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'thumb-del';
+      delBtn.type = 'button';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        URL.revokeObjectURL(item.url);
+        items.splice(idx, 1);
+        renderThumbs();
+        updateStats();
+      });
+      card.appendChild(delBtn);
+
+      card.addEventListener('dragstart', (e) => {
+        dragSrcIndex = idx;
+        card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        document.querySelectorAll('.thumb.drag-over').forEach(n => n.classList.remove('drag-over'));
+      });
+      card.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        card.classList.add('drag-over');
+      });
+      card.addEventListener('dragleave', () => {
+        card.classList.remove('drag-over');
+      });
+      card.addEventListener('drop', (e) => {
+        e.preventDefault();
+        card.classList.remove('drag-over');
+        if (dragSrcIndex === null || dragSrcIndex === idx) return;
+        const moved = items.splice(dragSrcIndex, 1)[0];
+        items.splice(idx, 0, moved);
+        dragSrcIndex = null;
+        renderThumbs();
+      });
+
+      el.thumbGrid.appendChild(card);
+    });
+  }
+
+  function loadMediaElement(item) {
+    return new Promise((resolve) => {
+      if (item.type === 'image') {
+        const img = new Image();
+        img.onload = () => resolve({ el: img, sw: img.naturalWidth, sh: img.naturalHeight });
+        img.onerror = () => resolve(null);
+        img.src = item.url;
+      } else {
+        const vid = document.createElement('video');
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = 'auto';
+        vid.onloadeddata = () => {
+          const seekTo = Math.min(0.15, (vid.duration || 0) * 0.2);
+          if (vid.currentTime === seekTo || !vid.duration) {
+            resolve({ el: vid, sw: vid.videoWidth, sh: vid.videoHeight });
+          } else {
+            vid.onseeked = () => resolve({ el: vid, sw: vid.videoWidth, sh: vid.videoHeight });
+            vid.currentTime = seekTo;
+          }
+        };
+        vid.onerror = () => resolve(null);
+        vid.src = item.url;
+      }
+    });
+  }
+
+  function drawFrameToCanvas(ctx, media, w, h, frameIdx, totalFrames, dateLabel) {
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, w, h);
+
+    if (media && media.sw > 0 && media.sh > 0) {
+      const framing = el.framingSelect.value;
+      const sRatio = media.sw / media.sh;
+      const dRatio = w / h;
+
+      if (framing === 'blur') {
+        ctx.save();
+        ctx.filter = 'blur(26px) brightness(0.65)';
+        let bw, bh, bx, by;
+        if (sRatio > dRatio) {
+          bh = h; bw = h * sRatio; bx = (w - bw) / 2; by = 0;
+        } else {
+          bw = w; bh = w / sRatio; bx = 0; by = (h - bh) / 2;
+        }
+        ctx.drawImage(media.el, bx, by, bw, bh);
+        ctx.restore();
+
+        let dw, dh, dx, dy;
+        if (sRatio > dRatio) {
+          dw = w; dh = w / sRatio; dx = 0; dy = (h - dh) / 2;
+        } else {
+          dh = h; dw = h * sRatio; dx = (w - dw) / 2; dy = 0;
+        }
+        ctx.drawImage(media.el, dx, dy, dw, dh);
+      } else if (framing === 'cover') {
+        let dw, dh, dx, dy;
+        if (sRatio > dRatio) {
+          dh = h; dw = h * sRatio; dx = (w - dw) / 2; dy = 0;
+        } else {
+          dw = w; dh = w / sRatio; dx = 0; dy = (h - dh) / 2;
+        }
+        ctx.drawImage(media.el, dx, dy, dw, dh);
+      } else {
+        // Default: contain (black letterbox)
+        let dw, dh, dx, dy;
+        if (sRatio > dRatio) {
+          dw = w; dh = w / sRatio; dx = 0; dy = (h - dh) / 2;
+        } else {
+          dh = h; dw = h * sRatio; dx = (w - dw) / 2; dy = 0;
+        }
+        ctx.drawImage(media.el, dx, dy, dw, dh);
+      }
+    }
+
+    // Overlays
+    const pad = Math.round(Math.min(w, h) * 0.04);
+    const fontSize = Math.max(12, Math.round(Math.min(w, h) * 0.026));
+    ctx.font = `600 ${fontSize}px "IBM Plex Mono", monospace`;
+    ctx.textBaseline = 'top';
+
+    const drawTextWithBg = (text, x, y, align = 'left', color = '#f4f4f4') => {
+      ctx.textAlign = align;
+      const metrics = ctx.measureText(text);
+      const tw = metrics.width;
+      const th = fontSize * 1.3;
+      const rx = align === 'right' ? x - tw - 8 : x - 4;
+      ctx.fillStyle = 'rgba(0,0,0,0.68)';
+      ctx.fillRect(rx, y - 2, tw + 12, th);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y + 1);
     };
 
-    const savedLang = localStorage.getItem('my2026_lang');
-    let lang = (savedLang === 'en' || savedLang === 'ja')
-      ? savedLang
-      : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+    if (el.optDate.checked && dateLabel) {
+      drawTextWithBg(dateLabel, pad, pad, 'left', '#f4f4f4');
+    }
 
-    let items = [];
-    let bgmBuffer = null;
+    if (el.optCounter.checked) {
+      const padLen = String(totalFrames).length;
+      const counter = `${String(frameIdx + 1).padStart(padLen, '0')}/${totalFrames}`;
+      drawTextWithBg(counter, w - pad, pad, 'right', '#39ff14');
+    }
+
+    const credit = el.creditInput.value.trim();
+    if (credit) {
+      ctx.textBaseline = 'bottom';
+      const cFont = Math.max(11, Math.round(fontSize * 0.85));
+      ctx.font = `500 ${cFont}px "IBM Plex Mono", monospace`;
+      const metrics = ctx.measureText(credit);
+      ctx.fillStyle = 'rgba(0,0,0,0.68)';
+      ctx.fillRect(w - pad - metrics.width - 8, h - pad - cFont * 1.35, metrics.width + 12, cFont * 1.35);
+      ctx.fillStyle = '#f4f4f4';
+      ctx.textAlign = 'right';
+      ctx.fillText(credit, w - pad, h - pad - 2);
+    }
+  }
+
+  function buildFrameSequence(total) {
+    const seq = [];
+    if (items.length === 0) return seq;
+    for (let i = 0; i < total; i++) {
+      const idx = Math.floor((i / total) * items.length);
+      seq.push(items[Math.min(idx, items.length - 1)]);
+    }
+    return seq;
+  }
+
+  async function drawSinglePreview(index) {
+    if (items.length === 0) return;
+    const { w, h } = getDimensions();
+    const scale = Math.min(1, 540 / Math.max(w, h));
+    const pw = Math.round(w * scale);
+    const ph = Math.round(h * scale);
+    el.previewCanvas.width = pw;
+    el.previewCanvas.height = ph;
+    el.previewCanvas.style.display = 'block';
+    el.resultVideo.style.display = 'none';
+
+    const ctx = el.previewCanvas.getContext('2d');
+    const total = getTargetFrames();
+    const seq = buildFrameSequence(total);
+    const item = seq[index % seq.length];
+    const media = await loadMediaElement(item);
+    drawFrameToCanvas(ctx, media, pw, ph, index % total, total, item.dateLabel);
+  }
+
+  function stopPreview() {
+    if (previewTimer) {
+      clearInterval(previewTimer);
+      previewTimer = null;
+    }
+    el.btnPreviewPlay.textContent = I18N[lang].previewPlay;
+  }
+
+  el.btnPreviewPlay.addEventListener('click', () => {
+    if (previewTimer) {
+      stopPreview();
+      return;
+    }
+    if (items.length === 0) return;
+    const fps = parseInt(el.fpsSelect.value, 10);
+    let idx = 0;
+    const total = getTargetFrames();
+    el.btnPreviewPlay.textContent = I18N[lang].previewStop;
+    previewTimer = setInterval(() => {
+      drawSinglePreview(idx);
+      idx = (idx + 1) % total;
+    }, Math.round(1000 / fps));
+  });
+
+  function pickMimeType() {
+    const candidates = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    for (const m of candidates) {
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+    }
+    return '';
+  }
+
+  async function renderVideo() {
+    stopPreview();
+    if (items.length === 0) return;
+
+    const t = I18N[lang];
+    const { w, h } = getDimensions();
+    const selectedFps = parseInt(el.fpsSelect.value, 10);
+    const holdFrames = Math.max(1, Math.round(OUTPUT_FPS / selectedFps));
+    const totalFrames = getTargetFrames();
+    const seq = buildFrameSequence(totalFrames);
+
+    el.btnRender.disabled = true;
+    el.progressWrap.style.display = 'block';
+    el.progressBar.style.width = '0%';
+    el.statusLine.textContent = t.statusPreparing;
+    el.btnDownload.style.display = 'none';
+    el.shareBox.style.display = 'none';
+
+    // Pre-render frames to offscreen canvases
+    const preFrames = [];
+    for (let i = 0; i < seq.length; i++) {
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d');
+      const media = await loadMediaElement(seq[i]);
+      drawFrameToCanvas(octx, media, w, h, i, totalFrames, seq[i].dateLabel);
+      preFrames.push(off);
+      el.progressBar.style.width = `${Math.round(((i + 1) / seq.length) * 50)}%`;
+      if (i % 6 === 0) await new Promise(r => setTimeout(r, 0));
+    }
+
+    el.statusLine.textContent = t.statusRecording;
+
+    const recCanvas = document.createElement('canvas');
+    recCanvas.width = w;
+    recCanvas.height = h;
+    const rctx = recCanvas.getContext('2d');
+    const stream = recCanvas.captureStream(OUTPUT_FPS);
+
     let audioCtx = null;
-    let lastRenderedBlob = null;
-    let lastRenderedUrl = null;
-    let lastRenderedFilename = 'afterimage_2026_reel.mp4';
-    let lastRenderedFrames = 0;
-    let lastRenderedSec = '0.0';
-
-    const btnEn = document.getElementById('btnEn');
-    const btnJa = document.getElementById('btnJa');
-    const siteHeading = document.getElementById('siteHeading');
-    const dropZone = document.getElementById('dropZone');
-    const fileInput = document.getElementById('fileInput');
-    const thumbGrid = document.getElementById('thumbGrid');
-    const countBadge = document.getElementById('countBadge');
-    const renderBtn = document.getElementById('renderBtn');
-    const statusText = document.getElementById('statusText');
-    const outputSummary = document.getElementById('outputSummary');
-    const progressWrap = document.getElementById('progressWrap');
-    const progressBar = document.getElementById('progressBar');
-    const canvas = document.getElementById('workCanvas');
-    const ctx = canvas.getContext('2d', { alpha: false });
-    const resultVideo = document.getElementById('resultVideo');
-    const resultActions = document.getElementById('resultActions');
-    const downloadLink = document.getElementById('downloadLink');
-    const shareNativeBtn = document.getElementById('shareNativeBtn');
-    const shareXBtn = document.getElementById('shareXBtn');
-    const shareLineBtn = document.getElementById('shareLineBtn');
-    const copyTextBtn = document.getElementById('copyTextBtn');
-    const speedMode = document.getElementById('speedMode');
-    const speedHint = document.getElementById('speedHint');
-    const fpsHint = document.getElementById('fpsHint');
-    const durationMode = document.getElementById('durationMode');
-    const customFramesRow = document.getElementById('customFramesRow');
-    const customFramesInput = document.getElementById('customFramesInput');
-    const customFramesHint = document.getElementById('customFramesHint');
-    const fillMode = document.getElementById('fillMode');
-    const resolutionMode = document.getElementById('resolutionMode');
-    const aspectMode = document.getElementById('aspectMode');
-    const fitMode = document.getElementById('fitMode');
-    const audioMode = document.getElementById('audioMode');
-    const bgmUploadRow = document.getElementById('bgmUploadRow');
-    const bgmInput = document.getElementById('bgmInput');
-    const bgmInfo = document.getElementById('bgmInfo');
-    const dateOverlayMode = document.getElementById('dateOverlayMode');
-    const counterOverlayMode = document.getElementById('counterOverlayMode');
-    const creditInput = document.getElementById('creditInput');
-
-    const savedCredit = localStorage.getItem('my2026_credit');
-    if (savedCredit !== null) {
-      creditInput.value = savedCredit;
-    }
-    creditInput.addEventListener('input', () => {
-      localStorage.setItem('my2026_credit', creditInput.value);
-      updateShareLinks();
-    });
-
-    function getSelectedFps() {
-      const val = parseInt(speedMode.value, 10);
-      return [24, 12, 8, 6].includes(val) ? val : 24;
-    }
-
-    function populateSelect(sel, opts, fallbackVal) {
-      const prev = sel.value || fallbackVal;
-      sel.innerHTML = '';
-      opts.forEach(([val, label]) => {
-        const o = document.createElement('option');
-        o.value = val;
-        o.textContent = label;
-        sel.appendChild(o);
-      });
-      if (opts.some(([v]) => v === prev)) sel.value = prev;
-      else if (fallbackVal) sel.value = fallbackVal;
-    }
-
-    function applyLanguage(newLang) {
-      lang = newLang;
-      localStorage.setItem('my2026_lang', lang);
-      document.documentElement.lang = lang;
-      const t = I18N[lang];
-      document.title = t.title;
-      siteHeading.innerHTML = t.headingHtml;
-      btnEn.classList.toggle('active', lang === 'en');
-      btnJa.classList.toggle('active', lang === 'ja');
-
-      document.getElementById('subtitle').textContent = t.subtitle;
-      document.getElementById('titleStep1').textContent = t.step1;
-      document.getElementById('uploadLabel').textContent = t.uploadLabel;
-      document.getElementById('uploadSub').textContent = t.uploadSub;
-      document.getElementById('sortDateAscBtn').textContent = t.sortDateAsc;
-      document.getElementById('sortDateDescBtn').textContent = t.sortDateDesc;
-      document.getElementById('shuffleBtn').textContent = t.shuffle;
-      document.getElementById('clearAllBtn').textContent = t.clearAll;
-      document.getElementById('titleStep2').textContent = t.step2;
-      document.getElementById('lblSpeed').textContent = t.lblSpeed;
-      document.getElementById('lblDuration').textContent = t.lblDuration;
-      document.getElementById('lblFill').textContent = t.lblFill;
-      document.getElementById('lblCustomFrames').textContent = t.lblCustomFrames;
-      document.getElementById('lblResolution').textContent = t.lblResolution;
-      document.getElementById('lblAspect').textContent = t.lblAspect;
-      document.getElementById('lblFit').textContent = t.lblFit;
-      document.getElementById('lblAudio').textContent = t.lblAudio;
-      document.getElementById('lblDateOverlay').textContent = t.lblDateOverlay;
-      document.getElementById('lblCounterOverlay').textContent = t.lblCounterOverlay;
-      document.getElementById('lblCredit').textContent = t.lblCredit;
-      document.getElementById('creditHint').textContent = t.creditHint;
-      document.getElementById('lblBgmFile').textContent = t.lblBgmFile;
-      document.getElementById('titleStep3').textContent = t.step3;
-      document.getElementById('footerText').innerHTML = t.footer;
-      shareNativeBtn.textContent = t.shareNative;
-      shareXBtn.textContent = t.shareX;
-      shareLineBtn.textContent = t.shareLine;
-      copyTextBtn.textContent = t.copyText;
-
-      if (!bgmBuffer) bgmInfo.textContent = t.bgmNone;
-
-      populateSelect(speedMode, t.speedOpts, '24');
-      populateSelect(durationMode, t.durationOpts(getSelectedFps()), 'natural');
-      populateSelect(fillMode, t.fillOpts, 'none');
-      populateSelect(aspectMode, t.aspectOpts, '9:16');
-      populateSelect(fitMode, t.fitOpts, 'blur');
-      populateSelect(audioMode, t.audioOpts, 'mute');
-      populateSelect(dateOverlayMode, t.dateOverlayOpts, 'ymd');
-      populateSelect(counterOverlayMode, t.counterOverlayOpts, 'none');
-
-      countBadge.textContent = t.count(items.length);
-      updateSummary();
-      updateShareLinks();
-    }
-
-    btnEn.addEventListener('click', () => applyLanguage('en'));
-    btnJa.addEventListener('click', () => applyLanguage('ja'));
-
-    const pad2 = (n) => String(n).padStart(2, '0');
-
-    function formatYMD(ts) {
-      const d = new Date(ts || Date.now());
-      return lang === 'ja'
-        ? `【${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}】`
-        : `【${d.getFullYear()} ${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
-    }
-    function formatMD(ts) {
-      const d = new Date(ts || Date.now());
-      return lang === 'ja'
-        ? `【${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}】`
-        : `【${MONTHS[d.getMonth()]} ${pad2(d.getDate())}】`;
-    }
-    function formatYM(ts) {
-      const d = new Date(ts || Date.now());
-      return lang === 'ja'
-        ? `【${d.getFullYear()}/${pad2(d.getMonth() + 1)}】`
-        : `【${d.getFullYear()} ${MONTHS[d.getMonth()]}】`;
-    }
-    function formatMonthOnly(ts) {
-      const d = new Date(ts || Date.now());
-      return lang === 'ja' ? `【${d.getMonth() + 1}月】` : `【${MONTHS[d.getMonth()]}】`;
-    }
-    function formatShortYMD(ts) {
-      const d = new Date(ts || Date.now());
-      return `${String(d.getFullYear()).slice(-2)}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`;
-    }
-
-    function getClampedCustomFrames() {
-      let v = parseInt(customFramesInput.value, 10);
-      if (isNaN(v)) v = 120;
-      return Math.max(1, Math.min(MAX_ITEMS, v));
-    }
-
-    function getTargetFrameCount() {
-      const dm = durationMode.value;
-      if (dm === 'natural') return items.length;
-      if (dm === 'max') return MAX_ITEMS;
-      return getClampedCustomFrames();
-    }
-
-    function getPlannedFrames() {
-      if (items.length === 0) return 0;
-      const target = getTargetFrameCount();
-      if (durationMode.value === 'natural' || fillMode.value === 'none') {
-        return Math.min(items.length, target);
-      }
-      return target;
-    }
-
-    function updateSummary() {
-      const t = I18N[lang];
-      const fps = getSelectedFps();
-
-      speedHint.textContent = t.speedHint(fps);
-      fpsHint.textContent = t.fpsHint;
-
-      const maxOpt = durationMode.querySelector('option[value="max"]');
-      if (maxOpt) {
-        maxOpt.textContent = lang === 'ja'
-          ? `MAX（365コマ / 約${(365 / fps).toFixed(1)}秒）`
-          : `MAX (365 items / ~${(365 / fps).toFixed(1)}s)`;
-      }
-
-      const isCustom = durationMode.value === 'custom';
-      customFramesRow.style.display = isCustom ? 'block' : 'none';
-      if (isCustom) {
-        const cf = getClampedCustomFrames();
-        customFramesHint.textContent = t.customHint(cf, (cf / fps).toFixed(1));
-      }
-
-      const noneOpt = fillMode.querySelector('option[value="none"]');
-      if (noneOpt) {
-        noneOpt.textContent = t.fillNoneLabel(items.length);
-      }
-
-      fillMode.disabled = durationMode.value === 'natural';
-      const planned = getPlannedFrames();
-      const sec = (planned / fps).toFixed(1);
-      outputSummary.textContent = t.summary(planned, sec, fps);
-      renderBtn.disabled = items.length === 0;
-      renderBtn.textContent = items.length > 0 ? t.renderBtn(planned, sec) : t.addToStart;
-    }
-
-    function buildShareMessage() {
-      const t = I18N[lang];
-      const name = creditInput.value.trim();
-      return t.shareText(name, lastRenderedFrames);
-    }
-
-    function updateShareLinks() {
-      const text = buildShareMessage();
-      const url = window.location.href;
-      shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-      shareLineBtn.href = `https://line.me/R/share?text=${encodeURIComponent(`${text}\n${url}`)}`;
-    }
-
-    copyTextBtn.addEventListener('click', async () => {
-      const text = `${buildShareMessage()}\n${window.location.href}`;
+    let audioSource = null;
+    if (bgmFile) {
       try {
-        await navigator.clipboard.writeText(text);
-        statusText.textContent = I18N[lang].shareCopied;
-      } catch (e) {}
-    });
-
-    shareNativeBtn.addEventListener('click', async () => {
-      if (!lastRenderedBlob) return;
-      const t = I18N[lang];
-      const text = buildShareMessage();
-      const file = new File([lastRenderedBlob], lastRenderedFilename, { type: lastRenderedBlob.type });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: t.title,
-            text: text
-          });
-          return;
-        } catch (err) {
-          if (err.name === 'AbortError') return;
-        }
-      }
-
-      try {
-        await navigator.clipboard.writeText(`${text}\n${window.location.href}`);
-      } catch (e) {}
-      statusText.textContent = t.shareCopied;
-    });
-
-    function updateCanvasSize() {
-      const base = parseInt(resolutionMode.value, 10);
-      const ratio = aspectMode.value;
-      let w = base, h = base;
-      if (ratio === '9:16') {
-        w = Math.round((base * 9 / 16) / 2) * 2;
-        h = base;
-      } else if (ratio === '16:9') {
-        w = base;
-        h = Math.round((base * 9 / 16) / 2) * 2;
-      }
-      canvas.width = w;
-      canvas.height = h;
-    }
-
-    speedMode.addEventListener('change', updateSummary);
-    durationMode.addEventListener('change', updateSummary);
-    customFramesInput.addEventListener('input', updateSummary);
-    customFramesInput.addEventListener('change', () => {
-      customFramesInput.value = getClampedCustomFrames();
-      updateSummary();
-    });
-    fillMode.addEventListener('change', updateSummary);
-    resolutionMode.addEventListener('change', updateCanvasSize);
-    aspectMode.addEventListener('change', updateCanvasSize);
-
-    audioMode.addEventListener('change', () => {
-      bgmUploadRow.style.display = audioMode.value === 'bgm' ? 'block' : 'none';
-    });
-
-    bgmInput.addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const t = I18N[lang];
-      bgmInfo.textContent = t.bgmDecoding;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const arr = await file.arrayBuffer();
-        bgmBuffer = await audioCtx.decodeAudioData(arr);
-        bgmInfo.textContent = `${file.name.slice(0, 20)} (${bgmBuffer.duration.toFixed(1)}s)`;
-      } catch (err) {
-        bgmBuffer = null;
-        bgmInfo.textContent = t.bgmFailed;
-      }
-    });
-
-    function addFiles(fileList) {
-      const incoming = Array.from(fileList).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
-      const remain = Math.max(0, MAX_ITEMS - items.length);
-      const toAdd = incoming.slice(0, remain);
-
-      toAdd.forEach(file => {
-        items.push({
-          id: Math.random().toString(36).slice(2),
-          file,
-          url: URL.createObjectURL(file),
-          type: file.type.startsWith('video/') ? 'video' : 'image',
-          name: file.name,
-          lastModified: file.lastModified || Date.now()
-        });
-      });
-
-      if (incoming.length > remain) {
-        statusText.textContent = I18N[lang].limitHit(items.length);
-      } else {
-        statusText.textContent = I18N[lang].added(toAdd.length, items.length);
-      }
-      refreshUI();
-    }
-
-    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
-    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-    dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); addFiles(e.dataTransfer.files); });
-    fileInput.addEventListener('change', (e) => { addFiles(e.target.files); fileInput.value = ''; });
-
-    document.getElementById('sortDateAscBtn').addEventListener('click', () => {
-      items.sort((a, b) => a.lastModified - b.lastModified);
-      refreshUI();
-    });
-    document.getElementById('sortDateDescBtn').addEventListener('click', () => {
-      items.sort((a, b) => b.lastModified - a.lastModified);
-      refreshUI();
-    });
-    document.getElementById('shuffleBtn').addEventListener('click', () => {
-      for (let i = items.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [items[i], items[j]] = [items[j], items[i]];
-      }
-      refreshUI();
-    });
-    document.getElementById('clearAllBtn').addEventListener('click', () => {
-      items.forEach(it => URL.revokeObjectURL(it.url));
-      items = [];
-      refreshUI();
-    });
-
-    function removeItem(id) {
-      const idx = items.findIndex(it => it.id === id);
-      if (idx !== -1) {
-        URL.revokeObjectURL(items[idx].url);
-        items.splice(idx, 1);
-        refreshUI();
-      }
-    }
-
-    function refreshUI() {
-      countBadge.textContent = I18N[lang].count(items.length);
-      thumbGrid.innerHTML = '';
-
-      items.forEach((it, idx) => {
-        const div = document.createElement('div');
-        div.className = 'thumb-item';
-
-        if (it.type === 'image') {
-          const img = document.createElement('img');
-          img.src = it.url; img.loading = 'lazy';
-          div.appendChild(img);
-        } else {
-          const vid = document.createElement('video');
-          vid.src = it.url; vid.muted = true; vid.preload = 'metadata';
-          div.appendChild(vid);
-        }
-
-        const dateTag = document.createElement('span');
-        dateTag.className = 'thumb-date';
-        dateTag.textContent = formatShortYMD(it.lastModified);
-        div.appendChild(dateTag);
-
-        const badge = document.createElement('span');
-        badge.className = 'thumb-idx';
-        badge.textContent = String(idx + 1).padStart(3, '0');
-        div.appendChild(badge);
-
-        const del = document.createElement('button');
-        del.className = 'thumb-del';
-        del.textContent = '×';
-        del.onclick = (ev) => {
-          ev.stopPropagation();
-          removeItem(it.id);
-        };
-        div.appendChild(del);
-
-        thumbGrid.appendChild(div);
-      });
-
-      updateSummary();
-    }
-
-    function buildSequence(list, targetFrames, mode) {
-      if (durationMode.value === 'natural' || mode === 'none') {
-        return list.slice(0, targetFrames);
-      }
-      const seq = [];
-      if (mode === 'loop') {
-        for (let i = 0; i < targetFrames; i++) seq.push(list[i % list.length]);
-      } else if (mode === 'spread') {
-        for (let i = 0; i < targetFrames; i++) {
-          const idx = Math.floor((i / targetFrames) * list.length);
-          seq.push(list[Math.min(idx, list.length - 1)]);
-        }
-      } else {
-        let lastId = null;
-        for (let i = 0; i < targetFrames; i++) {
-          const candidates = list.length > 1 ? list.filter(x => x.id !== lastId) : list;
-          const pick = candidates[Math.floor(Math.random() * candidates.length)];
-          seq.push(pick);
-          lastId = pick.id;
-        }
-      }
-      return seq;
-    }
-
-    function drawFramedToCtx(targetCtx, cw, ch, el, vw, vh, mode) {
-      targetCtx.save();
-      targetCtx.filter = 'none';
-      targetCtx.fillStyle = '#000';
-      targetCtx.fillRect(0, 0, cw, ch);
-
-      if (mode === 'cover') {
-        const scale = Math.max(cw / vw, ch / vh);
-        const dw = vw * scale, dh = vh * scale;
-        targetCtx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-        targetCtx.restore();
-        return;
-      }
-
-      if (mode === 'blur') {
-        // 独立した小型オフスクリーンに元素材だけを1回描いてぼかし、枠の入れ子を防ぐ
-        const bgCanvas = document.createElement('canvas');
-        bgCanvas.width = 96;
-        bgCanvas.height = Math.max(1, Math.round(96 * (ch / cw)));
-        const bgCtx = bgCanvas.getContext('2d');
-        const bgScale = Math.max(bgCanvas.width / vw, bgCanvas.height / vh);
-        const bdw = vw * bgScale, bdh = vh * bgScale;
-        bgCtx.filter = 'blur(8px) brightness(0.6) saturate(1.15)';
-        bgCtx.drawImage(el, (bgCanvas.width - bdw) / 2, (bgCanvas.height - bdh) / 2, bdw, bdh);
-        bgCtx.filter = 'none';
-
-        targetCtx.imageSmoothingEnabled = true;
-        targetCtx.drawImage(bgCanvas, 0, 0, cw, ch);
-      }
-
-      const scale = Math.min(cw / vw, ch / vh);
-      const dw = vw * scale, dh = vh * scale;
-      targetCtx.drawImage(el, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-      targetCtx.restore();
-    }
-
-    function prerenderToOffscreen(item, cw, ch, mode) {
-      return new Promise((resolve) => {
-        const off = document.createElement('canvas');
-        off.width = cw; off.height = ch;
-        const octx = off.getContext('2d', { alpha: false });
-        octx.fillStyle = '#000'; octx.fillRect(0, 0, cw, ch);
-
-        if (item.type === 'image') {
-          const img = new Image();
-          img.onload = () => {
-            drawFramedToCtx(octx, cw, ch, img, img.naturalWidth || cw, img.naturalHeight || ch, mode);
-            resolve(off);
-          };
-          img.onerror = () => resolve(off);
-          img.src = item.url;
-        } else {
-          const vid = document.createElement('video');
-          vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
-          let finished = false;
-          const finish = () => {
-            if (finished) return;
-            finished = true;
-            if (vid.videoWidth && vid.videoHeight) {
-              drawFramedToCtx(octx, cw, ch, vid, vid.videoWidth, vid.videoHeight, mode);
-            }
-            vid.pause();
-            vid.removeAttribute('src');
-            vid.load();
-            resolve(off);
-          };
-          vid.addEventListener('loadedmetadata', () => {
-            if (vid.duration && isFinite(vid.duration)) {
-              vid.currentTime = Math.min(0.05, vid.duration * 0.1);
-            }
-          }, { once: true });
-          vid.addEventListener('seeked', finish, { once: true });
-          vid.addEventListener('loadeddata', () => setTimeout(finish, 180), { once: true });
-          vid.addEventListener('error', finish, { once: true });
-          vid.src = item.url; vid.load();
-          setTimeout(finish, 1600);
-        }
-      });
-    }
-
-    function drawOverlay(frameIdx, totalFrames, item) {
-      const dateMode = dateOverlayMode.value;
-      const showCounter = counterOverlayMode.value === 'show';
-      const credit = creditInput.value.trim();
-      if (dateMode === 'none' && !showCounter && !credit) return;
-
-      const pad = Math.round(canvas.width * 0.045);
-      const fontSize = Math.max(13, Math.round(canvas.width * 0.036));
-      const smallSize = Math.max(11, Math.round(canvas.width * 0.025));
-
-      ctx.save();
-      ctx.filter = 'none';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-      ctx.shadowBlur = 8;
-
-      if (credit) {
-        ctx.font = `600 ${smallSize}px "IBM Plex Mono", "Noto Sans JP", monospace`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-        ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-        ctx.fillText(credit, pad, canvas.height - pad);
-      }
-
-      const parts = [];
-      if (dateMode === 'ymd') parts.push(formatYMD(item.lastModified));
-      else if (dateMode === 'md') parts.push(formatMD(item.lastModified));
-      else if (dateMode === 'ym') parts.push(formatYM(item.lastModified));
-      else if (dateMode === 'month') parts.push(formatMonthOnly(item.lastModified));
-
-      if (showCounter) {
-        parts.push(`${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`);
-      }
-
-      if (parts.length > 0) {
-        ctx.font = `700 ${fontSize}px "IBM Plex Mono", "Noto Sans JP", monospace`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-        ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
-        ctx.fillText(parts.join(' '), canvas.width - pad, canvas.height - pad);
-      }
-
-      ctx.restore();
-    }
-
-    renderBtn.addEventListener('click', async () => {
-      if (items.length === 0) return;
-      const t = I18N[lang];
-      const selectedFps = getSelectedFps();
-      const holdFrames = Math.round(CONTAINER_FPS / selectedFps);
-
-      renderBtn.disabled = true;
-      resultVideo.pause();
-      resultVideo.removeAttribute('src');
-      resultVideo.style.display = 'none';
-      resultActions.style.display = 'none';
-      canvas.style.display = 'block';
-      progressWrap.style.display = 'block';
-      progressBar.style.width = '0%';
-
-      if (lastRenderedUrl) {
-        URL.revokeObjectURL(lastRenderedUrl);
-        lastRenderedUrl = null;
-      }
-
-      updateCanvasSize();
-      const cw = canvas.width, ch = canvas.height;
-      const currentFit = fitMode.value;
-      const seq = buildSequence(items, getTargetFrameCount(), fillMode.value);
-      const totalItems = seq.length;
-      const totalContainerFrames = totalItems * holdFrames;
-      const targetDurationSec = totalItems / selectedFps;
-
-      const uniqueIds = Array.from(new Set(seq.map(x => x.id)));
-      const cache = new Map();
-      for (let i = 0; i < uniqueIds.length; i++) {
-        const it = items.find(x => x.id === uniqueIds[i]);
-        cache.set(it.id, await prerenderToOffscreen(it, cw, ch, currentFit));
-        const pct = Math.round(((i + 1) / uniqueIds.length) * 50);
-        progressBar.style.width = `${pct}%`;
-        statusText.textContent = t.prep(i + 1, uniqueIds.length, pct);
-      }
-
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(cache.get(seq[0].id), 0, 0);
-      drawOverlay(0, totalItems, seq[0]);
-
-      const canvasStream = canvas.captureStream(CONTAINER_FPS);
-      const combinedStream = new MediaStream([canvasStream.getVideoTracks()[0]]);
-
-      let audioSource = null;
-      if (audioMode.value === 'bgm' && bgmBuffer && audioCtx) {
-        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const arr = await bgmFile.arrayBuffer();
+        const decoded = await audioCtx.decodeAudioData(arr);
         const dest = audioCtx.createMediaStreamDestination();
         audioSource = audioCtx.createBufferSource();
-        audioSource.buffer = bgmBuffer;
-        audioSource.loop = bgmBuffer.duration < targetDurationSec;
+        audioSource.buffer = decoded;
+        audioSource.loop = true;
         audioSource.connect(dest);
-        dest.stream.getAudioTracks().forEach(tr => combinedStream.addTrack(tr));
+        dest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+      } catch (err) {
+        console.warn('Audio decode failed:', err);
       }
+    }
 
-      let mimeType = 'video/webm';
-      if (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1.42E01E,mp4a.40.2')) {
-        mimeType = 'video/mp4;codecs=avc1.42E01E,mp4a.40.2';
-      } else if (MediaRecorder.isTypeSupported('video/mp4')) {
-        mimeType = 'video/mp4';
-      } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')) {
-        mimeType = 'video/webm;codecs=vp8,opus';
-      }
+    const mimeType = pickMimeType();
+    const isMp4 = mimeType.includes('mp4');
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 6_000_000 } : undefined);
+    const chunks = [];
+    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
 
-      const recorder = new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 3500000 });
-      const chunks = [];
-      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
-      const recordingDone = new Promise((resolve) => {
-        recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
-      });
-
-      recorder.start(100);
-      if (audioSource) audioSource.start();
-
-      const frameMs = 1000 / CONTAINER_FPS;
-      const startTime = performance.now();
-
-      for (let f = 0; f < totalContainerFrames; f++) {
-        const itemIdx = Math.floor(f / holdFrames);
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, cw, ch);
-        ctx.drawImage(cache.get(seq[itemIdx].id), 0, 0);
-        drawOverlay(itemIdx, totalItems, seq[itemIdx]);
-
-        const pct = 50 + Math.round(((f + 1) / totalContainerFrames) * 50);
-        progressBar.style.width = `${pct}%`;
-        statusText.textContent = t.rendering(itemIdx + 1, totalItems);
-
-        const wait = (startTime + (f + 1) * frameMs) - performance.now();
-        if (wait > 0) await new Promise(r => setTimeout(r, wait));
-      }
-
-      recorder.stop();
-      if (audioSource) { try { audioSource.stop(); } catch (e) {} }
-
-      const blob = await recordingDone;
-      const outUrl = URL.createObjectURL(blob);
-      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
-
-      lastRenderedBlob = blob;
-      lastRenderedUrl = outUrl;
-      lastRenderedFilename = `afterimage_2026_${totalItems}frames_${selectedFps}fps.${ext}`;
-      lastRenderedFrames = totalItems;
-      lastRenderedSec = targetDurationSec.toFixed(1);
-
-      canvas.style.display = 'none';
-      resultVideo.src = outUrl; resultVideo.style.display = 'block';
-      downloadLink.href = outUrl;
-      downloadLink.download = lastRenderedFilename;
-      downloadLink.textContent = t.dl(ext);
-      resultActions.style.display = 'flex';
-      updateShareLinks();
-      statusText.textContent = t.done(totalItems, lastRenderedSec, selectedFps);
-      renderBtn.disabled = false;
+    const donePromise = new Promise((resolve) => {
+      recorder.onstop = () => resolve();
     });
 
-    applyLanguage(lang);
-    updateCanvasSize();
-  </script>
+    recorder.start();
+    if (audioSource) audioSource.start(0);
+
+    const frameIntervalMs = 1000 / OUTPUT_FPS;
+    const totalOutFrames = preFrames.length * holdFrames;
+    for (let f = 0; f < totalOutFrames; f++) {
+      const srcIdx = Math.floor(f / holdFrames);
+      rctx.drawImage(preFrames[srcIdx], 0, 0);
+      el.progressBar.style.width = `${50 + Math.round(((f + 1) / totalOutFrames) * 50)}%`;
+      await new Promise(r => setTimeout(r, frameIntervalMs));
+    }
+
+    if (audioSource) {
+      try { audioSource.stop(); } catch (_) {}
+    }
+    recorder.stop();
+    await donePromise;
+    if (audioCtx) {
+      try { await audioCtx.close(); } catch (_) {}
+    }
+
+    const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+    if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+    lastBlobUrl = URL.createObjectURL(blob);
+
+    const ext = isMp4 ? 'mp4' : 'webm';
+    lastFilename = `afterimage_2026_${totalFrames}f_${selectedFps}fps.${ext}`;
+
+    el.previewCanvas.style.display = 'none';
+    el.resultVideo.src = lastBlobUrl;
+    el.resultVideo.style.display = 'block';
+    el.resultVideo.load();
+
+    const sec = (totalFrames / selectedFps).toFixed(2);
+    el.statusLine.textContent = t.statusDone(totalFrames, selectedFps, sec);
+    el.btnDownload.style.display = 'inline-block';
+    el.shareBox.style.display = 'block';
+    el.btnRender.disabled = false;
+  }
+
+  function getShareCaption() {
+    const n = getTargetFrames();
+    const fps = el.fpsSelect.value;
+    if (lang === 'en') {
+      return `${n} frames of my 2026 (${fps}fps) — made with Afterimage`;
+    }
+    return `私の2026年を構成する${n}コマ（${fps}fps） #Afterimage`;
+  }
+
+  async function copyCaption() {
+    const text = getShareCaption();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {}
+    el.statusLine.textContent = I18N[lang].copied;
+  }
+
+  // Events
+  el.langJa.addEventListener('click', () => { lang = 'ja'; localStorage.setItem('afterimage_lang', lang); applyLang(); });
+  el.langEn.addEventListener('click', () => { lang = 'en'; localStorage.setItem('afterimage_lang', lang); applyLang(); });
+
+  el.fileInput.addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+  el.dropzone.addEventListener('dragover', (e) => { e.preventDefault(); el.dropzone.classList.add('dragover'); });
+  el.dropzone.addEventListener('dragleave', () => el.dropzone.classList.remove('dragover'));
+  el.dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    el.dropzone.classList.remove('dragover');
+    addFiles(e.dataTransfer.files);
+  });
+
+  el.bgmInput.addEventListener('change', (e) => {
+    bgmFile = e.target.files[0] || null;
+    el.bgmName.textContent = bgmFile ? bgmFile.name : I18N[lang].bgmNone;
+    el.bgmClear.style.display = bgmFile ? 'inline-block' : 'none';
+  });
+  el.bgmClear.addEventListener('click', () => {
+    bgmFile = null;
+    el.bgmInput.value = '';
+    el.bgmName.textContent = I18N[lang].bgmNone;
+    el.bgmClear.style.display = 'none';
+  });
+
+  el.btnSortDate.addEventListener('click', () => {
+    items.sort((a, b) => a.dateMs - b.dateMs);
+    renderThumbs();
+  });
+  el.btnShuffle.addEventListener('click', () => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    renderThumbs();
+  });
+  el.btnClear.addEventListener('click', () => {
+    stopPreview();
+    items.forEach(it => URL.revokeObjectURL(it.url));
+    items = [];
+    renderThumbs();
+    updateStats();
+    const ctx = el.previewCanvas.getContext('2d');
+    ctx.clearRect(0, 0, el.previewCanvas.width, el.previewCanvas.height);
+  });
+
+  el.frameModeSelect.addEventListener('change', () => {
+    el.customFrameWrap.style.display = el.frameModeSelect.value === 'custom' ? 'block' : 'none';
+    updateStats();
+  });
+  [el.fpsSelect, el.aspectSelect, el.resSelect, el.framingSelect, el.customFrames, el.creditInput, el.optDate, el.optCounter].forEach(node => {
+    node.addEventListener('change', () => { updateStats(); if (!previewTimer && items.length > 0) drawSinglePreview(0); });
+    node.addEventListener('input', () => { updateStats(); });
+  });
+
+  el.btnRender.addEventListener('click', renderVideo);
+  el.btnDownload.addEventListener('click', () => {
+    if (!lastBlobUrl) return;
+    const a = document.createElement('a');
+    a.href = lastBlobUrl;
+    a.download = lastFilename;
+    a.click();
+  });
+
+  document.getElementById('share-x').addEventListener('click', () => {
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(getShareCaption())}`;
+    window.open(url, '_blank', 'noopener');
+  });
+  document.getElementById('share-line').addEventListener('click', () => {
+    const url = `https://social-plugins.line.me/lineit/share?text=${encodeURIComponent(getShareCaption())}`;
+    window.open(url, '_blank', 'noopener');
+  });
+  document.getElementById('share-ig').addEventListener('click', copyCaption);
+  document.getElementById('share-tt').addEventListener('click', copyCaption);
+  document.getElementById('share-discord').addEventListener('click', copyCaption);
+
+  applyLang();
+  updateStats();
+})();
+</script>
 </body>
 </html>
