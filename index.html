@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>afterimage — 私の2026年を構成するnコマ</title>
+  <title>Afterimage — 私の2026年を構成するnコマ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -128,7 +128,6 @@
       color: var(--accent);
       letter-spacing: 1.5px;
       margin-bottom: 4px;
-      text-transform: lowercase;
     }
 
     .header-text { flex: 1; }
@@ -412,7 +411,7 @@
 
   <div class="container">
     <div class="lang-bar">
-      <span class="sys-tag" id="fruitTag">AFTERIMAGE // BG: LOADING...</span>
+      <span class="sys-tag" id="fruitTag">BG: LOADING...</span>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" class="lang-btn" id="btnEn">EN</button>
         <button type="button" class="lang-btn" id="btnJa">日本語</button>
@@ -421,7 +420,7 @@
 
     <header>
       <div class="header-text">
-        <div class="header-kicker">afterimage / 2026</div>
+        <div class="header-kicker">Afterimage / 2026</div>
         <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
         <p id="subtitle">1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう</p>
       </div>
@@ -558,7 +557,7 @@
     </div>
 
     <footer id="footerText">
-      afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。
+      Afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。
     </footer>
   </div>
 
@@ -581,7 +580,7 @@
 
     function renderRandomFruitMosaic() {
       const fruit = FRUITS[Math.floor(Math.random() * FRUITS.length)];
-      document.getElementById('fruitTag').textContent = `AFTERIMAGE // BG: ${fruit.id}`;
+      document.getElementById('fruitTag').textContent = `BG: ${fruit.id}`;
       const c = document.getElementById('fruitBgCanvas');
       const cx = c.getContext('2d');
       const w = c.width, h = c.height;
@@ -665,7 +664,7 @@
 
     const I18N = {
       en: {
-        title: 'afterimage — n frames of my 2026',
+        title: 'Afterimage — n frames of my 2026',
         headingHtml: 'n frames of my <span>2026</span>',
         subtitle: 'Drop 1–365 photos or clips to recap your year at up to 24fps (6 / 8 / 12 / 24fps).',
         step1: 'I. Media',
@@ -698,7 +697,7 @@
         bgmFailed: 'Failed to load',
         step3: 'III. Render',
         addToStart: 'Add Media to Start',
-        footer: 'afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
+        footer: 'Afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
         count: (n) => `${n} item${n === 1 ? '' : 's'}`,
         added: (a, t) => `Added ${a} item${a === 1 ? '' : 's'} (${t} total).`,
         limitHit: (t) => `Limit reached (${MAX_ITEMS} max). Using ${t} items.`,
@@ -762,7 +761,7 @@
         ]
       },
       ja: {
-        title: 'afterimage — 私の2026年を構成するnコマ',
+        title: 'Afterimage — 私の2026年を構成するnコマ',
         headingHtml: '私の<span>2026</span>年を構成するnコマ',
         subtitle: '1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう',
         step1: '1. 素材を追加',
@@ -795,7 +794,7 @@
         bgmFailed: '読み込みに失敗しました',
         step3: '3. 書き出し',
         addToStart: '素材を追加してください',
-        footer: 'afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
+        footer: 'Afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
         count: (n) => `${n} 件`,
         added: (a, t) => `${a} 件追加しました（合計 ${t} 件）`,
         limitHit: (t) => `上限（${MAX_ITEMS}個）に達したため、${t}件まで追加しました。`,
@@ -1545,5 +1544,3 @@
   </script>
 </body>
 </html>
-
-```
