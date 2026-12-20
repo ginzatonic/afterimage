@@ -1,9 +1,28 @@
+ご要望の2点を反映しました。
+
+1. **`afterimage` をサイト内に自然に紛れ込ませる**
+* 左上のシステムタグに `AFTERIMAGE // BG_FRUIT: ...` のように表示
+* ヘッダーのタイトル直上に小さく `afterimage_2026` のモノスペース・ラベルを配置
+* 書き出しファイル名のデフォルトにも `afterimage_2026_...` を反映（シェア時の見栄えも統一）
+* フッターに `afterimage` をさりげなく記載
+
+
+2. **「24コマ＝1秒」の固定表記を変更**
+* `コマ数設定` の横のヒントを、`速度（FPS）で1秒の枚数が変わる` ことが直感的にわかるように **`現在の速度で自動計算`**（英語：`Scales with selected FPS`）に修正しました。
+
+
+
+---
+
+### 修正箇所の差し替え（または以下の完全版を使用）
+
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>私の2026年を構成するnコマ</title>
+  <title>afterimage — 私の2026年を構成するnコマ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -120,6 +139,15 @@
       border: 1px solid var(--border-strong);
       background: var(--surface);
       box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .header-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+      text-transform: lowercase;
     }
 
     .header-text { flex: 1; }
@@ -403,7 +431,7 @@
 
   <div class="container">
     <div class="lang-bar">
-      <span class="sys-tag" id="fruitTag">BG: LOADING...</span>
+      <span class="sys-tag" id="fruitTag">AFTERIMAGE // BG: LOADING...</span>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" class="lang-btn" id="btnEn">EN</button>
         <button type="button" class="lang-btn" id="btnJa">日本語</button>
@@ -412,6 +440,7 @@
 
     <header>
       <div class="header-text">
+        <div class="header-kicker">afterimage / 2026</div>
         <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
         <p id="subtitle">1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう</p>
       </div>
@@ -446,7 +475,7 @@
       <div class="control-row">
         <label>
           <span id="lblSpeed">速度（FPS）</span>
-          <span class="control-hint" id="speedHint">24fps = 1秒24コマ</span>
+          <span class="control-hint" id="speedHint">1秒あたり24枚</span>
         </label>
         <select id="speedMode"></select>
       </div>
@@ -455,7 +484,7 @@
         <div class="control-row">
           <label>
             <span id="lblDuration">コマ数設定</span>
-            <span class="control-hint" id="fpsHint">24コマ＝1秒</span>
+            <span class="control-hint" id="fpsHint">現在の速度で自動計算</span>
           </label>
           <select id="durationMode"></select>
         </div>
@@ -536,7 +565,7 @@
         <canvas id="workCanvas" width="720" height="1280"></canvas>
         <video id="resultVideo" controls playsinline></video>
         <div class="result-actions" id="resultActions">
-          <a id="downloadLink" class="download-btn" download="my2026_reel.mp4">動画をダウンロード</a>
+          <a id="downloadLink" class="download-btn" download="afterimage_2026_reel.mp4">動画をダウンロード</a>
           <button type="button" class="btn-share-main" id="shareNativeBtn">動画をシェア（Instagram / TikTok / Discord / LINE / X）</button>
           <div class="share-row">
             <a class="btn-share" id="shareXBtn" target="_blank" rel="noopener noreferrer">Xに投稿</a>
@@ -548,7 +577,7 @@
     </div>
 
     <footer id="footerText">
-      By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。
+      afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。
     </footer>
   </div>
 
@@ -571,7 +600,7 @@
 
     function renderRandomFruitMosaic() {
       const fruit = FRUITS[Math.floor(Math.random() * FRUITS.length)];
-      document.getElementById('fruitTag').textContent = `BG_FRUIT: ${fruit.id}`;
+      document.getElementById('fruitTag').textContent = `AFTERIMAGE // BG: ${fruit.id}`;
       const c = document.getElementById('fruitBgCanvas');
       const cx = c.getContext('2d');
       const w = c.width, h = c.height;
@@ -655,7 +684,7 @@
 
     const I18N = {
       en: {
-        title: 'n frames of my 2026',
+        title: 'afterimage — n frames of my 2026',
         headingHtml: 'n frames of my <span>2026</span>',
         subtitle: 'Drop 1–365 photos or clips to recap your year at up to 24fps (6 / 8 / 12 / 24fps).',
         step1: 'I. Media',
@@ -670,7 +699,7 @@
         lblSpeed: 'Speed (FPS)',
         speedHint: (fps) => `${fps} items/sec`,
         lblDuration: 'Item Count',
-        fpsHint: (fps) => `${fps} items = 1s`,
+        fpsHint: 'Scales with selected FPS',
         lblFill: 'When under target count',
         lblCustomFrames: 'Custom Count (1–365)',
         customHint: (cf, sec) => `${cf} items ≈ ${sec}s`,
@@ -688,7 +717,7 @@
         bgmFailed: 'Failed to load',
         step3: 'III. Render',
         addToStart: 'Add Media to Start',
-        footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
+        footer: 'afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
         count: (n) => `${n} item${n === 1 ? '' : 's'}`,
         added: (a, t) => `Added ${a} item${a === 1 ? '' : 's'} (${t} total).`,
         limitHit: (t) => `Limit reached (${MAX_ITEMS} max). Using ${t} items.`,
@@ -752,7 +781,7 @@
         ]
       },
       ja: {
-        title: '私の2026年を構成するnコマ',
+        title: 'afterimage — 私の2026年を構成するnコマ',
         headingHtml: '私の<span>2026</span>年を構成するnコマ',
         subtitle: '1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう',
         step1: '1. 素材を追加',
@@ -767,7 +796,7 @@
         lblSpeed: '速度（FPS）',
         speedHint: (fps) => `1秒あたり${fps}枚`,
         lblDuration: 'コマ数設定',
-        fpsHint: (fps) => `${fps}コマ＝1秒`,
+        fpsHint: '現在の速度で自動計算',
         lblFill: '目標コマ数に足りない場合',
         lblCustomFrames: 'カスタムコマ数（1〜365）',
         customHint: (cf, sec) => `${cf}コマ ≈ ${sec}秒`,
@@ -785,7 +814,7 @@
         bgmFailed: '読み込みに失敗しました',
         step3: '3. 書き出し',
         addToStart: '素材を追加してください',
-        footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
+        footer: 'afterimage · By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
         count: (n) => `${n} 件`,
         added: (a, t) => `${a} 件追加しました（合計 ${t} 件）`,
         limitHit: (t) => `上限（${MAX_ITEMS}個）に達したため、${t}件まで追加しました。`,
@@ -859,7 +888,7 @@
     let bgmBuffer = null;
     let audioCtx = null;
     let lastRenderedBlob = null;
-    let lastRenderedFilename = 'my2026_reel.mp4';
+    let lastRenderedFilename = 'afterimage_2026_reel.mp4';
     let lastRenderedFrames = 0;
     let lastRenderedSec = '0.0';
     let dragSrcIndex = null;
@@ -1046,7 +1075,7 @@
       const fps = getSelectedFps();
 
       speedHint.textContent = t.speedHint(fps);
-      fpsHint.textContent = t.fpsHint(fps);
+      fpsHint.textContent = t.fpsHint;
 
       const maxOpt = durationMode.querySelector('option[value="max"]');
       if (maxOpt) {
@@ -1515,7 +1544,7 @@
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
 
       lastRenderedBlob = blob;
-      lastRenderedFilename = `my2026_${totalItems}frames_${selectedFps}fps.${ext}`;
+      lastRenderedFilename = `afterimage_2026_${totalItems}frames_${selectedFps}fps.${ext}`;
       lastRenderedFrames = totalItems;
       lastRenderedSec = targetDurationSec.toFixed(1);
 
@@ -1535,3 +1564,5 @@
   </script>
 </body>
 </html>
+
+```
