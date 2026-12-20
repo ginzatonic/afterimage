@@ -4,31 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>私の2026年を構成するnコマ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07080b;
-      --surface: #11131a;
-      --surface-elevated: #171a24;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: #ff2e63;
-      --accent-glow: rgba(255, 46, 99, 0.30);
-      --cyan: #08d9d6;
-      --text: #f5f7fa;
-      --muted: #8a92a4;
-      --radius: 16px;
+      --bg: #050406;
+      --surface: #0d0a0f;
+      --surface-elevated: #161119;
+      --border: rgba(212, 175, 55, 0.18);
+      --border-strong: rgba(212, 175, 55, 0.42);
+      --gold: #d4af37;
+      --gold-light: #f3e09d;
+      --gold-dim: rgba(212, 175, 55, 0.65);
+      --crimson: #b81d38;
+      --crimson-bright: #e02847;
+      --crimson-glow: rgba(184, 29, 56, 0.35);
+      --text: #f3ece0;
+      --muted: #9a8d7f;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
+      font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
     }
 
     body {
       margin: 0;
-      padding: 28px 16px 56px;
+      padding: 28px 16px 64px;
       background:
-        radial-gradient(circle at 18% 0%, rgba(255, 46, 99, 0.11), transparent 38%),
-        radial-gradient(circle at 82% 10%, rgba(8, 217, 214, 0.07), transparent 35%),
+        radial-gradient(circle at 20% 0%, rgba(184, 29, 56, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(212, 175, 55, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(88, 12, 28, 0.18), transparent 48%),
         var(--bg);
       color: var(--text);
       display: flex;
@@ -42,11 +50,11 @@
     .lang-bar {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .lang-toggle {
       display: inline-flex;
-      background: rgba(17, 19, 26, 0.9);
+      background: rgba(13, 10, 15, 0.92);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
@@ -56,134 +64,278 @@
       background: transparent;
       border: none;
       color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      font-weight: 600;
-      padding: 5px 11px;
+      font-weight: 500;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.2s;
+      letter-spacing: 0.5px;
     }
     .lang-btn.active {
-      background: var(--surface-elevated);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(184, 29, 56, 0.18));
+      color: var(--gold-light);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.18);
     }
 
-    header { text-align: center; margin-bottom: 28px; }
+    header { text-align: center; margin-bottom: 30px; }
+
+    /* 後でロゴ画像を差し込むためのスペース */
+    .logo-slot {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.06), transparent 70%);
+      overflow: hidden;
+    }
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-slot-placeholder {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+    }
+
     .spec-line {
-      font-size: 11px; font-weight: 500; letter-spacing: 1.2px;
-      color: var(--muted); margin-bottom: 10px;
+      font-family: "Cinzel", serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      opacity: 0.9;
     }
-    header h1 { margin: 0; font-size: 30px; letter-spacing: 1px; font-weight: 800; line-height: 1.2; }
+    header h1 {
+      margin: 0;
+      font-family: "Shippori Mincho", "Cinzel", serif;
+      font-size: 32px;
+      letter-spacing: 2.2px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      text-shadow: 0 2px 24px rgba(212, 175, 55, 0.16);
+    }
+    header h1.en-heading {
+      font-family: "Cinzel", "Shippori Mincho", serif;
+      letter-spacing: 3px;
+    }
     header h1 span {
-      background: linear-gradient(135deg, #ff2e63, #ff6b81);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background: linear-gradient(135deg, #f3e09d 0%, #d4af37 45%, #b81d38 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: "Cinzel", serif;
+      font-weight: 800;
     }
-    header p { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    header p {
+      margin: 12px auto 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      letter-spacing: 0.4px;
+    }
+
+    .ornament {
+      width: 120px;
+      height: 1px;
+      margin: 18px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.55;
+    }
 
     .card {
-      background: rgba(17, 19, 26, 0.82);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px; margin-bottom: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, rgba(16, 12, 19, 0.90), rgba(10, 8, 12, 0.94));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.08);
     }
     .card-title {
-      font-size: 11px; font-weight: 700; color: var(--cyan);
-      margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.9px;
-      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Cinzel", "Shippori Mincho", serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      padding-bottom: 8px;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .upload-box {
-      border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 14px;
-      padding: 28px 16px; text-align: center; transition: all 0.2s ease;
-      background: rgba(255, 255, 255, 0.015); cursor: pointer;
+      border: 1px dashed rgba(212, 175, 55, 0.32);
+      border-radius: 12px;
+      padding: 30px 16px;
+      text-align: center;
+      transition: all 0.25s ease;
+      background: rgba(212, 175, 55, 0.02);
+      cursor: pointer;
     }
     .upload-box:hover, .upload-box.dragover {
-      border-color: var(--accent); background: rgba(255, 46, 99, 0.05);
+      border-color: var(--gold);
+      background: rgba(184, 29, 56, 0.08);
+      box-shadow: inset 0 0 24px rgba(184, 29, 56, 0.12);
     }
-    .upload-box label { display: block; font-weight: 600; margin-bottom: 6px; cursor: pointer; font-size: 15px; }
+    .upload-box label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+      color: var(--gold-light);
+    }
     .upload-box input[type="file"] { display: none; }
-    .upload-sub { font-size: 12px; color: var(--muted); }
+    .upload-sub {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
 
     .count-badge {
-      background: rgba(255, 46, 99, 0.14); color: #ff6b81;
-      border: 1px solid rgba(255, 46, 99, 0.28);
-      font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+      font-family: "IBM Plex Mono", monospace;
+      background: rgba(184, 29, 56, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      font-size: 11px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
     }
 
     .action-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
     .btn-sub {
-      background: var(--surface-elevated); color: #cfd5e3;
-      border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px;
-      font-size: 12px; font-weight: 500; cursor: pointer; transition: 0.15s;
+      background: var(--surface-elevated);
+      color: #d6cbb9;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.18s;
+      letter-spacing: 0.3px;
     }
-    .btn-sub:hover { border-color: var(--cyan); color: var(--cyan); }
-    .btn-danger { color: #ff6b81; }
-    .btn-danger:hover { border-color: #ff6b81; color: #ff6b81; }
+    .btn-sub:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .btn-danger { color: #e2788a; border-color: rgba(184, 29, 56, 0.35); }
+    .btn-danger:hover { border-color: var(--crimson-bright); color: #ffb3bf; }
 
     .thumb-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
       gap: 6px; margin-top: 14px; max-height: 240px; overflow-y: auto; padding-right: 4px;
     }
     .thumb-item {
-      position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden;
-      background: #000; border: 1px solid var(--border);
+      position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden;
+      background: #000; border: 1px solid rgba(212, 175, 55, 0.16);
     }
     .thumb-item img, .thumb-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .thumb-idx {
+      font-family: "IBM Plex Mono", monospace;
       position: absolute; bottom: 3px; left: 3px;
-      background: rgba(0, 0, 0, 0.75); color: #fff;
-      font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
+      background: rgba(5, 4, 6, 0.82); color: var(--text);
+      font-size: 9px; font-weight: 500; padding: 1px 4px; border-radius: 3px;
     }
     .thumb-date {
+      font-family: "IBM Plex Mono", monospace;
       position: absolute; top: 3px; left: 3px;
-      background: rgba(0, 0, 0, 0.78); color: var(--cyan);
-      font-size: 8px; font-weight: 600; padding: 1px 4px; border-radius: 4px;
+      background: rgba(5, 4, 6, 0.82); color: var(--gold-light);
+      font-size: 8px; font-weight: 500; padding: 1px 4px; border-radius: 3px;
     }
     .thumb-del {
       position: absolute; top: 3px; right: 3px;
-      background: rgba(255, 46, 99, 0.9); color: #fff;
+      background: rgba(184, 29, 56, 0.92); color: #fff;
       border: none; border-radius: 50%; width: 17px; height: 17px;
       font-size: 11px; line-height: 17px; padding: 0; cursor: pointer; text-align: center;
     }
 
     .control-row { margin-bottom: 14px; }
     .control-row label {
-      display: flex; justify-content: space-between;
-      font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #c7cede;
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #dfd4c1;
+      letter-spacing: 0.4px;
     }
-    .control-hint { color: var(--muted); font-weight: 400; font-size: 11px; }
+    .control-hint {
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--gold-dim);
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 0.4px;
+    }
     select, input[type="text"], input[type="number"] {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      background: #0c0e14; color: var(--text); border: 1px solid var(--border);
-      font-size: 13px; outline: none; transition: 0.15s;
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      background: #08060a; color: var(--text); border: 1px solid var(--border);
+      font-size: 13px; outline: none; transition: 0.18s;
     }
-    select:focus, input[type="text"]:focus, input[type="number"]:focus { border-color: var(--cyan); }
-    select:disabled, input:disabled { opacity: 0.4; cursor: not-allowed; }
+    input[type="number"], input[type="text"] {
+      font-family: "IBM Plex Mono", "Shippori Mincho", monospace;
+    }
+    select:focus, input[type="text"]:focus, input[type="number"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.12);
+    }
+    select:disabled, input:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .btn-primary {
-      width: 100%; padding: 15px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, #ff2e63, #ff4d7d); color: white;
-      font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
-      letter-spacing: 0.4px; box-shadow: 0 8px 24px var(--accent-glow);
+      width: 100%;
+      padding: 15px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6e0e22 0%, #b81d38 52%, #7d1127 100%);
+      color: var(--gold-light);
+      font-family: "Shippori Mincho", "Cinzel", serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 1.4px;
+      box-shadow: 0 10px 28px var(--crimson-glow), inset 0 1px 0 rgba(243, 224, 157, 0.28);
     }
     .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255, 46, 99, 0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(184, 29, 56, 0.5), 0 0 18px rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-light);
     }
-    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+    .btn-primary:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
 
     .preview-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     canvas {
       max-width: 100%; max-height: 380px; background: #000;
-      border-radius: 12px; border: 1px solid var(--border);
+      border-radius: 10px; border: 1px solid var(--border);
     }
     video#resultVideo {
-      width: 100%; max-height: 380px; border-radius: 12px; background: #000;
-      display: none; border: 1px solid var(--border);
+      width: 100%; max-height: 380px; border-radius: 10px; background: #000;
+      display: none; border: 1px solid var(--border-strong);
     }
 
     .result-actions {
@@ -194,17 +346,26 @@
     }
     .download-btn {
       display: block; width: 100%; padding: 14px; text-align: center;
-      background: linear-gradient(135deg, #08d9d6, #32f0ed);
-      color: #05070a; font-weight: 700; border-radius: 12px;
-      text-decoration: none; font-size: 14px; letter-spacing: 0.3px;
+      background: linear-gradient(135deg, #f3e09d 0%, #d4af37 50%, #aa8420 100%);
+      color: #0b080d;
+      font-weight: 700;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.8px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
     }
     .btn-share-main {
-      width: 100%; padding: 12px; border-radius: 10px;
-      background: var(--surface-elevated); color: var(--text);
-      border: 1px solid var(--border); font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: 0.15s; text-align: center;
+      width: 100%; padding: 12px; border-radius: 8px;
+      background: var(--surface-elevated); color: var(--gold-light);
+      border: 1px solid var(--border-strong); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: 0.18s; text-align: center;
+      letter-spacing: 0.4px;
     }
-    .btn-share-main:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-share-main:hover {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+    }
 
     .share-row {
       display: grid;
@@ -212,33 +373,43 @@
       gap: 8px;
     }
     .btn-share {
-      width: 100%; padding: 10px 8px; border-radius: 10px;
-      background: #0c0e14; color: #cfd5e3;
-      border: 1px solid var(--border); font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: 0.15s; text-align: center; text-decoration: none;
+      width: 100%; padding: 10px 8px; border-radius: 8px;
+      background: #09070b; color: #d6cbb9;
+      border: 1px solid var(--border); font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: 0.18s; text-align: center; text-decoration: none;
       display: inline-block;
     }
-    .btn-share:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-share:hover { border-color: var(--gold); color: var(--gold-light); }
 
-    .status { font-size: 12px; color: var(--cyan); text-align: center; min-height: 18px; font-weight: 500; }
-    .meta-info { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .status {
+      font-family: "IBM Plex Mono", "Shippori Mincho", monospace;
+      font-size: 11px; color: var(--gold-light); text-align: center; min-height: 18px; letter-spacing: 0.4px;
+    }
+    .meta-info {
+      font-family: "IBM Plex Mono", "Shippori Mincho", monospace;
+      font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px;
+    }
     .progress-bar-wrap {
-      width: 100%; height: 5px; background: #202433; border-radius: 999px;
+      width: 100%; height: 4px; background: #1d1721; border-radius: 999px;
       overflow: hidden; margin-top: 10px; display: none;
     }
     .progress-bar {
       height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--gold-light));
       transition: width 0.08s linear;
     }
 
-    footer { text-align: center; margin-top: 24px; font-size: 12px; color: var(--muted); line-height: 1.6; }
-    footer a {
-      color: #cfd5e3; font-weight: 600; letter-spacing: 0.3px;
-      text-decoration: none; border-bottom: 1px solid rgba(207, 213, 227, 0.35);
-      transition: 0.15s;
+    footer {
+      text-align: center; margin-top: 28px; font-size: 12px; color: var(--muted);
+      line-height: 1.8; letter-spacing: 0.4px;
     }
-    footer a:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+    footer a {
+      color: var(--gold-light); font-weight: 600; letter-spacing: 0.8px;
+      font-family: "Cinzel", serif;
+      text-decoration: none; border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      transition: 0.18s;
+    }
+    footer a:hover { color: #fff; border-bottom-color: var(--gold-light); }
   </style>
 </head>
 <body>
@@ -251,9 +422,15 @@
     </div>
 
     <header>
+      <!-- ロゴ画像を足すときは、下の <span> を消して <img src="logo.png" alt="Logo" /> を入れてください -->
+      <div class="logo-slot" id="logoSlot" aria-label="Logo">
+        <span class="logo-slot-placeholder">LOGO</span>
+      </div>
+
       <div class="spec-line">Produced by Dopamine Age Ltd.</div>
       <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
       <p id="subtitle">1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう</p>
+      <div class="ornament"></div>
     </header>
 
     <div class="card">
@@ -393,7 +570,7 @@
         title: 'n frames of my 2026',
         headingHtml: 'n frames of my <span>2026</span>',
         subtitle: 'Drop 1–365 photos or clips to recap your year in rapid 24fps framing.',
-        step1: '1. Media',
+        step1: 'I. Media',
         uploadLabel: 'Select or drop photos & videos',
         uploadSub: 'MAX 365 items',
         sortDateAsc: 'Date (Oldest → Newest)',
@@ -401,7 +578,7 @@
         sortName: 'Name',
         shuffle: 'Shuffle',
         clearAll: 'Clear All',
-        step2: '2. Export',
+        step2: 'II. Export',
         lblDuration: 'Frame Count',
         fpsHint: '24 frames = 1s',
         lblFill: 'When under target frames',
@@ -419,7 +596,7 @@
         bgmNone: 'None',
         bgmDecoding: 'Decoding...',
         bgmFailed: 'Failed to load',
-        step3: '3. Render',
+        step3: 'III. Render',
         addToStart: 'Add Media to Start',
         footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · Processing runs locally in your browser.',
         count: (n) => `${n} item${n === 1 ? '' : 's'}`,
@@ -482,7 +659,7 @@
         title: '私の2026年を構成するnコマ',
         headingHtml: '私の<span>2026</span>年を構成するnコマ',
         subtitle: '1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう',
-        step1: '1. 素材を追加',
+        step1: 'I. 素材を追加',
         uploadLabel: '写真・動画を選択、またはドロップ',
         uploadSub: 'MAX365個',
         sortDateAsc: '日付順（古い→新しい）',
@@ -490,7 +667,7 @@
         sortName: '名前順',
         shuffle: 'シャッフル',
         clearAll: 'すべて削除',
-        step2: '2. 書き出し設定',
+        step2: 'II. 書き出し設定',
         lblDuration: 'コマ数設定',
         fpsHint: '24コマ＝1秒',
         lblFill: '目標コマ数に足りない場合',
@@ -508,7 +685,7 @@
         bgmNone: '未選択',
         bgmDecoding: '読み込み中...',
         bgmFailed: '読み込みに失敗しました',
-        step3: '3. 書き出し',
+        step3: 'III. 書き出し',
         addToStart: '素材を追加してください',
         footer: 'By <a href="https://x.com/ginza_tonic" target="_blank" rel="noopener noreferrer">ginza_tonic</a> · 処理はお使いのブラウザ内で完結します。',
         count: (n) => `${n} 件`,
@@ -584,6 +761,7 @@
 
     const btnEn = document.getElementById('btnEn');
     const btnJa = document.getElementById('btnJa');
+    const siteHeading = document.getElementById('siteHeading');
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     const thumbGrid = document.getElementById('thumbGrid');
@@ -646,7 +824,8 @@
       document.documentElement.lang = lang;
       const t = I18N[lang];
       document.title = t.title;
-      document.getElementById('siteHeading').innerHTML = t.headingHtml;
+      siteHeading.innerHTML = t.headingHtml;
+      siteHeading.classList.toggle('en-heading', lang === 'en');
       btnEn.classList.toggle('active', lang === 'en');
       btnJa.classList.toggle('active', lang === 'ja');
 
@@ -1061,12 +1240,12 @@
       const smallSize = Math.max(11, Math.round(canvas.width * 0.025));
 
       ctx.save();
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
-      ctx.shadowBlur = 8;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+      ctx.shadowBlur = 10;
 
       if (credit) {
-        ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.font = `500 ${smallSize}px "IBM Plex Mono", "Cinzel", serif`;
+        ctx.fillStyle = 'rgba(243, 224, 157, 0.65)';
         ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
         ctx.fillText(credit, pad, canvas.height - pad);
       }
@@ -1082,8 +1261,8 @@
       }
 
       if (parts.length > 0) {
-        ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.font = `600 ${fontSize}px "IBM Plex Mono", "Shippori Mincho", monospace`;
+        ctx.fillStyle = 'rgba(243, 236, 224, 0.92)';
         ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
         ctx.fillText(parts.join(' '), canvas.width - pad, canvas.height - pad);
       }
