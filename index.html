@@ -413,7 +413,7 @@
     <header>
       <div class="header-text">
         <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
-        <p id="subtitle">1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう</p>
+        <p id="subtitle">1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう</p>
       </div>
     </header>
 
@@ -442,6 +442,14 @@
 
     <div class="card">
       <div class="card-title"><span id="titleStep2">2. 書き出し設定</span></div>
+
+      <div class="control-row">
+        <label>
+          <span id="lblSpeed">速度（FPS）</span>
+          <span class="control-hint" id="speedHint">24fps = 1秒24コマ</span>
+        </label>
+        <select id="speedMode"></select>
+      </div>
 
       <div class="grid-2">
         <div class="control-row">
@@ -571,7 +579,6 @@
       cx.fillStyle = fruit.bg;
       cx.fillRect(0, 0, w, h);
 
-      // フルーツのシルエットを複数配置してモザイクっぽく見せる
       const drawOne = (ox, oy, s) => {
         cx.save();
         cx.translate(ox, oy);
@@ -624,7 +631,6 @@
           cx.fillStyle = fruit.sub;
           cx.beginPath(); cx.ellipse(0, s * 0.15, s * 0.32, s * 0.42, 0, 0, Math.PI * 2); cx.fill();
         } else {
-          // round / citrus
           cx.fillStyle = fruit.main;
           cx.beginPath(); cx.arc(0, 0, s * 0.85, 0, Math.PI * 2); cx.fill();
           cx.fillStyle = fruit.sub;
@@ -643,7 +649,7 @@
     }
     renderRandomFruitMosaic();
 
-    const FPS = 24;
+    const CONTAINER_FPS = 24;
     const MAX_ITEMS = 365;
     const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -651,7 +657,7 @@
       en: {
         title: 'n frames of my 2026',
         headingHtml: 'n frames of my <span>2026</span>',
-        subtitle: 'Drop 1–365 photos or clips to recap your year in rapid 24fps framing.',
+        subtitle: 'Drop 1–365 photos or clips to recap your year at up to 24fps (6 / 8 / 12 / 24fps).',
         step1: 'I. Media',
         uploadLabel: 'Select or drop photos & videos',
         uploadSub: 'MAX 365 items',
@@ -661,11 +667,13 @@
         clearAll: 'Clear All',
         dragHint: '* Drag and drop thumbnails to reorder manually',
         step2: 'II. Export',
-        lblDuration: 'Frame Count',
-        fpsHint: '24 frames = 1s',
-        lblFill: 'When under target frames',
-        lblCustomFrames: 'Custom Frames (1–365)',
-        customHint: (cf, sec) => `${cf} frames ≈ ${sec}s`,
+        lblSpeed: 'Speed (FPS)',
+        speedHint: (fps) => `${fps} items/sec`,
+        lblDuration: 'Item Count',
+        fpsHint: (fps) => `${fps} items = 1s`,
+        lblFill: 'When under target count',
+        lblCustomFrames: 'Custom Count (1–365)',
+        customHint: (cf, sec) => `${cf} items ≈ ${sec}s`,
         lblResolution: 'Resolution',
         lblAspect: 'Aspect Ratio',
         lblFit: 'Framing',
@@ -684,26 +692,32 @@
         count: (n) => `${n} item${n === 1 ? '' : 's'}`,
         added: (a, t) => `Added ${a} item${a === 1 ? '' : 's'} (${t} total).`,
         limitHit: (t) => `Limit reached (${MAX_ITEMS} max). Using ${t} items.`,
-        summary: (f, s) => `Output: ${f} frames (${s}s @ 24fps)`,
+        summary: (f, s, fps) => `Output: ${f} frames (${s}s @ ${fps}fps)`,
         renderBtn: (f, s) => `Render Reel (${f} frames · ${s}s)`,
         prep: (i, t, p) => `Preparing frames: ${i} / ${t} (${p}%)`,
         rendering: (i, t) => `Rendering: ${i} / ${t} frames`,
-        done: (f, s) => `Done — ${f} frames (${s}s @ 24fps)`,
+        done: (f, s, fps) => `Done — ${f} frames (${s}s @ ${fps}fps)`,
         dl: (ext) => `Download Video (.${ext.toUpperCase()})`,
         shareNative: 'Share Video (Instagram / TikTok / Discord / LINE / X)',
         shareX: 'Post to X',
         shareLine: 'Send via LINE',
         copyText: 'Copy Caption',
         shareCopied: 'Caption copied. Attach the downloaded video when posting.',
-        fillNoneLabel: (n) => n > 0 ? `Do not stretch (stop at ${n} frames)` : 'Do not stretch (stop at last item)',
+        fillNoneLabel: (n) => n > 0 ? `Do not stretch (stop at ${n})` : 'Do not stretch (stop at last item)',
         shareText: (name, f) => {
           const owner = name ? `${name}'s` : 'my';
           return `${f} frames of ${owner} 2026.\n#nframesofmy2026`;
         },
-        durationOpts: [
-          ['natural', 'Natural (1 frame per item, no loop)'],
-          ['max', 'MAX (365 frames / ~15.2s)'],
-          ['custom', 'Custom frames (1–365)']
+        speedOpts: [
+          ['24', '24fps — Fast strobe (1 frame each / 0.04s)'],
+          ['12', '12fps — Balanced (2 frames each / 0.08s)'],
+          ['8',  '8fps — Slightly slower (3 frames each / 0.13s)'],
+          ['6',  '6fps — Easy to view (4 frames each / 0.17s)']
+        ],
+        durationOpts: (fps) => [
+          ['natural', 'Natural (1 slot per item, no loop)'],
+          ['max', `MAX (365 items / ~${(365 / fps).toFixed(1)}s)`],
+          ['custom', 'Custom count (1–365)']
         ],
         fillOpts: [
           ['none', 'Do not stretch (stop at last item)'],
@@ -740,7 +754,7 @@
       ja: {
         title: '私の2026年を構成するnコマ',
         headingHtml: '私の<span>2026</span>年を構成するnコマ',
-        subtitle: '1～365個の画像・動画素材を入れ、24fpsの高速フレーミングでこの1年を振り返ろう',
+        subtitle: '1～365個の画像・動画素材を入れ、最大24fps（6/8/12/24fps）のフレーミングでこの1年を振り返ろう',
         step1: '1. 素材を追加',
         uploadLabel: '写真・動画を選択、またはドロップ',
         uploadSub: 'MAX365個',
@@ -750,8 +764,10 @@
         clearAll: 'すべて削除',
         dragHint: '※サムネイルをドラッグ＆ドロップで順番を自由に入れ替えできます',
         step2: '2. 書き出し設定',
+        lblSpeed: '速度（FPS）',
+        speedHint: (fps) => `1秒あたり${fps}枚`,
         lblDuration: 'コマ数設定',
-        fpsHint: '24コマ＝1秒',
+        fpsHint: (fps) => `${fps}コマ＝1秒`,
         lblFill: '目標コマ数に足りない場合',
         lblCustomFrames: 'カスタムコマ数（1〜365）',
         customHint: (cf, sec) => `${cf}コマ ≈ ${sec}秒`,
@@ -773,11 +789,11 @@
         count: (n) => `${n} 件`,
         added: (a, t) => `${a} 件追加しました（合計 ${t} 件）`,
         limitHit: (t) => `上限（${MAX_ITEMS}個）に達したため、${t}件まで追加しました。`,
-        summary: (f, s) => `出力予定：${f} コマ（${s}秒 / 24fps）`,
+        summary: (f, s, fps) => `出力予定：${f} コマ（${s}秒 / ${fps}fps）`,
         renderBtn: (f, s) => `動画を生成（${f} コマ · ${s}秒）`,
         prep: (i, t, p) => `素材を準備中：${i} / ${t}（${p}%）`,
         rendering: (i, t) => `書き出し中：${i} / ${t} コマ`,
-        done: (f, s) => `完了：${f} コマ（${s}秒 / 24fps）`,
+        done: (f, s, fps) => `完了：${f} コマ（${s}秒 / ${fps}fps）`,
         dl: (ext) => `動画をダウンロード（.${ext.toUpperCase()}）`,
         shareNative: '動画をシェア（Instagram / TikTok / Discord / LINE / X）',
         shareX: 'Xに投稿',
@@ -789,9 +805,15 @@
           const owner = name || '私';
           return `${owner}の2026年を構成する${f}コマ が完成しました\n#私の2026年を構成するnコマ`;
         },
-        durationOpts: [
+        speedOpts: [
+          ['24', '24fps — 高速ストロボ（1コマ打ち / 0.04秒）'],
+          ['12', '12fps — バランス良（2コマ打ち / 0.08秒）'],
+          ['8',  '8fps — ややゆっくり（3コマ打ち / 0.13秒）'],
+          ['6',  '6fps — じっくり見せる（4コマ打ち / 0.17秒）']
+        ],
+        durationOpts: (fps) => [
           ['natural', 'そのままの長さ（1素材1コマ・ループなし）'],
-          ['max', 'MAX（365コマ / 約15.2秒）'],
+          ['max', `MAX（365コマ / 約${(365 / fps).toFixed(1)}秒）`],
           ['custom', 'カスタムコマ数（1〜365）']
         ],
         fillOpts: [
@@ -863,6 +885,9 @@
     const shareXBtn = document.getElementById('shareXBtn');
     const shareLineBtn = document.getElementById('shareLineBtn');
     const copyTextBtn = document.getElementById('copyTextBtn');
+    const speedMode = document.getElementById('speedMode');
+    const speedHint = document.getElementById('speedHint');
+    const fpsHint = document.getElementById('fpsHint');
     const durationMode = document.getElementById('durationMode');
     const customFramesRow = document.getElementById('customFramesRow');
     const customFramesInput = document.getElementById('customFramesInput');
@@ -887,6 +912,11 @@
       localStorage.setItem('my2026_credit', creditInput.value);
       updateShareLinks();
     });
+
+    function getSelectedFps() {
+      const val = parseInt(speedMode.value, 10);
+      return [24, 12, 8, 6].includes(val) ? val : 24;
+    }
 
     function populateSelect(sel, opts, fallbackVal) {
       const prev = sel.value || fallbackVal;
@@ -921,8 +951,8 @@
       document.getElementById('clearAllBtn').textContent = t.clearAll;
       document.getElementById('dragHint').textContent = t.dragHint;
       document.getElementById('titleStep2').textContent = t.step2;
+      document.getElementById('lblSpeed').textContent = t.lblSpeed;
       document.getElementById('lblDuration').textContent = t.lblDuration;
-      document.getElementById('fpsHint').textContent = t.fpsHint;
       document.getElementById('lblFill').textContent = t.lblFill;
       document.getElementById('lblCustomFrames').textContent = t.lblCustomFrames;
       document.getElementById('lblResolution').textContent = t.lblResolution;
@@ -943,7 +973,8 @@
 
       if (!bgmBuffer) bgmInfo.textContent = t.bgmNone;
 
-      populateSelect(durationMode, t.durationOpts, 'natural');
+      populateSelect(speedMode, t.speedOpts, '24');
+      populateSelect(durationMode, t.durationOpts(getSelectedFps()), 'natural');
       populateSelect(fillMode, t.fillOpts, 'none');
       populateSelect(aspectMode, t.aspectOpts, '9:16');
       populateSelect(fitMode, t.fitOpts, 'blur');
@@ -1012,11 +1043,23 @@
 
     function updateSummary() {
       const t = I18N[lang];
+      const fps = getSelectedFps();
+
+      speedHint.textContent = t.speedHint(fps);
+      fpsHint.textContent = t.fpsHint(fps);
+
+      const maxOpt = durationMode.querySelector('option[value="max"]');
+      if (maxOpt) {
+        maxOpt.textContent = lang === 'ja'
+          ? `MAX（365コマ / 約${(365 / fps).toFixed(1)}秒）`
+          : `MAX (365 items / ~${(365 / fps).toFixed(1)}s)`;
+      }
+
       const isCustom = durationMode.value === 'custom';
       customFramesRow.style.display = isCustom ? 'block' : 'none';
       if (isCustom) {
         const cf = getClampedCustomFrames();
-        customFramesHint.textContent = t.customHint(cf, (cf / FPS).toFixed(1));
+        customFramesHint.textContent = t.customHint(cf, (cf / fps).toFixed(1));
       }
 
       const noneOpt = fillMode.querySelector('option[value="none"]');
@@ -1026,8 +1069,8 @@
 
       fillMode.disabled = durationMode.value === 'natural';
       const planned = getPlannedFrames();
-      const sec = (planned / FPS).toFixed(1);
-      outputSummary.textContent = t.summary(planned, sec);
+      const sec = (planned / fps).toFixed(1);
+      outputSummary.textContent = t.summary(planned, sec, fps);
       renderBtn.disabled = items.length === 0;
       renderBtn.textContent = items.length > 0 ? t.renderBtn(planned, sec) : t.addToStart;
     }
@@ -1093,6 +1136,7 @@
       canvas.height = h;
     }
 
+    speedMode.addEventListener('change', updateSummary);
     durationMode.addEventListener('change', updateSummary);
     customFramesInput.addEventListener('input', updateSummary);
     customFramesInput.addEventListener('change', () => {
@@ -1192,7 +1236,6 @@
         div.draggable = true;
         div.dataset.index = idx;
 
-        // ドラッグ＆ドロップで手動並び替え
         div.addEventListener('dragstart', (e) => {
           dragSrcIndex = idx;
           div.classList.add('dragging');
@@ -1384,6 +1427,9 @@
     renderBtn.addEventListener('click', async () => {
       if (items.length === 0) return;
       const t = I18N[lang];
+      const selectedFps = getSelectedFps();
+      const holdFrames = Math.round(CONTAINER_FPS / selectedFps);
+
       renderBtn.disabled = true;
       resultVideo.style.display = 'none';
       resultActions.style.display = 'none';
@@ -1395,8 +1441,9 @@
       const cw = canvas.width, ch = canvas.height;
       const currentFit = fitMode.value;
       const seq = buildSequence(items, getTargetFrameCount(), fillMode.value);
-      const totalFrames = seq.length;
-      const targetDurationSec = totalFrames / FPS;
+      const totalItems = seq.length;
+      const totalContainerFrames = totalItems * holdFrames;
+      const targetDurationSec = totalItems / selectedFps;
 
       const uniqueIds = Array.from(new Set(seq.map(x => x.id)));
       const cache = new Map();
@@ -1409,9 +1456,9 @@
       }
 
       ctx.drawImage(cache.get(seq[0].id), 0, 0);
-      drawOverlay(0, totalFrames, seq[0]);
+      drawOverlay(0, totalItems, seq[0]);
 
-      const canvasStream = canvas.captureStream(FPS);
+      const canvasStream = canvas.captureStream(CONTAINER_FPS);
       const combinedStream = new MediaStream([canvasStream.getVideoTracks()[0]]);
 
       let audioSource = null;
@@ -1444,16 +1491,17 @@
       recorder.start(100);
       if (audioSource) audioSource.start();
 
-      const frameMs = 1000 / FPS;
+      const frameMs = 1000 / CONTAINER_FPS;
       const startTime = performance.now();
 
-      for (let f = 0; f < totalFrames; f++) {
-        ctx.drawImage(cache.get(seq[f].id), 0, 0);
-        drawOverlay(f, totalFrames, seq[f]);
+      for (let f = 0; f < totalContainerFrames; f++) {
+        const itemIdx = Math.floor(f / holdFrames);
+        ctx.drawImage(cache.get(seq[itemIdx].id), 0, 0);
+        drawOverlay(itemIdx, totalItems, seq[itemIdx]);
 
-        const pct = 50 + Math.round(((f + 1) / totalFrames) * 50);
+        const pct = 50 + Math.round(((f + 1) / totalContainerFrames) * 50);
         progressBar.style.width = `${pct}%`;
-        statusText.textContent = t.rendering(f + 1, totalFrames);
+        statusText.textContent = t.rendering(itemIdx + 1, totalItems);
 
         const wait = (startTime + (f + 1) * frameMs) - performance.now();
         if (wait > 0) await new Promise(r => setTimeout(r, wait));
@@ -1467,8 +1515,8 @@
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
 
       lastRenderedBlob = blob;
-      lastRenderedFilename = `my2026_${totalFrames}frames.${ext}`;
-      lastRenderedFrames = totalFrames;
+      lastRenderedFilename = `my2026_${totalItems}frames_${selectedFps}fps.${ext}`;
+      lastRenderedFrames = totalItems;
       lastRenderedSec = targetDurationSec.toFixed(1);
 
       canvas.style.display = 'none';
@@ -1478,7 +1526,7 @@
       downloadLink.textContent = t.dl(ext);
       resultActions.style.display = 'flex';
       updateShareLinks();
-      statusText.textContent = t.done(totalFrames, lastRenderedSec);
+      statusText.textContent = t.done(totalItems, lastRenderedSec, selectedFps);
       renderBtn.disabled = false;
     });
 
