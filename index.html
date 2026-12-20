@@ -612,7 +612,6 @@
             <label for="framingSelect" id="t-framing-label">収め方 (Framing)</label>
             <select id="framingSelect">
               <option value="contain" selected>黒帯 (Contain / 全体表示)</option>
-              <option value="blur">ぼかし背景 (Blur Fit)</option>
               <option value="cover">画面いっぱい (Cover / 中央切り抜き)</option>
             </select>
           </div>
@@ -754,7 +753,6 @@
       resLabel: '解像度',
       framingLabel: '収め方 (Framing)',
       optContain: '黒帯 (Contain / 全体表示)',
-      optBlur: 'ぼかし背景 (Blur Fit)',
       optCover: '画面いっぱい (Cover / 中央切り抜き)',
       modeLabel: 'コマ数モード',
       customLabel: '指定コマ数 (1–365)',
@@ -797,7 +795,6 @@
       resLabel: 'Resolution',
       framingLabel: 'Framing',
       optContain: 'Letterbox Black (Contain)',
-      optBlur: 'Blurred Background (Blur Fit)',
       optCover: 'Fill Frame (Cover / Crop)',
       modeLabel: 'Frame Mode',
       customLabel: 'Custom Frames (1–365)',
@@ -824,7 +821,7 @@
   };
 
   let lang = localStorage.getItem('afterimage_lang') || 'ja';
-  let items = []; // { id, file, type, url, dateMs, dateLabel, thumbUrl }
+  let items = []; // { id, file, type, url, dateMs, dateLabel }
   let bgmFile = null;
   let previewTimer = null;
   let lastBlobUrl = null;
@@ -892,8 +889,7 @@
     document.getElementById('t-res-label').textContent = t.resLabel;
     document.getElementById('t-framing-label').textContent = t.framingLabel;
     el.framingSelect.options[0].textContent = t.optContain;
-    el.framingSelect.options[1].textContent = t.optBlur;
-    el.framingSelect.options[2].textContent = t.optCover;
+    el.framingSelect.options[1].textContent = t.optCover;
     document.getElementById('t-mode-label').textContent = t.modeLabel;
     document.getElementById('t-custom-label').textContent = t.customLabel;
     document.getElementById('t-fps-hint').textContent = t.fpsHint;
@@ -1093,26 +1089,7 @@
       const sRatio = media.sw / media.sh;
       const dRatio = w / h;
 
-      if (framing === 'blur') {
-        ctx.save();
-        ctx.filter = 'blur(26px) brightness(0.65)';
-        let bw, bh, bx, by;
-        if (sRatio > dRatio) {
-          bh = h; bw = h * sRatio; bx = (w - bw) / 2; by = 0;
-        } else {
-          bw = w; bh = w / sRatio; bx = 0; by = (h - bh) / 2;
-        }
-        ctx.drawImage(media.el, bx, by, bw, bh);
-        ctx.restore();
-
-        let dw, dh, dx, dy;
-        if (sRatio > dRatio) {
-          dw = w; dh = w / sRatio; dx = 0; dy = (h - dh) / 2;
-        } else {
-          dh = h; dw = h * sRatio; dx = (w - dw) / 2; dy = 0;
-        }
-        ctx.drawImage(media.el, dx, dy, dw, dh);
-      } else if (framing === 'cover') {
+      if (framing === 'cover') {
         let dw, dh, dx, dy;
         if (sRatio > dRatio) {
           dh = h; dw = h * sRatio; dx = (w - dw) / 2; dy = 0;
