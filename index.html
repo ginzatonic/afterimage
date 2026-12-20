@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>my2026 — 24fps Frame Reel</title>
+  <title>私の2026年を構成するnコマ</title>
   <style>
     :root {
       --bg: #07080b;
@@ -74,7 +74,7 @@
       font-size: 11px; font-weight: 500; letter-spacing: 1.4px;
       text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
     }
-    header h1 { margin: 0; font-size: 42px; letter-spacing: 2px; font-weight: 800; line-height: 1.05; }
+    header h1 { margin: 0; font-size: 30px; letter-spacing: 1px; font-weight: 800; line-height: 1.2; }
     header h1 span {
       background: linear-gradient(135deg, #ff2e63, #ff6b81);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -198,16 +198,25 @@
       color: #05070a; font-weight: 700; border-radius: 12px;
       text-decoration: none; font-size: 14px; letter-spacing: 0.3px;
     }
+    .btn-share-main {
+      width: 100%; padding: 12px; border-radius: 10px;
+      background: var(--surface-elevated); color: var(--text);
+      border: 1px solid var(--border); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: 0.15s; text-align: center;
+    }
+    .btn-share-main:hover { border-color: var(--cyan); color: var(--cyan); }
+
     .share-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
     }
     .btn-share {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      background: var(--surface-elevated); color: var(--text);
-      border: 1px solid var(--border); font-size: 13px; font-weight: 600;
+      width: 100%; padding: 10px 8px; border-radius: 10px;
+      background: #0c0e14; color: #cfd5e3;
+      border: 1px solid var(--border); font-size: 12px; font-weight: 600;
       cursor: pointer; transition: 0.15s; text-align: center; text-decoration: none;
+      display: inline-block;
     }
     .btn-share:hover { border-color: var(--cyan); color: var(--cyan); }
 
@@ -238,58 +247,58 @@
 
     <header>
       <div class="spec-line">24 fps · chronological frame reel</div>
-      <h1>my<span>2026</span></h1>
-      <p id="subtitle">Photos and clips, sequenced frame by frame.</p>
+      <h1 id="siteHeading">私の<span>2026</span>年を構成するnコマ</h1>
+      <p id="subtitle">写真と動画を、1コマずつ時系列でつなぐ。</p>
     </header>
 
     <div class="card">
       <div class="card-title">
-        <span id="titleStep1">1. Media</span>
-        <span class="count-badge" id="countBadge">0 items</span>
+        <span id="titleStep1">1. 素材を追加</span>
+        <span class="count-badge" id="countBadge">0 件</span>
       </div>
 
       <div class="upload-box" id="dropZone">
-        <label for="fileInput" id="uploadLabel">Select or drop photos &amp; videos</label>
-        <div class="upload-sub" id="uploadSub">Supports multi-year archives · any count</div>
+        <label for="fileInput" id="uploadLabel">写真・動画を選択、またはドロップ</label>
+        <div class="upload-sub" id="uploadSub">複数年・枚数制限なし</div>
         <input type="file" id="fileInput" accept="image/*,video/*" multiple />
       </div>
 
       <div class="action-row">
-        <button class="btn-sub" id="sortDateAscBtn" type="button">Date (Oldest → Newest)</button>
-        <button class="btn-sub" id="sortDateDescBtn" type="button">Date (Newest → Oldest)</button>
-        <button class="btn-sub" id="sortNameBtn" type="button">Name</button>
-        <button class="btn-sub" id="shuffleBtn" type="button">Shuffle</button>
-        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">Clear All</button>
+        <button class="btn-sub" id="sortDateAscBtn" type="button">日付順（古い→新しい）</button>
+        <button class="btn-sub" id="sortDateDescBtn" type="button">日付順（新しい→古い）</button>
+        <button class="btn-sub" id="sortNameBtn" type="button">名前順</button>
+        <button class="btn-sub" id="shuffleBtn" type="button">シャッフル</button>
+        <button class="btn-sub btn-danger" id="clearAllBtn" type="button">すべて削除</button>
       </div>
 
       <div class="thumb-grid" id="thumbGrid"></div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span id="titleStep2">2. Export</span></div>
+      <div class="card-title"><span id="titleStep2">2. 書き出し設定</span></div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span id="lblDuration">Duration</span></label>
+          <label><span id="lblDuration">時間枠</span></label>
           <select id="durationMode"></select>
         </div>
         <div class="control-row">
-          <label><span id="lblFill">When under target duration</span></label>
+          <label><span id="lblFill">時間枠に足りない場合</span></label>
           <select id="fillMode" disabled></select>
         </div>
       </div>
 
       <div class="control-row" id="customFramesRow" style="display:none;">
         <label>
-          <span id="lblCustomFrames">Custom Frames (1–365)</span>
-          <span class="control-hint" id="customFramesHint">15.2s @ 24fps</span>
+          <span id="lblCustomFrames">カスタムコマ数（1〜365）</span>
+          <span class="control-hint" id="customFramesHint">5.0s @ 24fps</span>
         </label>
         <input type="number" id="customFramesInput" min="1" max="365" value="120" />
       </div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span id="lblResolution">Resolution</span></label>
+          <label><span id="lblResolution">解像度</span></label>
           <select id="resolutionMode">
             <option value="720" selected>720p</option>
             <option value="1080">1080p</option>
@@ -297,38 +306,38 @@
           </select>
         </div>
         <div class="control-row">
-          <label><span id="lblAspect">Aspect Ratio</span></label>
+          <label><span id="lblAspect">アスペクト比</span></label>
           <select id="aspectMode"></select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="control-row">
-          <label><span id="lblFit">Framing</span></label>
+          <label><span id="lblFit">画像の収め方</span></label>
           <select id="fitMode"></select>
         </div>
         <div class="control-row">
-          <label><span id="lblAudio">Audio</span></label>
+          <label><span id="lblAudio">音声</span></label>
           <select id="audioMode"></select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="control-row" style="margin-bottom:0;">
-          <label><span id="lblOverlay">Date Overlay</span></label>
+          <label><span id="lblOverlay">日付オーバーレイ</span></label>
           <select id="overlayMode"></select>
         </div>
         <div class="control-row" style="margin-bottom:0;">
           <label>
-            <span id="lblCredit">Credit / Handle</span>
-            <span class="control-hint" id="creditHint">Leave blank to hide</span>
+            <span id="lblCredit">クレジット / ID</span>
+            <span class="control-hint" id="creditHint">空欄で非表示</span>
           </label>
           <input type="text" id="creditInput" value="ginza_tonic" maxlength="32" placeholder="ginza_tonic" />
         </div>
       </div>
 
       <div class="control-row" id="bgmUploadRow" style="display:none; margin-top:12px;">
-        <label><span id="lblBgmFile">Audio File (MP3 / M4A / WAV)</span><strong id="bgmInfo">None</strong></label>
+        <label><span id="lblBgmFile">音声ファイル（MP3 / M4A / WAV）</span><strong id="bgmInfo">未選択</strong></label>
         <input type="file" id="bgmInput" accept="audio/*" style="width:100%; font-size:12px; color:var(--muted);" />
       </div>
 
@@ -336,8 +345,8 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span id="titleStep3">3. Render</span></div>
-      <button class="btn-primary" id="renderBtn" disabled>Add Media to Start</button>
+      <div class="card-title"><span id="titleStep3">3. 書き出し</span></div>
+      <button class="btn-primary" id="renderBtn" disabled>素材を追加してください</button>
       <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="status" id="statusText" style="margin-top:10px;"></div>
 
@@ -345,17 +354,19 @@
         <canvas id="workCanvas" width="720" height="1280"></canvas>
         <video id="resultVideo" controls playsinline></video>
         <div class="result-actions" id="resultActions">
-          <a id="downloadLink" class="download-btn" download="my2026_reel.mp4">Download Video</a>
+          <a id="downloadLink" class="download-btn" download="my2026_reel.mp4">動画をダウンロード</a>
+          <button type="button" class="btn-share-main" id="shareNativeBtn">動画をシェア（Instagram / TikTok / Discord / LINE / X）</button>
           <div class="share-row">
-            <button type="button" class="btn-share" id="shareNativeBtn">Share Video</button>
-            <a class="btn-share" id="shareXBtn" target="_blank" rel="noopener noreferrer">Post to X</a>
+            <a class="btn-share" id="shareXBtn" target="_blank" rel="noopener noreferrer">Xに投稿</a>
+            <a class="btn-share" id="shareLineBtn" target="_blank" rel="noopener noreferrer">LINEで送る</a>
+            <button type="button" class="btn-share" id="copyTextBtn">テキストをコピー</button>
           </div>
         </div>
       </div>
     </div>
 
     <footer id="footerText">
-      By <strong>ginza_tonic</strong> · Processing runs locally in your browser.
+      By <strong>ginza_tonic</strong> · 処理はお使いのブラウザ内で完結します。
     </footer>
   </div>
 
@@ -365,7 +376,8 @@
 
     const I18N = {
       en: {
-        title: 'my2026 — 24fps Frame Reel',
+        title: 'n frames of my 2026',
+        headingHtml: 'n frames of my <span>2026</span>',
         subtitle: 'Photos and clips, sequenced frame by frame.',
         step1: '1. Media',
         uploadLabel: 'Select or drop photos & videos',
@@ -401,10 +413,15 @@
         rendering: (i, t) => `Rendering: ${i} / ${t} frames`,
         done: (f, s) => `Done — ${f} frames (${s}s @ 24fps)`,
         dl: (ext) => `Download Video (.${ext.toUpperCase()})`,
-        shareNative: 'Share Video',
+        shareNative: 'Share Video (Instagram / TikTok / Discord / LINE / X)',
         shareX: 'Post to X',
+        shareLine: 'Send via LINE',
+        copyText: 'Copy Caption',
         shareCopied: 'Caption copied. Attach the downloaded video when posting.',
-        shareText: (f, s) => `Made a ${s}s frame reel (${f} frames @ 24fps) with my2026.`,
+        shareText: (name, f) => {
+          const owner = name ? `${name}'s` : 'my';
+          return `${f} frames of ${owner} 2026.\n#nframesofmy2026`;
+        },
         durationOpts: [
           ['natural', 'Natural (1 frame per item, no loop)'],
           ['365', '365 frames (15.2s)'],
@@ -444,7 +461,8 @@
         ]
       },
       ja: {
-        title: 'my2026 — 24fps フレームリール',
+        title: '私の2026年を構成するnコマ',
+        headingHtml: '私の<span>2026</span>年を構成するnコマ',
         subtitle: '写真と動画を、1コマずつ時系列でつなぐ。',
         step1: '1. 素材を追加',
         uploadLabel: '写真・動画を選択、またはドロップ',
@@ -480,10 +498,15 @@
         rendering: (i, t) => `書き出し中：${i} / ${t} コマ`,
         done: (f, s) => `完了：${f} コマ（${s}秒 / 24fps）`,
         dl: (ext) => `動画をダウンロード（.${ext.toUpperCase()}）`,
-        shareNative: '動画をシェア',
+        shareNative: '動画をシェア（Instagram / TikTok / Discord / LINE / X）',
         shareX: 'Xに投稿',
+        shareLine: 'LINEで送る',
+        copyText: 'テキストをコピー',
         shareCopied: 'キャプションをコピーしました。ダウンロードした動画を添付して投稿してください。',
-        shareText: (f, s) => `my2026で${s}秒のフレームリール（${f}コマ / 24fps）を作りました。`,
+        shareText: (name, f) => {
+          const owner = name || '私';
+          return `${owner}の2026年を構成する${f}コマ が完成しました\n#私の2026年を構成するnコマ`;
+        },
         durationOpts: [
           ['natural', 'そのままの長さ（1素材1コマ・ループなし）'],
           ['365', '365コマ（約15.2秒）'],
@@ -555,6 +578,8 @@
     const downloadLink = document.getElementById('downloadLink');
     const shareNativeBtn = document.getElementById('shareNativeBtn');
     const shareXBtn = document.getElementById('shareXBtn');
+    const shareLineBtn = document.getElementById('shareLineBtn');
+    const copyTextBtn = document.getElementById('copyTextBtn');
     const durationMode = document.getElementById('durationMode');
     const customFramesRow = document.getElementById('customFramesRow');
     const customFramesInput = document.getElementById('customFramesInput');
@@ -570,13 +595,13 @@
     const overlayMode = document.getElementById('overlayMode');
     const creditInput = document.getElementById('creditInput');
 
-    // 保存済みのクレジット名を復元（未設定ならデフォルトの ginza_tonic）
     const savedCredit = localStorage.getItem('my2026_credit');
     if (savedCredit !== null) {
       creditInput.value = savedCredit;
     }
     creditInput.addEventListener('input', () => {
       localStorage.setItem('my2026_credit', creditInput.value);
+      updateShareLinks();
     });
 
     function populateSelect(sel, opts, fallbackVal) {
@@ -598,6 +623,7 @@
       document.documentElement.lang = lang;
       const t = I18N[lang];
       document.title = t.title;
+      document.getElementById('siteHeading').innerHTML = t.headingHtml;
       btnEn.classList.toggle('active', lang === 'en');
       btnJa.classList.toggle('active', lang === 'ja');
 
@@ -626,6 +652,8 @@
       document.getElementById('footerText').innerHTML = t.footer;
       shareNativeBtn.textContent = t.shareNative;
       shareXBtn.textContent = t.shareX;
+      shareLineBtn.textContent = t.shareLine;
+      copyTextBtn.textContent = t.copyText;
 
       if (!bgmBuffer) bgmInfo.textContent = t.bgmNone;
 
@@ -712,24 +740,38 @@
       renderBtn.textContent = items.length > 0 ? t.renderBtn(planned, sec) : t.addToStart;
     }
 
-    function updateShareLinks() {
+    function buildShareMessage() {
       const t = I18N[lang];
-      const text = t.shareText(lastRenderedFrames, lastRenderedSec);
+      const name = creditInput.value.trim();
+      return t.shareText(name, lastRenderedFrames);
+    }
+
+    function updateShareLinks() {
+      const text = buildShareMessage();
       const url = window.location.href;
       shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+      shareLineBtn.href = `https://line.me/R/share?text=${encodeURIComponent(`${text}\n${url}`)}`;
     }
+
+    copyTextBtn.addEventListener('click', async () => {
+      const text = `${buildShareMessage()}\n${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        statusText.textContent = I18N[lang].shareCopied;
+      } catch (e) {}
+    });
 
     shareNativeBtn.addEventListener('click', async () => {
       if (!lastRenderedBlob) return;
       const t = I18N[lang];
-      const text = t.shareText(lastRenderedFrames, lastRenderedSec);
+      const text = buildShareMessage();
       const file = new File([lastRenderedBlob], lastRenderedFilename, { type: lastRenderedBlob.type });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
             files: [file],
-            title: 'my2026',
+            title: t.title,
             text: text
           });
           return;
@@ -738,9 +780,8 @@
         }
       }
 
-      // 非対応ブラウザ向けフォールバック：キャプションコピー
       try {
-        await navigator.clipboard.writeText(`${text} ${window.location.href}`);
+        await navigator.clipboard.writeText(`${text}\n${window.location.href}`);
       } catch (e) {}
       statusText.textContent = t.shareCopied;
     });
