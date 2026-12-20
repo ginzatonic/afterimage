@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -157,13 +156,14 @@
       display: flex; justify-content: space-between;
       font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #c7cede;
     }
-    select {
+    .control-hint { color: var(--muted); font-weight: 400; font-size: 11px; }
+    select, input[type="text"], input[type="number"] {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       background: #0c0e14; color: var(--text); border: 1px solid var(--border);
       font-size: 13px; outline: none; transition: 0.15s;
     }
-    select:focus { border-color: var(--cyan); }
-    select:disabled { opacity: 0.4; cursor: not-allowed; }
+    select:focus, input[type="text"]:focus, input[type="number"]:focus { border-color: var(--cyan); }
+    select:disabled, input:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .btn-primary {
       width: 100%; padding: 15px; border: none; border-radius: 12px;
@@ -176,7 +176,7 @@
     }
     .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 
-    .preview-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .preview-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
     canvas {
       max-width: 100%; max-height: 380px; background: #000;
       border-radius: 12px; border: 1px solid var(--border);
@@ -185,12 +185,31 @@
       width: 100%; max-height: 380px; border-radius: 12px; background: #000;
       display: none; border: 1px solid var(--border);
     }
+
+    .result-actions {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 10px;
+    }
     .download-btn {
-      display: none; width: 100%; padding: 14px; text-align: center;
+      display: block; width: 100%; padding: 14px; text-align: center;
       background: linear-gradient(135deg, #08d9d6, #32f0ed);
       color: #05070a; font-weight: 700; border-radius: 12px;
       text-decoration: none; font-size: 14px; letter-spacing: 0.3px;
     }
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-share {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      background: var(--surface-elevated); color: var(--text);
+      border: 1px solid var(--border); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: 0.15s; text-align: center; text-decoration: none;
+    }
+    .btn-share:hover { border-color: var(--cyan); color: var(--cyan); }
 
     .status { font-size: 12px; color: var(--cyan); text-align: center; min-height: 18px; font-weight: 500; }
     .meta-info { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
@@ -260,6 +279,14 @@
         </div>
       </div>
 
+      <div class="control-row" id="customFramesRow" style="display:none;">
+        <label>
+          <span id="lblCustomFrames">Custom Frames (1–365)</span>
+          <span class="control-hint" id="customFramesHint">15.2s @ 24fps</span>
+        </label>
+        <input type="number" id="customFramesInput" min="1" max="365" value="120" />
+      </div>
+
       <div class="grid-2">
         <div class="control-row">
           <label><span id="lblResolution">Resolution</span></label>
@@ -286,9 +313,18 @@
         </div>
       </div>
 
-      <div class="control-row" style="margin-bottom:0;">
-        <label><span id="lblOverlay">Overlay</span></label>
-        <select id="overlayMode"></select>
+      <div class="grid-2">
+        <div class="control-row" style="margin-bottom:0;">
+          <label><span id="lblOverlay">Date Overlay</span></label>
+          <select id="overlayMode"></select>
+        </div>
+        <div class="control-row" style="margin-bottom:0;">
+          <label>
+            <span id="lblCredit">Credit / Handle</span>
+            <span class="control-hint" id="creditHint">Leave blank to hide</span>
+          </label>
+          <input type="text" id="creditInput" value="ginza_tonic" maxlength="32" placeholder="ginza_tonic" />
+        </div>
       </div>
 
       <div class="control-row" id="bgmUploadRow" style="display:none; margin-top:12px;">
@@ -308,7 +344,13 @@
       <div class="preview-area" style="margin-top:14px;">
         <canvas id="workCanvas" width="720" height="1280"></canvas>
         <video id="resultVideo" controls playsinline></video>
-        <a id="downloadLink" class="download-btn" download="my2026_reel.mp4">Download Video</a>
+        <div class="result-actions" id="resultActions">
+          <a id="downloadLink" class="download-btn" download="my2026_reel.mp4">Download Video</a>
+          <div class="share-row">
+            <button type="button" class="btn-share" id="shareNativeBtn">Share Video</button>
+            <a class="btn-share" id="shareXBtn" target="_blank" rel="noopener noreferrer">Post to X</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -336,11 +378,14 @@
         step2: '2. Export',
         lblDuration: 'Duration',
         lblFill: 'When under target duration',
+        lblCustomFrames: 'Custom Frames (1–365)',
         lblResolution: 'Resolution',
         lblAspect: 'Aspect Ratio',
         lblFit: 'Framing',
         lblAudio: 'Audio',
-        lblOverlay: 'Overlay',
+        lblOverlay: 'Date Overlay',
+        lblCredit: 'Credit / Handle',
+        creditHint: 'Leave blank to hide',
         lblBgmFile: 'Audio File (MP3 / M4A / WAV)',
         bgmNone: 'None',
         bgmDecoding: 'Decoding...',
@@ -356,9 +401,14 @@
         rendering: (i, t) => `Rendering: ${i} / ${t} frames`,
         done: (f, s) => `Done — ${f} frames (${s}s @ 24fps)`,
         dl: (ext) => `Download Video (.${ext.toUpperCase()})`,
+        shareNative: 'Share Video',
+        shareX: 'Post to X',
+        shareCopied: 'Caption copied. Attach the downloaded video when posting.',
+        shareText: (f, s) => `Made a ${s}s frame reel (${f} frames @ 24fps) with my2026.`,
         durationOpts: [
           ['natural', 'Natural (1 frame per item, no loop)'],
           ['365', '365 frames (15.2s)'],
+          ['custom', 'Custom frames (1–365)'],
           ['5', '5 seconds (120 frames)'],
           ['10', '10 seconds (240 frames)'],
           ['15', '15 seconds (360 frames)'],
@@ -385,14 +435,11 @@
           ['bgm', 'Custom track']
         ],
         overlayOpts: [
-          ['ymd_wm', '【YYYY Mon DD】 · ginza_tonic'],
-          ['md_wm', '【Mon DD】 · ginza_tonic'],
-          ['ym_wm', '【YYYY Mon】 · ginza_tonic'],
-          ['month_wm', '【Mon】 · ginza_tonic'],
-          ['counter_wm', 'Frame counter · ginza_tonic'],
-          ['ymd', '【YYYY Mon DD】 only'],
-          ['md', '【Mon DD】 only'],
-          ['counter', 'Frame counter only'],
+          ['ymd', '【YYYY Mon DD】'],
+          ['md', '【Mon DD】'],
+          ['ym', '【YYYY Mon】'],
+          ['month', '【Mon】'],
+          ['counter', 'Frame counter'],
           ['none', 'None']
         ]
       },
@@ -410,11 +457,14 @@
         step2: '2. 書き出し設定',
         lblDuration: '時間枠',
         lblFill: '時間枠に足りない場合',
+        lblCustomFrames: 'カスタムコマ数（1〜365）',
         lblResolution: '解像度',
         lblAspect: 'アスペクト比',
         lblFit: '画像の収め方',
         lblAudio: '音声',
-        lblOverlay: 'オーバーレイ表示',
+        lblOverlay: '日付オーバーレイ',
+        lblCredit: 'クレジット / ID',
+        creditHint: '空欄で非表示',
         lblBgmFile: '音声ファイル（MP3 / M4A / WAV）',
         bgmNone: '未選択',
         bgmDecoding: '読み込み中...',
@@ -430,9 +480,14 @@
         rendering: (i, t) => `書き出し中：${i} / ${t} コマ`,
         done: (f, s) => `完了：${f} コマ（${s}秒 / 24fps）`,
         dl: (ext) => `動画をダウンロード（.${ext.toUpperCase()}）`,
+        shareNative: '動画をシェア',
+        shareX: 'Xに投稿',
+        shareCopied: 'キャプションをコピーしました。ダウンロードした動画を添付して投稿してください。',
+        shareText: (f, s) => `my2026で${s}秒のフレームリール（${f}コマ / 24fps）を作りました。`,
         durationOpts: [
           ['natural', 'そのままの長さ（1素材1コマ・ループなし）'],
           ['365', '365コマ（約15.2秒）'],
+          ['custom', 'カスタムコマ数（1〜365）'],
           ['5', '5秒（120コマ）'],
           ['10', '10秒（240コマ）'],
           ['15', '15秒（360コマ）'],
@@ -459,14 +514,11 @@
           ['bgm', 'BGMファイルを追加']
         ],
         overlayOpts: [
-          ['ymd_wm', '【YYYY/MM/DD】 · ginza_tonic'],
-          ['md_wm', '【MM/DD】 · ginza_tonic'],
-          ['ym_wm', '【YYYY/MM】 · ginza_tonic'],
-          ['month_wm', '【MM月】 · ginza_tonic'],
-          ['counter_wm', 'コマ番号 · ginza_tonic'],
-          ['ymd', '【YYYY/MM/DD】 のみ'],
-          ['md', '【MM/DD】 のみ'],
-          ['counter', 'コマ番号のみ'],
+          ['ymd', '【YYYY/MM/DD】'],
+          ['md', '【MM/DD】'],
+          ['ym', '【YYYY/MM】'],
+          ['month', '【MM月】'],
+          ['counter', 'コマ番号'],
           ['none', 'なし']
         ]
       }
@@ -480,6 +532,10 @@
     let items = [];
     let bgmBuffer = null;
     let audioCtx = null;
+    let lastRenderedBlob = null;
+    let lastRenderedFilename = 'my2026_reel.mp4';
+    let lastRenderedFrames = 0;
+    let lastRenderedSec = '0.0';
 
     const btnEn = document.getElementById('btnEn');
     const btnJa = document.getElementById('btnJa');
@@ -495,8 +551,14 @@
     const canvas = document.getElementById('workCanvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const resultVideo = document.getElementById('resultVideo');
+    const resultActions = document.getElementById('resultActions');
     const downloadLink = document.getElementById('downloadLink');
+    const shareNativeBtn = document.getElementById('shareNativeBtn');
+    const shareXBtn = document.getElementById('shareXBtn');
     const durationMode = document.getElementById('durationMode');
+    const customFramesRow = document.getElementById('customFramesRow');
+    const customFramesInput = document.getElementById('customFramesInput');
+    const customFramesHint = document.getElementById('customFramesHint');
     const fillMode = document.getElementById('fillMode');
     const resolutionMode = document.getElementById('resolutionMode');
     const aspectMode = document.getElementById('aspectMode');
@@ -506,6 +568,16 @@
     const bgmInput = document.getElementById('bgmInput');
     const bgmInfo = document.getElementById('bgmInfo');
     const overlayMode = document.getElementById('overlayMode');
+    const creditInput = document.getElementById('creditInput');
+
+    // 保存済みのクレジット名を復元（未設定ならデフォルトの ginza_tonic）
+    const savedCredit = localStorage.getItem('my2026_credit');
+    if (savedCredit !== null) {
+      creditInput.value = savedCredit;
+    }
+    creditInput.addEventListener('input', () => {
+      localStorage.setItem('my2026_credit', creditInput.value);
+    });
 
     function populateSelect(sel, opts, fallbackVal) {
       const prev = sel.value || fallbackVal;
@@ -541,14 +613,19 @@
       document.getElementById('titleStep2').textContent = t.step2;
       document.getElementById('lblDuration').textContent = t.lblDuration;
       document.getElementById('lblFill').textContent = t.lblFill;
+      document.getElementById('lblCustomFrames').textContent = t.lblCustomFrames;
       document.getElementById('lblResolution').textContent = t.lblResolution;
       document.getElementById('lblAspect').textContent = t.lblAspect;
       document.getElementById('lblFit').textContent = t.lblFit;
       document.getElementById('lblAudio').textContent = t.lblAudio;
       document.getElementById('lblOverlay').textContent = t.lblOverlay;
+      document.getElementById('lblCredit').textContent = t.lblCredit;
+      document.getElementById('creditHint').textContent = t.creditHint;
       document.getElementById('lblBgmFile').textContent = t.lblBgmFile;
       document.getElementById('titleStep3').textContent = t.step3;
       document.getElementById('footerText').innerHTML = t.footer;
+      shareNativeBtn.textContent = t.shareNative;
+      shareXBtn.textContent = t.shareX;
 
       if (!bgmBuffer) bgmInfo.textContent = t.bgmNone;
 
@@ -557,10 +634,11 @@
       populateSelect(aspectMode, t.aspectOpts, '9:16');
       populateSelect(fitMode, t.fitOpts, 'blur');
       populateSelect(audioMode, t.audioOpts, 'mute');
-      populateSelect(overlayMode, t.overlayOpts, 'ymd_wm');
+      populateSelect(overlayMode, t.overlayOpts, 'ymd');
 
       countBadge.textContent = t.count(items.length);
       updateSummary();
+      updateShareLinks();
     }
 
     btnEn.addEventListener('click', () => applyLanguage('en'));
@@ -595,10 +673,17 @@
       return `${String(d.getFullYear()).slice(-2)}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`;
     }
 
+    function getClampedCustomFrames() {
+      let v = parseInt(customFramesInput.value, 10);
+      if (isNaN(v)) v = 120;
+      return Math.max(1, Math.min(365, v));
+    }
+
     function getTargetFrameCount() {
       const dm = durationMode.value;
       if (dm === 'natural') return items.length;
       if (dm === '365') return 365;
+      if (dm === 'custom') return getClampedCustomFrames();
       return Math.round(parseInt(dm, 10) * FPS);
     }
 
@@ -613,6 +698,12 @@
 
     function updateSummary() {
       const t = I18N[lang];
+      const isCustom = durationMode.value === 'custom';
+      customFramesRow.style.display = isCustom ? 'block' : 'none';
+      if (isCustom) {
+        const cf = getClampedCustomFrames();
+        customFramesHint.textContent = `${(cf / FPS).toFixed(1)}s @ 24fps`;
+      }
       fillMode.disabled = durationMode.value === 'natural';
       const planned = getPlannedFrames();
       const sec = (planned / FPS).toFixed(1);
@@ -620,6 +711,39 @@
       renderBtn.disabled = items.length === 0;
       renderBtn.textContent = items.length > 0 ? t.renderBtn(planned, sec) : t.addToStart;
     }
+
+    function updateShareLinks() {
+      const t = I18N[lang];
+      const text = t.shareText(lastRenderedFrames, lastRenderedSec);
+      const url = window.location.href;
+      shareXBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    }
+
+    shareNativeBtn.addEventListener('click', async () => {
+      if (!lastRenderedBlob) return;
+      const t = I18N[lang];
+      const text = t.shareText(lastRenderedFrames, lastRenderedSec);
+      const file = new File([lastRenderedBlob], lastRenderedFilename, { type: lastRenderedBlob.type });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'my2026',
+            text: text
+          });
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      // 非対応ブラウザ向けフォールバック：キャプションコピー
+      try {
+        await navigator.clipboard.writeText(`${text} ${window.location.href}`);
+      } catch (e) {}
+      statusText.textContent = t.shareCopied;
+    });
 
     function updateCanvasSize() {
       const base = parseInt(resolutionMode.value, 10);
@@ -637,6 +761,11 @@
     }
 
     durationMode.addEventListener('change', updateSummary);
+    customFramesInput.addEventListener('input', updateSummary);
+    customFramesInput.addEventListener('change', () => {
+      customFramesInput.value = getClampedCustomFrames();
+      updateSummary();
+    });
     fillMode.addEventListener('change', updateSummary);
     resolutionMode.addEventListener('change', updateCanvasSize);
     aspectMode.addEventListener('change', updateCanvasSize);
@@ -843,7 +972,8 @@
 
     function drawOverlay(frameIdx, totalFrames, item) {
       const mode = overlayMode.value;
-      if (mode === 'none') return;
+      const credit = creditInput.value.trim();
+      if (mode === 'none' && !credit) return;
 
       const pad = Math.round(canvas.width * 0.045);
       const fontSize = Math.max(13, Math.round(canvas.width * 0.036));
@@ -853,25 +983,28 @@
       ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
       ctx.shadowBlur = 8;
 
-      if (mode.endsWith('_wm')) {
+      if (credit) {
         ctx.font = `500 ${smallSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
         ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-        ctx.fillText('ginza_tonic', pad, canvas.height - pad);
+        ctx.fillText(credit, pad, canvas.height - pad);
       }
 
-      ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+      if (mode !== 'none') {
+        ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
 
-      let rightText = '';
-      if (mode.startsWith('ymd')) rightText = formatYMD(item.lastModified);
-      else if (mode.startsWith('md')) rightText = formatMD(item.lastModified);
-      else if (mode.startsWith('ym')) rightText = formatYM(item.lastModified);
-      else if (mode.startsWith('month')) rightText = formatMonthOnly(item.lastModified);
-      else rightText = `${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`;
+        let rightText = '';
+        if (mode === 'ymd') rightText = formatYMD(item.lastModified);
+        else if (mode === 'md') rightText = formatMD(item.lastModified);
+        else if (mode === 'ym') rightText = formatYM(item.lastModified);
+        else if (mode === 'month') rightText = formatMonthOnly(item.lastModified);
+        else rightText = `${String(frameIdx + 1).padStart(3, '0')}/${totalFrames}`;
 
-      ctx.fillText(rightText, canvas.width - pad, canvas.height - pad);
+        ctx.fillText(rightText, canvas.width - pad, canvas.height - pad);
+      }
+
       ctx.restore();
     }
 
@@ -880,7 +1013,7 @@
       const t = I18N[lang];
       renderBtn.disabled = true;
       resultVideo.style.display = 'none';
-      downloadLink.style.display = 'none';
+      resultActions.style.display = 'none';
       canvas.style.display = 'block';
       progressWrap.style.display = 'block';
       progressBar.style.width = '0%';
@@ -960,13 +1093,19 @@
       const outUrl = URL.createObjectURL(blob);
       const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
 
+      lastRenderedBlob = blob;
+      lastRenderedFilename = `my2026_${totalFrames}frames.${ext}`;
+      lastRenderedFrames = totalFrames;
+      lastRenderedSec = targetDurationSec.toFixed(1);
+
       canvas.style.display = 'none';
       resultVideo.src = outUrl; resultVideo.style.display = 'block';
       downloadLink.href = outUrl;
-      downloadLink.download = `my2026_${totalFrames}frames.${ext}`;
+      downloadLink.download = lastRenderedFilename;
       downloadLink.textContent = t.dl(ext);
-      downloadLink.style.display = 'block';
-      statusText.textContent = t.done(totalFrames, targetDurationSec.toFixed(1));
+      resultActions.style.display = 'flex';
+      updateShareLinks();
+      statusText.textContent = t.done(totalFrames, lastRenderedSec);
       renderBtn.disabled = false;
     });
 
